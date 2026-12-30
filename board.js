@@ -2,6 +2,8 @@ const DATA = JSON.parse(document.getElementById("jobs-data").textContent);
 const JOBS = DATA.jobs || [];
 let workFilter = "All";
 let familyFilter = "All";
+let wmCompOnly = false;
+let krogerOnly = false;
 
 function esc(s) {
   return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -67,6 +69,7 @@ function openModal(j) {
     <div class="m-title">${esc(j.title)}</div>
     <div class="m-pills">
       <span class="m-pill m-pill-match">${j.matchScore}% match</span>
+      ${j.walmartCompetitor ? '<span class="m-pill m-pill-comp">Walmart competitor</span>' : ""}
       <span class="m-pill m-pill-pay">${esc(shortPay(j))}</span>
       <span class="m-pill">${esc(j.workType)} · ${esc(j.location)}</span>
       <span class="m-pill">${esc(fmtDays(j.daysSincePosted, j.posted))}</span>
@@ -74,6 +77,7 @@ function openModal(j) {
     ${j.rank <= 8 && j.topPickReason ? '<div class="m-block"><strong>Top pick reason</strong>' + esc(j.topPickReason) + "</div>" : ""}
     <div class="m-block"><strong>Why it fits</strong>${esc(j.why)}</div>
     <div class="m-block"><strong>Pay source</strong>${j.payKind === "posted" ? "Posted range" : (j.basePayLabel ? "Posted base · Est. total" : "Estimated total")} — ${esc(j.payBasis)}</div>
+    <div class="m-block"><strong>Listing source</strong>${esc(j.source || "Company careers")}</div>
     <div class="m-block"><strong>Likely hiring manager</strong>${hmHtml}</div>
     <div class="m-block"><strong>Warm paths</strong>${warmHtml}</div>
     <div class="m-actions">
@@ -126,6 +130,11 @@ document.getElementById("state-filter").innerHTML = states.map(s =>
   '<option value="' + esc(s) + '">' + esc(s === "All" ? "All states" : s) + "</option>"
 ).join("");
 
+const sources = ["All", ...Array.from(new Set(JOBS.map(j => j.source || "Company careers"))).sort()];
+document.getElementById("source-filter").innerHTML = sources.map(s =>
+  '<option value="' + esc(s) + '">' + esc(s === "All" ? "All sources" : s) + "</option>"
+).join("");
+
 const workTypes = ["All", "Remote", "NWA", "Hybrid", "On-site"];
 function renderSeg() {
   document.getElementById("work-seg").innerHTML = workTypes.map(w => {
@@ -138,25 +147,51 @@ function renderSeg() {
   });
 }
 
+function updateChipButtons() {
+  const wmBtn = document.getElementById("wm-comp-btn");
+  wmBtn.classList.toggle("active", wmCompOnly);
+  wmBtn.setAttribute("aria-pressed", String(wmCompOnly));
+  const kBtn = document.getElementById("kroger-btn");
+  kBtn.classList.toggle("active", krogerOnly);
+  kBtn.setAttribute("aria-pressed", String(krogerOnly));
+}
+
+document.getElementById("wm-comp-btn").addEventListener("click", () => {
+  wmCompOnly = !wmCompOnly;
+  if (wmCompOnly) krogerOnly = false;
+  updateChipButtons();
+  renderAll();
+});
+document.getElementById("kroger-btn").addEventListener("click", () => {
+  krogerOnly = !krogerOnly;
+  if (krogerOnly) wmCompOnly = false;
+  updateChipButtons();
+  renderAll();
+});
+
 function getFiltered() {
   const minMatch = Number(document.getElementById("min-match").value);
   const minPay = Number(document.getElementById("min-pay").value);
   const state = document.getElementById("state-filter").value;
+  const source = document.getElementById("source-filter").value;
   const status = document.getElementById("status-filter").value;
   const fortune = document.getElementById("fortune-filter").value;
   const q = document.getElementById("search-input").value.trim().toLowerCase();
   const sortBy = document.getElementById("sort-by").value;
 
   let list = JOBS.filter(j => {
+    if (wmCompOnly && !j.walmartCompetitor) return false;
+    if (krogerOnly && !/kroger|84\.51/i.test(j.company)) return false;
     if (workFilter !== "All" && j.workType !== workFilter) return false;
     if (familyFilter !== "All" && j.family !== familyFilter) return false;
     if (j.matchScore < minMatch) return false;
     if ((j.payHigh || 0) < minPay) return false;
     if (state !== "All" && !jobStates(j).includes(state)) return false;
+    if (source !== "All" && (j.source || "Company careers") !== source) return false;
     if (status !== "All" && (j.applicationStatus || "Not applied") !== status) return false;
     if (fortune === "500" && j.fortuneList !== "Fortune 500") return false;
     if (q) {
-      const hay = [j.company, j.title, j.location, j.family, j.why, j.internalTag || ""].join(" ").toLowerCase();
+      const hay = [j.company, j.title, j.location, j.family, j.why, j.source || "", j.internalTag || ""].join(" ").toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
@@ -173,10 +208,11 @@ function getFiltered() {
 function renderAll() {
   const list = getFiltered();
   const sortBy = document.getElementById("sort-by").value;
-  const isDefault = workFilter === "All" && familyFilter === "All" &&
+  const isDefault = !wmCompOnly && !krogerOnly && workFilter === "All" && familyFilter === "All" &&
     document.getElementById("min-match").value === "0" &&
     document.getElementById("min-pay").value === "0" &&
     document.getElementById("state-filter").value === "All" &&
+    document.getElementById("source-filter").value === "All" &&
     document.getElementById("status-filter").value === "All" &&
     document.getElementById("fortune-filter").value === "All" &&
     !document.getElementById("search-input").value.trim() &&
@@ -200,7 +236,7 @@ function renderAll() {
     allGrid.innerHTML = rest.map(j => renderCard(j, false)).join("");
   } else {
     top8Wrap.hidden = true;
-    allHeading.textContent = familyFilter === "All" ? "Matching Roles" : familyFilter;
+    allHeading.textContent = krogerOnly ? "Kroger Roles" : (wmCompOnly ? "Walmart Competitors" : (familyFilter === "All" ? "Matching Roles" : familyFilter));
     allCount.textContent = list.length + " role" + (list.length === 1 ? "" : "s");
     allGrid.innerHTML = list.length
       ? list.map(j => renderCard(j, j.rank <= 8)).join("")
@@ -222,16 +258,20 @@ document.getElementById("filters-toggle").addEventListener("click", () => {
   document.getElementById("filters-toggle").setAttribute("aria-expanded", String(!panel.hidden));
 });
 
-["min-match", "min-pay", "state-filter", "status-filter", "fortune-filter", "sort-by"].forEach(id => {
+["min-match", "min-pay", "state-filter", "source-filter", "status-filter", "fortune-filter", "sort-by"].forEach(id => {
   document.getElementById(id).addEventListener("change", renderAll);
 });
 document.getElementById("search-input").addEventListener("input", renderAll);
 document.getElementById("reset-btn").addEventListener("click", () => {
   workFilter = "All";
   familyFilter = "All";
+  wmCompOnly = false;
+  krogerOnly = false;
+  updateChipButtons();
   document.getElementById("min-match").value = "0";
   document.getElementById("min-pay").value = "0";
   document.getElementById("state-filter").value = "All";
+  document.getElementById("source-filter").value = "All";
   document.getElementById("status-filter").value = "All";
   document.getElementById("fortune-filter").value = "All";
   document.getElementById("sort-by").value = "rank";

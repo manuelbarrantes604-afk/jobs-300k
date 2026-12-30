@@ -6,7 +6,7 @@
   <meta http-equiv="Cache-Control" content="no-cache">
   <meta http-equiv="Pragma" content="no-cache">
   <title>Manny's $300K+ Jobs</title>
-  <link rel="stylesheet" href="styles.css?v=20261230-125">
+  <link rel="stylesheet" href="styles.css?v=20261230-153">
 </head>
 <body>
 <main class="wrap">
@@ -23,16 +23,18 @@
 
   <div class="toolbar">
     <div class="seg family-seg" id="family-filter" role="group" aria-label="Role family">
-      <button type="button" class="active" data-family="All" aria-pressed="true">All (125)</button>
-      <button type="button" class="" data-family="Retail &amp; Ops" aria-pressed="false">Retail &amp; Ops (28)</button>
-      <button type="button" class="" data-family="Merchandising" aria-pressed="false">Merchandising (21)</button>
-      <button type="button" class="" data-family="Ecommerce &amp; Digital" aria-pressed="false">Ecommerce &amp; Digital (15)</button>
-      <button type="button" class="" data-family="Supply Chain &amp; Logistics" aria-pressed="false">Supply Chain &amp; Logistics (31)</button>
-      <button type="button" class="" data-family="AI" aria-pressed="false">AI (17)</button>
-      <button type="button" class="" data-family="Policy" aria-pressed="false">Policy (4)</button>
-      <button type="button" class="" data-family="Chief of Staff" aria-pressed="false">Chief of Staff (9)</button>
+      <button type="button" class="active" data-family="All" aria-pressed="true">All (153)</button>
+      <button type="button" class="" data-family="Retail &amp; Ops" aria-pressed="false">Retail &amp; Ops (32)</button>
+      <button type="button" class="" data-family="Merchandising" aria-pressed="false">Merchandising (26)</button>
+      <button type="button" class="" data-family="Ecommerce &amp; Digital" aria-pressed="false">Ecommerce &amp; Digital (18)</button>
+      <button type="button" class="" data-family="Supply Chain &amp; Logistics" aria-pressed="false">Supply Chain &amp; Logistics (39)</button>
+      <button type="button" class="" data-family="AI" aria-pressed="false">AI (21)</button>
+      <button type="button" class="" data-family="Policy" aria-pressed="false">Policy (6)</button>
+      <button type="button" class="" data-family="Chief of Staff" aria-pressed="false">Chief of Staff (11)</button>
     </div>
     <div class="toolbar-right">
+      <button type="button" id="wm-comp-btn" class="btn btn-chip" aria-pressed="false">Walmart competitors (38)</button>
+      <button type="button" id="kroger-btn" class="btn btn-chip" aria-pressed="false">Kroger (2)</button>
       <input type="search" id="search-input" aria-label="Search jobs" placeholder="Search company, role, city…" />
       <button type="button" id="filters-toggle" class="btn btn-quiet" aria-expanded="false" aria-controls="filters-panel">Filters</button>
     </div>
@@ -55,6 +57,7 @@
         <option value="400">$400K+ total</option>
       </select>
       <select id="state-filter"></select>
+      <select id="source-filter" aria-label="Source"></select>
       <select id="status-filter">
         <option value="All">All statuses</option>
         <option value="Not applied">Not applied</option>
@@ -107,7 +110,7 @@
   "nextRefresh": "Monday, Jan 4, 2027 (6:00 AM ET)",
   "asOfDate": "2026-12-30",
   "scoringFormulaNote": "Match % scores every role 0\u2013100 on fit to your Walmart ops, MS in AI, and White House Fellow background (25 pts), pay \u2265$300K (20 pts), seniority (15 pts), work type with remote first (15 pts), freshness (10 pts), company scale (10 pts), and hiring-manager / warm-path clarity (5 pts).",
-  "count": 125,
+  "count": 153,
   "jobs": [
     {
       "rank": 1,
@@ -161,7 +164,9 @@
       "fortuneYear": 2026,
       "fortuneSource": "https://fortune.com/company/servicenow/",
       "basePayLabel": null,
-      "totalPayLabel": "est. $516K\u2013$860K total"
+      "totalPayLabel": "est. $516K\u2013$860K total",
+      "source": "Built In",
+      "walmartCompetitor": false
     },
     {
       "rank": 2,
@@ -209,7 +214,9 @@
       "fortuneYear": 2026,
       "fortuneSource": "https://fortune.com/company/nationwide/",
       "basePayLabel": "$271K\u2013$451K",
-      "totalPayLabel": "$271K\u2013$451K"
+      "totalPayLabel": "$271K\u2013$451K",
+      "source": "Built In",
+      "walmartCompetitor": false
     },
     {
       "rank": 3,
@@ -258,7 +265,9 @@
       "fortuneRank": 55,
       "fortuneList": "Fortune 500",
       "fortuneYear": 2026,
-      "fortuneSource": "https://fortune.com/company/sysco/"
+      "fortuneSource": "https://fortune.com/company/sysco/",
+      "source": "Built In",
+      "walmartCompetitor": false
     },
     {
       "rank": 4,
@@ -309,7 +318,9 @@
       "fortuneYear": 2026,
       "fortuneSource": "https://fortune.com/ranking/fortune500/",
       "basePayLabel": "$347K\u2013$405K + equity",
-      "totalPayLabel": "$347K\u2013$405K + equity"
+      "totalPayLabel": "$347K\u2013$405K + equity",
+      "source": "OpenAI careers",
+      "walmartCompetitor": false
     },
     {
       "rank": 5,
@@ -357,7 +368,9 @@
       "fortuneYear": 2026,
       "fortuneSource": "https://fortune.com/ranking/fortune500/",
       "basePayLabel": "$300K\u2013$500K",
-      "totalPayLabel": "$300K\u2013$500K"
+      "totalPayLabel": "$300K\u2013$500K",
+      "source": "Built In",
+      "walmartCompetitor": false
     },
     {
       "rank": 6,
@@ -414,7 +427,9 @@
       "fortuneList": "Fortune 500",
       "fortuneYear": 2026,
       "fortuneSource": "https://fortune.com/company/walmart/",
-      "fortuneParent": "Walmart"
+      "fortuneParent": "Walmart",
+      "source": "Built In",
+      "walmartCompetitor": false
     },
     {
       "rank": 7,
@@ -462,7 +477,9 @@
       "fortuneYear": 2026,
       "fortuneSource": "https://fortune.com/ranking/fortune500/",
       "basePayLabel": null,
-      "totalPayLabel": "est. $312K\u2013$470K total"
+      "totalPayLabel": "est. $312K\u2013$470K total",
+      "source": "Built In",
+      "walmartCompetitor": false
     },
     {
       "rank": 8,
@@ -507,7 +524,9 @@
       "fortuneYear": 2026,
       "fortuneSource": "https://fortune.com/ranking/fortune500/",
       "basePayLabel": "$345K\u2013$431K",
-      "totalPayLabel": "$345K\u2013$431K"
+      "totalPayLabel": "$345K\u2013$431K",
+      "source": "Built In",
+      "walmartCompetitor": false
     },
     {
       "rank": 9,
@@ -552,7 +571,9 @@
       "fortuneYear": 2026,
       "fortuneSource": "https://fortune.com/ranking/fortune500/",
       "basePayLabel": "$345K\u2013$431K",
-      "totalPayLabel": "$345K\u2013$431K"
+      "totalPayLabel": "$345K\u2013$431K",
+      "source": "Built In",
+      "walmartCompetitor": false
     },
     {
       "rank": 10,
@@ -606,7 +627,9 @@
       "fortuneYear": 2026,
       "fortuneSource": "https://fortune.com/ranking/fortune500/",
       "basePayLabel": "$320K\u2013$380K + equity",
-      "totalPayLabel": "$320K\u2013$380K + equity"
+      "totalPayLabel": "$320K\u2013$380K + equity",
+      "source": "Replit careers",
+      "walmartCompetitor": false
     },
     {
       "rank": 11,
@@ -659,7 +682,9 @@
       "fortuneYear": 2026,
       "fortuneSource": "https://fortune.com/company/cvs-health/",
       "basePayLabel": "$175K\u2013$335K",
-      "totalPayLabel": "$175K\u2013$335K"
+      "totalPayLabel": "$175K\u2013$335K",
+      "source": "CVS Health careers",
+      "walmartCompetitor": true
     },
     {
       "rank": 12,
@@ -714,7 +739,9 @@
       "fortuneRank": null,
       "fortuneList": "Private",
       "fortuneYear": 2026,
-      "fortuneSource": "https://fortune.com/ranking/fortune500/"
+      "fortuneSource": "https://fortune.com/ranking/fortune500/",
+      "source": "Built In",
+      "walmartCompetitor": false
     },
     {
       "rank": 13,
@@ -769,7 +796,9 @@
       "fortuneRank": null,
       "fortuneList": "Not ranked",
       "fortuneYear": 2026,
-      "fortuneSource": "https://fortune.com/ranking/fortune500/"
+      "fortuneSource": "https://fortune.com/ranking/fortune500/",
+      "source": "Built In",
+      "walmartCompetitor": false
     },
     {
       "rank": 14,
@@ -818,7 +847,9 @@
       "fortuneRank": null,
       "fortuneList": "Private",
       "fortuneYear": 2026,
-      "fortuneSource": "https://fortune.com/ranking/fortune500/"
+      "fortuneSource": "https://fortune.com/ranking/fortune500/",
+      "source": "Built In",
+      "walmartCompetitor": false
     },
     {
       "rank": 15,
@@ -862,10 +893,63 @@
       "fortuneYear": 2026,
       "fortuneSource": "https://fortune.com/company/crowdstrike/",
       "basePayLabel": "$350K\u2013$375K + bonus + equity",
-      "totalPayLabel": "$350K\u2013$375K + bonus + equity"
+      "totalPayLabel": "$350K\u2013$375K + bonus + equity",
+      "source": "Built In",
+      "walmartCompetitor": false
     },
     {
       "rank": 16,
+      "id": "cvs-health-lead-director-strategic-initiatives-transformatio",
+      "title": "Lead Director, Strategic Initiatives & Transformation",
+      "company": "CVS Health",
+      "location": "Remote (US)",
+      "state": "Remote",
+      "workType": "Remote",
+      "workNote": "Remote",
+      "family": "Chief of Staff",
+      "posted": "Dec 28, 2026",
+      "payLabel": "$100K\u2013$232K base \u00b7 ~$220K\u2013$325K total",
+      "basePayLabel": "$100K\u2013$232K base",
+      "totalPayLabel": "~$220K\u2013$325K total",
+      "payKind": "estimated",
+      "payBasis": "Posted base $100K\u2013$232K on jobs.cvshealth.com; est. total ~$220K\u2013$325K at upper band + CVS Lead Director bonus & RSUs",
+      "payLow": 220,
+      "payHigh": 325,
+      "baseLow": 100,
+      "baseHigh": 232,
+      "why": "100% remote enterprise transformation & strategic initiatives leadership at Fortune #6 CVS Health.",
+      "url": "https://jobs.cvshealth.com/us/en/job/R1091387",
+      "source": "CVS Health careers",
+      "walmartCompetitor": true,
+      "verified": "CVS Health careers live Dec 30, 2026",
+      "daysSincePosted": 2,
+      "matchScore": 86,
+      "scoreBreakdown": {
+        "pay": 15,
+        "fit": 24,
+        "seniority": 12,
+        "workType": 15,
+        "freshness": 10,
+        "brand": 10,
+        "warmPath": 0
+      },
+      "hiringManager": {
+        "name": null,
+        "title": null,
+        "confidence": "Not found",
+        "sourceUrl": null,
+        "sourceLabel": null
+      },
+      "warmPaths": [],
+      "linkedinConnectionsUrl": "https://www.linkedin.com/search/results/people/?keywords=CVS%20Health&network=%5B%22F%22%2C%22S%22%5D&origin=FACETED_SEARCH",
+      "applicationStatus": "Not applied",
+      "fortuneRank": 6,
+      "fortuneList": "Fortune 500",
+      "fortuneYear": 2026,
+      "fortuneSource": "https://fortune.com/company/cvs-health/"
+    },
+    {
+      "rank": 17,
       "id": "fathom-vp-regulatory-policy",
       "title": "VP, Regulatory & Policy Development",
       "company": "Fathom",
@@ -912,10 +996,12 @@
       "fortuneYear": 2026,
       "fortuneSource": "https://fortune.com/ranking/fortune500/",
       "basePayLabel": "$300K\u2013$325K",
-      "totalPayLabel": "$300K\u2013$325K"
+      "totalPayLabel": "$300K\u2013$325K",
+      "source": "Built In",
+      "walmartCompetitor": false
     },
     {
-      "rank": 17,
+      "rank": 18,
       "id": "jpmc-agentic-ai-transformation",
       "title": "Agentic AI Transformation Lead \u2013 Executive Director",
       "company": "JPMorganChase",
@@ -965,10 +1051,63 @@
       "fortuneYear": 2026,
       "fortuneSource": "https://fortune.com/company/jpmorgan-chase/",
       "basePayLabel": null,
-      "totalPayLabel": "est. $252K\u2013$373K total"
+      "totalPayLabel": "est. $252K\u2013$373K total",
+      "source": "Built In",
+      "walmartCompetitor": false
     },
     {
-      "rank": 18,
+      "rank": 19,
+      "id": "cvs-health-lead-director-strategic-planning-investment-analy",
+      "title": "Lead Director, Strategic Planning & Investment Analysis",
+      "company": "CVS Health",
+      "location": "Remote (Washington, DC)",
+      "state": "DC",
+      "workType": "Remote",
+      "workNote": "Remote",
+      "family": "Chief of Staff",
+      "posted": "Dec 28, 2026",
+      "payLabel": "$100K\u2013$232K base \u00b7 ~$220K\u2013$325K total",
+      "basePayLabel": "$100K\u2013$232K base",
+      "totalPayLabel": "~$220K\u2013$325K total",
+      "payKind": "estimated",
+      "payBasis": "Posted base $100K\u2013$232K on jobs.cvshealth.com; est. total ~$220K\u2013$325K at upper band + bonus & RSUs",
+      "payLow": 220,
+      "payHigh": 325,
+      "baseLow": 100,
+      "baseHigh": 232,
+      "why": "Remote DC-hub corporate strategy & capital allocation leadership at Fortune #6 CVS.",
+      "url": "https://jobs.cvshealth.com/us/en/job/R1132961",
+      "source": "CVS Health careers",
+      "walmartCompetitor": true,
+      "verified": "CVS Health careers live Dec 30, 2026",
+      "daysSincePosted": 2,
+      "matchScore": 85,
+      "scoreBreakdown": {
+        "pay": 15,
+        "fit": 23,
+        "seniority": 12,
+        "workType": 15,
+        "freshness": 10,
+        "brand": 10,
+        "warmPath": 0
+      },
+      "hiringManager": {
+        "name": null,
+        "title": null,
+        "confidence": "Not found",
+        "sourceUrl": null,
+        "sourceLabel": null
+      },
+      "warmPaths": [],
+      "linkedinConnectionsUrl": "https://www.linkedin.com/search/results/people/?keywords=CVS%20Health&network=%5B%22F%22%2C%22S%22%5D&origin=FACETED_SEARCH",
+      "applicationStatus": "Not applied",
+      "fortuneRank": 6,
+      "fortuneList": "Fortune 500",
+      "fortuneYear": 2026,
+      "fortuneSource": "https://fortune.com/company/cvs-health/"
+    },
+    {
+      "rank": 20,
       "id": "block-head-onboarding-ops",
       "title": "Head of US Onboarding Operations",
       "company": "Block",
@@ -1012,10 +1151,63 @@
       "fortuneYear": 2026,
       "fortuneSource": "https://fortune.com/company/square/",
       "basePayLabel": "$207K\u2013$311K",
-      "totalPayLabel": "$207K\u2013$311K"
+      "totalPayLabel": "$207K\u2013$311K",
+      "source": "Built In",
+      "walmartCompetitor": false
     },
     {
-      "rank": 19,
+      "rank": 21,
+      "id": "walgreens-senior-director-federal-government-relations",
+      "title": "Senior Director, Federal Government Relations",
+      "company": "Walgreens",
+      "location": "Washington, DC",
+      "state": "DC",
+      "workType": "Hybrid",
+      "workNote": "Hybrid",
+      "family": "Policy",
+      "posted": "Dec 18, 2026",
+      "payLabel": "$175K\u2013$284K base \u00b7 ~$260K\u2013$400K total",
+      "basePayLabel": "$175K\u2013$284K base",
+      "totalPayLabel": "~$260K\u2013$400K total",
+      "payKind": "estimated",
+      "payBasis": "Posted base $175K\u2013$284K on jobs.walgreens.com; est. total ~$260K\u2013$400K with Sr. Director bonus & LTI",
+      "payLow": 260,
+      "payHigh": 400,
+      "baseLow": 175,
+      "baseHigh": 284,
+      "why": "DC-based federal policy leadership for a major national retailer\u2014tailor-made for a White House Fellow with 9 years retail ops.",
+      "url": "https://jobs.walgreens.com/en/job/washington/senior-director-federal-government-relations/1242/100676755808",
+      "source": "Walgreens careers",
+      "walmartCompetitor": true,
+      "verified": "Walgreens careers live Dec 30, 2026",
+      "daysSincePosted": 12,
+      "matchScore": 85,
+      "scoreBreakdown": {
+        "pay": 20,
+        "fit": 25,
+        "seniority": 12,
+        "workType": 11,
+        "freshness": 8,
+        "brand": 9,
+        "warmPath": 0
+      },
+      "hiringManager": {
+        "name": null,
+        "title": null,
+        "confidence": "Not found",
+        "sourceUrl": null,
+        "sourceLabel": null
+      },
+      "warmPaths": [],
+      "linkedinConnectionsUrl": "https://www.linkedin.com/search/results/people/?keywords=Walgreens&network=%5B%22F%22%2C%22S%22%5D&origin=FACETED_SEARCH",
+      "applicationStatus": "Not applied",
+      "fortuneRank": null,
+      "fortuneList": "Not ranked",
+      "fortuneYear": 2026,
+      "fortuneSource": "https://fortune.com/ranking/fortune500/"
+    },
+    {
+      "rank": 22,
       "id": "optum-vp-product-agentic",
       "title": "VP of Product, Agentic Platform \u2013 AI and Product Office",
       "company": "Optum",
@@ -1060,10 +1252,12 @@
       "fortuneSource": "https://fortune.com/company/unitedhealth-group/",
       "fortuneParent": "UnitedHealth Group",
       "basePayLabel": "$200K\u2013$344K",
-      "totalPayLabel": "$200K\u2013$344K"
+      "totalPayLabel": "$200K\u2013$344K",
+      "source": "Built In",
+      "walmartCompetitor": false
     },
     {
-      "rank": 20,
+      "rank": 23,
       "id": "hpe-vp-hr-tech-ai",
       "title": "Vice President, HR Technology & AI Enablement",
       "company": "Hewlett Packard Enterprise",
@@ -1107,10 +1301,63 @@
       "fortuneYear": 2026,
       "fortuneSource": "https://fortune.com/company/hewlett-packard-enterprise/",
       "basePayLabel": "$230K\u2013$507K",
-      "totalPayLabel": "$230K\u2013$507K"
+      "totalPayLabel": "$230K\u2013$507K",
+      "source": "Built In",
+      "walmartCompetitor": false
     },
     {
-      "rank": 21,
+      "rank": 24,
+      "id": "cvs-health-executive-director-digital-product-growth-members",
+      "title": "Executive Director, Digital Product Growth & Membership",
+      "company": "CVS Health",
+      "location": "Remote (US / FL)",
+      "state": "Remote",
+      "workType": "Remote",
+      "workNote": "Remote",
+      "family": "Ecommerce & Digital",
+      "posted": "Nov 6, 2026",
+      "payLabel": "$175K\u2013$335K base \u00b7 ~$280K\u2013$475K total",
+      "basePayLabel": "$175K\u2013$335K base",
+      "totalPayLabel": "~$280K\u2013$475K total",
+      "payKind": "posted",
+      "payBasis": "Posted base $175K\u2013$335K on jobs.cvshealth.com; est. total ~$280K\u2013$475K with Executive Director bonus & RSUs",
+      "payLow": 280,
+      "payHigh": 475,
+      "baseLow": 175,
+      "baseHigh": 335,
+      "why": "100% remote Executive Director owning digital growth & paid retail membership\u2014direct parallel to Walmart+ / Sam's Club digital.",
+      "url": "https://jobs.cvshealth.com/us/en/job/R1080859",
+      "source": "CVS Health careers",
+      "walmartCompetitor": true,
+      "verified": "CVS Health careers live Dec 30, 2026",
+      "daysSincePosted": 54,
+      "matchScore": 83,
+      "scoreBreakdown": {
+        "pay": 20,
+        "fit": 24,
+        "seniority": 12,
+        "workType": 15,
+        "freshness": 2,
+        "brand": 10,
+        "warmPath": 0
+      },
+      "hiringManager": {
+        "name": null,
+        "title": null,
+        "confidence": "Not found",
+        "sourceUrl": null,
+        "sourceLabel": null
+      },
+      "warmPaths": [],
+      "linkedinConnectionsUrl": "https://www.linkedin.com/search/results/people/?keywords=CVS%20Health&network=%5B%22F%22%2C%22S%22%5D&origin=FACETED_SEARCH",
+      "applicationStatus": "Not applied",
+      "fortuneRank": 6,
+      "fortuneList": "Fortune 500",
+      "fortuneYear": 2026,
+      "fortuneSource": "https://fortune.com/company/cvs-health/"
+    },
+    {
+      "rank": 25,
       "id": "motive-sr-dir-gtm-so",
       "title": "Senior Director, GTM Strategy & Operations",
       "company": "Motive",
@@ -1154,10 +1401,12 @@
       "fortuneYear": 2026,
       "fortuneSource": "https://fortune.com/ranking/fortune500/",
       "basePayLabel": "$322K\u2013$403K",
-      "totalPayLabel": "$322K\u2013$403K"
+      "totalPayLabel": "$322K\u2013$403K",
+      "source": "Built In",
+      "walmartCompetitor": false
     },
     {
-      "rank": 22,
+      "rank": 26,
       "id": "circana-vp-digital-platforms-ecommerce",
       "title": "VP, Digital Platforms & Ecommerce",
       "company": "Circana",
@@ -1203,10 +1452,12 @@
       "fortuneRank": null,
       "fortuneList": "Private",
       "fortuneYear": 2026,
-      "fortuneSource": "https://fortune.com/ranking/fortune500/"
+      "fortuneSource": "https://fortune.com/ranking/fortune500/",
+      "source": "Built In",
+      "walmartCompetitor": false
     },
     {
-      "rank": 23,
+      "rank": 27,
       "id": "fullsteam-vp-ops-retail",
       "title": "VP of Operations, Retail",
       "company": "Fullsteam",
@@ -1250,10 +1501,12 @@
       "fortuneYear": 2026,
       "fortuneSource": "https://fortune.com/ranking/fortune500/",
       "basePayLabel": null,
-      "totalPayLabel": "est. $250K\u2013$325K"
+      "totalPayLabel": "est. $250K\u2013$325K",
+      "source": "Built In",
+      "walmartCompetitor": false
     },
     {
-      "rank": 24,
+      "rank": 28,
       "id": "liquid-i-v-unilever-sr-director-of-sales-walmart-target",
       "title": "Sr. Director of Sales \u2013 Walmart & Target",
       "company": "Liquid I.V. (Unilever)",
@@ -1305,10 +1558,12 @@
       "fortuneRank": null,
       "fortuneList": "Not ranked",
       "fortuneYear": 2026,
-      "fortuneSource": "https://fortune.com/ranking/fortune500/"
+      "fortuneSource": "https://fortune.com/ranking/fortune500/",
+      "source": "Built In",
+      "walmartCompetitor": false
     },
     {
-      "rank": 25,
+      "rank": 29,
       "id": "the-honest-company-vp-brand-management-retail",
       "title": "VP, Brand Management & Retail",
       "company": "The Honest Company",
@@ -1354,10 +1609,12 @@
       "fortuneRank": null,
       "fortuneList": "Not ranked",
       "fortuneYear": 2026,
-      "fortuneSource": "https://fortune.com/ranking/fortune500/"
+      "fortuneSource": "https://fortune.com/ranking/fortune500/",
+      "source": "Built In",
+      "walmartCompetitor": false
     },
     {
-      "rank": 26,
+      "rank": 30,
       "id": "openai-head-ai-transformation-east",
       "title": "Head of AI Transformation, US East",
       "company": "OpenAI",
@@ -1404,10 +1661,114 @@
       "fortuneYear": 2026,
       "fortuneSource": "https://fortune.com/ranking/fortune500/",
       "basePayLabel": "$347K\u2013$405K + equity",
-      "totalPayLabel": "$347K\u2013$405K + equity"
+      "totalPayLabel": "$347K\u2013$405K + equity",
+      "source": "OpenAI careers",
+      "walmartCompetitor": false
     },
     {
-      "rank": 27,
+      "rank": 31,
+      "id": "walgreens-senior-director-data-ai-governance",
+      "title": "Senior Director, Data & AI Governance",
+      "company": "Walgreens",
+      "location": "Deerfield, IL",
+      "state": "IL",
+      "workType": "Hybrid",
+      "workNote": "Hybrid",
+      "family": "AI",
+      "posted": "Dec 18, 2026",
+      "payLabel": "$175K\u2013$284K base \u00b7 ~$260K\u2013$400K total",
+      "basePayLabel": "$175K\u2013$284K base",
+      "totalPayLabel": "~$260K\u2013$400K total",
+      "payKind": "estimated",
+      "payBasis": "Posted base $175K\u2013$284K on jobs.walgreens.com; est. total ~$260K\u2013$400K with Sr. Director bonus & LTI",
+      "payLow": 260,
+      "payHigh": 400,
+      "baseLow": 175,
+      "baseHigh": 284,
+      "why": "Leads enterprise AI governance and data strategy for a 8,500-store retail competitor\u2014direct match for your DOL AI policy + MS in AI.",
+      "url": "https://jobs.walgreens.com/en/job/deerfield/senior-director-data-and-ai-governance/1242/104438090848",
+      "source": "Walgreens careers",
+      "walmartCompetitor": true,
+      "verified": "Walgreens careers live Dec 30, 2026",
+      "daysSincePosted": 12,
+      "matchScore": 83,
+      "scoreBreakdown": {
+        "pay": 20,
+        "fit": 25,
+        "seniority": 12,
+        "workType": 9,
+        "freshness": 8,
+        "brand": 9,
+        "warmPath": 0
+      },
+      "hiringManager": {
+        "name": null,
+        "title": null,
+        "confidence": "Not found",
+        "sourceUrl": null,
+        "sourceLabel": null
+      },
+      "warmPaths": [],
+      "linkedinConnectionsUrl": "https://www.linkedin.com/search/results/people/?keywords=Walgreens&network=%5B%22F%22%2C%22S%22%5D&origin=FACETED_SEARCH",
+      "applicationStatus": "Not applied",
+      "fortuneRank": null,
+      "fortuneList": "Not ranked",
+      "fortuneYear": 2026,
+      "fortuneSource": "https://fortune.com/ranking/fortune500/"
+    },
+    {
+      "rank": 32,
+      "id": "cvs-health-division-vice-president-retail-operations",
+      "title": "Division Vice President (Retail Operations)",
+      "company": "CVS Health",
+      "location": "Tallahassee, FL (Regional)",
+      "state": "FL",
+      "workType": "On-site",
+      "workNote": "On-site",
+      "family": "Retail & Ops",
+      "posted": "Dec 23, 2026",
+      "payLabel": "$250K\u2013$350K base \u00b7 ~$375K\u2013$540K total",
+      "basePayLabel": "$250K\u2013$350K base",
+      "totalPayLabel": "~$375K\u2013$540K total",
+      "payKind": "posted",
+      "payBasis": "Posted base $250K\u2013$350K on jobs.cvshealth.com; est. total ~$375K\u2013$540K with Fortune #6 CVS VP bonus & RSUs",
+      "payLow": 375,
+      "payHigh": 540,
+      "baseLow": 250,
+      "baseHigh": 350,
+      "why": "Multi-store retail Division Vice President at Fortune #6 CVS\u2014exact parallel to your Walmart 180-store Regional Ops Director role.",
+      "url": "https://jobs.cvshealth.com/us/en/job/R1138880",
+      "source": "CVS Health careers",
+      "walmartCompetitor": true,
+      "verified": "CVS Health careers live Dec 30, 2026",
+      "daysSincePosted": 7,
+      "matchScore": 83,
+      "scoreBreakdown": {
+        "pay": 20,
+        "fit": 25,
+        "seniority": 14,
+        "workType": 4,
+        "freshness": 10,
+        "brand": 10,
+        "warmPath": 0
+      },
+      "hiringManager": {
+        "name": null,
+        "title": null,
+        "confidence": "Not found",
+        "sourceUrl": null,
+        "sourceLabel": null
+      },
+      "warmPaths": [],
+      "linkedinConnectionsUrl": "https://www.linkedin.com/search/results/people/?keywords=CVS%20Health&network=%5B%22F%22%2C%22S%22%5D&origin=FACETED_SEARCH",
+      "applicationStatus": "Not applied",
+      "fortuneRank": 6,
+      "fortuneList": "Fortune 500",
+      "fortuneYear": 2026,
+      "fortuneSource": "https://fortune.com/company/cvs-health/"
+    },
+    {
+      "rank": 33,
       "id": "sis-vp-ai-transformation",
       "title": "VP AI Transformation",
       "company": "Surgical Information Systems",
@@ -1451,10 +1812,12 @@
       "fortuneYear": 2026,
       "fortuneSource": "https://fortune.com/ranking/fortune500/",
       "basePayLabel": null,
-      "totalPayLabel": "est. $271K\u2013$451K"
+      "totalPayLabel": "est. $271K\u2013$451K",
+      "source": "Built In",
+      "walmartCompetitor": false
     },
     {
-      "rank": 28,
+      "rank": 34,
       "id": "stord-head-of-product-delivery-experience",
       "title": "Head of Product, Delivery Experience",
       "company": "Stord",
@@ -1500,10 +1863,12 @@
       "fortuneRank": null,
       "fortuneList": "Private",
       "fortuneYear": 2026,
-      "fortuneSource": "https://fortune.com/ranking/fortune500/"
+      "fortuneSource": "https://fortune.com/ranking/fortune500/",
+      "source": "Built In",
+      "walmartCompetitor": false
     },
     {
-      "rank": 29,
+      "rank": 35,
       "id": "centene-vp-operations",
       "title": "Vice President, Operations (Health Plan)",
       "company": "Centene",
@@ -1547,10 +1912,12 @@
       "fortuneYear": 2026,
       "fortuneSource": "https://fortune.com/company/centene/",
       "basePayLabel": "$172K\u2013$327K",
-      "totalPayLabel": "$172K\u2013$327K"
+      "totalPayLabel": "$172K\u2013$327K",
+      "source": "Centene careers",
+      "walmartCompetitor": false
     },
     {
-      "rank": 30,
+      "rank": 36,
       "id": "doordash-director-new-growth-bets-strategy-operations",
       "title": "Director, New Growth Bets \u2013 Strategy & Operations",
       "company": "DoorDash",
@@ -1596,10 +1963,12 @@
       "fortuneRank": 329,
       "fortuneList": "Fortune 500",
       "fortuneYear": 2026,
-      "fortuneSource": "https://fortune.com/company/doordash/"
+      "fortuneSource": "https://fortune.com/company/doordash/",
+      "source": "DoorDash careers",
+      "walmartCompetitor": true
     },
     {
-      "rank": 31,
+      "rank": 37,
       "id": "openai-head-ai-transformation-west",
       "title": "Head of AI Transformation, US West",
       "company": "OpenAI",
@@ -1646,10 +2015,114 @@
       "fortuneYear": 2026,
       "fortuneSource": "https://fortune.com/ranking/fortune500/",
       "basePayLabel": "$347K\u2013$405K + equity",
-      "totalPayLabel": "$347K\u2013$405K + equity"
+      "totalPayLabel": "$347K\u2013$405K + equity",
+      "source": "OpenAI careers",
+      "walmartCompetitor": false
     },
     {
-      "rank": 32,
+      "rank": 38,
+      "id": "walgreens-senior-director-product-management-retail-digital",
+      "title": "Senior Director, Product Management (Retail & Digital)",
+      "company": "Walgreens",
+      "location": "Deerfield, IL",
+      "state": "IL",
+      "workType": "Hybrid",
+      "workNote": "Hybrid",
+      "family": "Ecommerce & Digital",
+      "posted": "Dec 18, 2026",
+      "payLabel": "$175K\u2013$284K base \u00b7 ~$260K\u2013$400K total",
+      "basePayLabel": "$175K\u2013$284K base",
+      "totalPayLabel": "~$260K\u2013$400K total",
+      "payKind": "estimated",
+      "payBasis": "Posted base $175K\u2013$284K on jobs.walgreens.com; est. total ~$260K\u2013$400K with Sr. Director bonus & LTI",
+      "payLow": 260,
+      "payHigh": 400,
+      "baseLow": 175,
+      "baseHigh": 284,
+      "why": "Senior digital & omnichannel product leadership across Walgreens' national retail footprint.",
+      "url": "https://jobs.walgreens.com/en/job/deerfield/senior-director-product-management/1242/104438091584",
+      "source": "Walgreens careers",
+      "walmartCompetitor": true,
+      "verified": "Walgreens careers live Dec 30, 2026",
+      "daysSincePosted": 12,
+      "matchScore": 82,
+      "scoreBreakdown": {
+        "pay": 20,
+        "fit": 24,
+        "seniority": 12,
+        "workType": 9,
+        "freshness": 8,
+        "brand": 9,
+        "warmPath": 0
+      },
+      "hiringManager": {
+        "name": null,
+        "title": null,
+        "confidence": "Not found",
+        "sourceUrl": null,
+        "sourceLabel": null
+      },
+      "warmPaths": [],
+      "linkedinConnectionsUrl": "https://www.linkedin.com/search/results/people/?keywords=Walgreens&network=%5B%22F%22%2C%22S%22%5D&origin=FACETED_SEARCH",
+      "applicationStatus": "Not applied",
+      "fortuneRank": null,
+      "fortuneList": "Not ranked",
+      "fortuneYear": 2026,
+      "fortuneSource": "https://fortune.com/ranking/fortune500/"
+    },
+    {
+      "rank": 39,
+      "id": "instacart-director-ai-solutions-strategy-planning",
+      "title": "Director, AI Solutions Strategy & Planning",
+      "company": "Instacart",
+      "location": "Remote (US)",
+      "state": "Remote",
+      "workType": "Remote",
+      "workNote": "Remote",
+      "family": "AI",
+      "posted": "Dec 4, 2026",
+      "payLabel": "est. $380K\u2013$540K total",
+      "basePayLabel": null,
+      "totalPayLabel": "est. $380K\u2013$540K total",
+      "payKind": "estimated",
+      "payBasis": "Not posted on board index. Levels.fyi Instacart Director total comp ~$380K\u2013$540K (~$250K\u2013$295K base + RSUs)",
+      "payLow": 380,
+      "payHigh": 540,
+      "baseLow": null,
+      "baseHigh": null,
+      "why": "100% remote AI Solutions Strategy & Planning Director at Walmart's top grocery-delivery competitor\u2014combines MS in AI, DOL AI policy, and Spark last-mile.",
+      "url": "https://instacart.careers/job/?gh_jid=8265981",
+      "source": "Instacart careers",
+      "walmartCompetitor": true,
+      "verified": "Instacart careers live Dec 30, 2026",
+      "daysSincePosted": 26,
+      "matchScore": 81,
+      "scoreBreakdown": {
+        "pay": 18,
+        "fit": 25,
+        "seniority": 10,
+        "workType": 15,
+        "freshness": 4,
+        "brand": 9,
+        "warmPath": 0
+      },
+      "hiringManager": {
+        "name": null,
+        "title": null,
+        "confidence": "Not found",
+        "sourceUrl": null,
+        "sourceLabel": null
+      },
+      "warmPaths": [],
+      "linkedinConnectionsUrl": "https://www.linkedin.com/search/results/people/?keywords=Instacart&network=%5B%22F%22%2C%22S%22%5D&origin=FACETED_SEARCH",
+      "applicationStatus": "Not applied",
+      "fortuneRank": null,
+      "fortuneList": "Not ranked",
+      "fortuneYear": 2026,
+      "fortuneSource": "https://fortune.com/ranking/fortune500/"
+    },
+    {
+      "rank": 40,
       "id": "smith-nephew-sr-director-global-distribution-network-plannin",
       "title": "Sr. Director, Global Distribution Network Planning",
       "company": "Smith & Nephew",
@@ -1695,10 +2168,12 @@
       "fortuneRank": null,
       "fortuneList": "Not ranked",
       "fortuneYear": 2026,
-      "fortuneSource": "https://fortune.com/ranking/fortune500/"
+      "fortuneSource": "https://fortune.com/ranking/fortune500/",
+      "source": "Built In",
+      "walmartCompetitor": false
     },
     {
-      "rank": 33,
+      "rank": 41,
       "id": "ashley-digital-ashley-furniture-vp-merchandising-brand-manag",
       "title": "VP, Merchandising & Brand Management",
       "company": "Ashley Digital (Ashley Furniture)",
@@ -1744,10 +2219,12 @@
       "fortuneRank": null,
       "fortuneList": "Not ranked",
       "fortuneYear": 2026,
-      "fortuneSource": "https://fortune.com/ranking/fortune500/"
+      "fortuneSource": "https://fortune.com/ranking/fortune500/",
+      "source": "Built In",
+      "walmartCompetitor": false
     },
     {
-      "rank": 34,
+      "rank": 42,
       "id": "yahoo-sr-dir-biz-product-ops",
       "title": "Sr. Director, Business & Product Operations",
       "company": "Yahoo",
@@ -1797,10 +2274,12 @@
       "fortuneYear": 2026,
       "fortuneSource": "https://fortune.com/ranking/fortune500/",
       "basePayLabel": "$150K\u2013$326K",
-      "totalPayLabel": "$150K\u2013$326K"
+      "totalPayLabel": "$150K\u2013$326K",
+      "source": "Built In",
+      "walmartCompetitor": false
     },
     {
-      "rank": 35,
+      "rank": 43,
       "id": "manscaped-senior-director-strategic-accounts-walmart-target",
       "title": "Senior Director, Strategic Accounts \u2013 Walmart & Target",
       "company": "MANSCAPED",
@@ -1846,10 +2325,12 @@
       "fortuneRank": null,
       "fortuneList": "Not ranked",
       "fortuneYear": 2026,
-      "fortuneSource": "https://fortune.com/ranking/fortune500/"
+      "fortuneSource": "https://fortune.com/ranking/fortune500/",
+      "source": "Built In",
+      "walmartCompetitor": false
     },
     {
-      "rank": 36,
+      "rank": 44,
       "id": "doordash-director-marketplace-pricing-affordability-strategy",
       "title": "Director, Marketplace Pricing & Affordability Strategy & Ops",
       "company": "DoorDash",
@@ -1895,10 +2376,12 @@
       "fortuneRank": 329,
       "fortuneList": "Fortune 500",
       "fortuneYear": 2026,
-      "fortuneSource": "https://fortune.com/company/doordash/"
+      "fortuneSource": "https://fortune.com/company/doordash/",
+      "source": "DoorDash careers",
+      "walmartCompetitor": true
     },
     {
-      "rank": 37,
+      "rank": 45,
       "id": "uber-director-head-of-global-delivery-partnerships",
       "title": "Director, Head of Global Delivery Partnerships",
       "company": "Uber",
@@ -1944,10 +2427,12 @@
       "fortuneRank": 92,
       "fortuneList": "Fortune 500",
       "fortuneYear": 2026,
-      "fortuneSource": "https://fortune.com/company/uber-technologies/"
+      "fortuneSource": "https://fortune.com/company/uber-technologies/",
+      "source": "Built In",
+      "walmartCompetitor": true
     },
     {
-      "rank": 38,
+      "rank": 46,
       "id": "csc-generation-vice-president-merchandising",
       "title": "Vice President, Merchandising",
       "company": "CSC Generation",
@@ -1993,10 +2478,12 @@
       "fortuneRank": null,
       "fortuneList": "Private",
       "fortuneYear": 2026,
-      "fortuneSource": "https://fortune.com/ranking/fortune500/"
+      "fortuneSource": "https://fortune.com/ranking/fortune500/",
+      "source": "Built In",
+      "walmartCompetitor": false
     },
     {
-      "rank": 39,
+      "rank": 47,
       "id": "life360-vp-ai-transformation",
       "title": "VP, AI Transformation",
       "company": "Life360",
@@ -2040,10 +2527,12 @@
       "fortuneYear": 2026,
       "fortuneSource": "https://fortune.com/ranking/fortune500/",
       "basePayLabel": null,
-      "totalPayLabel": "est. ~$310K"
+      "totalPayLabel": "est. ~$310K",
+      "source": "Life360 careers",
+      "walmartCompetitor": false
     },
     {
-      "rank": 40,
+      "rank": 48,
       "id": "sap-head-gtm-so",
       "title": "Head of GTM Strategy and Operations, Americas",
       "company": "SAP",
@@ -2087,10 +2576,63 @@
       "fortuneYear": 2026,
       "fortuneSource": "https://fortune.com/ranking/fortune500/",
       "basePayLabel": "$370K\u2013$630K",
-      "totalPayLabel": "$370K\u2013$630K"
+      "totalPayLabel": "$370K\u2013$630K",
+      "source": "Built In",
+      "walmartCompetitor": false
     },
     {
-      "rank": 41,
+      "rank": 49,
+      "id": "cvs-health-lead-director-federal-government-affairs",
+      "title": "Lead Director, Federal Government Affairs",
+      "company": "CVS Health",
+      "location": "Washington, DC",
+      "state": "DC",
+      "workType": "Hybrid",
+      "workNote": "Hybrid",
+      "family": "Policy",
+      "posted": "Dec 4, 2026",
+      "payLabel": "$144K\u2013$288K base \u00b7 ~$235K\u2013$390K total",
+      "basePayLabel": "$144K\u2013$288K base",
+      "totalPayLabel": "~$235K\u2013$390K total",
+      "payKind": "estimated",
+      "payBasis": "Posted base $144K\u2013$288K on jobs.cvshealth.com; est. total ~$235K\u2013$390K with bonus & RSUs",
+      "payLow": 235,
+      "payHigh": 390,
+      "baseLow": 144,
+      "baseHigh": 288,
+      "why": "DC-based Fortune #6 federal policy & government affairs leadership\u2014direct leverage of your White House Fellowship.",
+      "url": "https://jobs.cvshealth.com/us/en/job/R1106865",
+      "source": "CVS Health careers",
+      "walmartCompetitor": true,
+      "verified": "CVS Health careers live Dec 30, 2026",
+      "daysSincePosted": 26,
+      "matchScore": 80,
+      "scoreBreakdown": {
+        "pay": 18,
+        "fit": 25,
+        "seniority": 12,
+        "workType": 11,
+        "freshness": 4,
+        "brand": 10,
+        "warmPath": 0
+      },
+      "hiringManager": {
+        "name": null,
+        "title": null,
+        "confidence": "Not found",
+        "sourceUrl": null,
+        "sourceLabel": null
+      },
+      "warmPaths": [],
+      "linkedinConnectionsUrl": "https://www.linkedin.com/search/results/people/?keywords=CVS%20Health&network=%5B%22F%22%2C%22S%22%5D&origin=FACETED_SEARCH",
+      "applicationStatus": "Not applied",
+      "fortuneRank": 6,
+      "fortuneList": "Fortune 500",
+      "fortuneYear": 2026,
+      "fortuneSource": "https://fortune.com/company/cvs-health/"
+    },
+    {
+      "rank": 50,
       "id": "cargill-sr-director-operations",
       "title": "Sr. Director, Operations",
       "company": "Cargill",
@@ -2136,10 +2678,12 @@
       "fortuneRank": null,
       "fortuneList": "Private",
       "fortuneYear": 2026,
-      "fortuneSource": "https://fortune.com/ranking/fortune500/"
+      "fortuneSource": "https://fortune.com/ranking/fortune500/",
+      "source": "Built In",
+      "walmartCompetitor": false
     },
     {
-      "rank": 42,
+      "rank": 51,
       "id": "tuckernuck-vice-president-retail-stores",
       "title": "Vice President, Retail Stores",
       "company": "Tuckernuck",
@@ -2185,10 +2729,12 @@
       "fortuneRank": null,
       "fortuneList": "Private",
       "fortuneYear": 2026,
-      "fortuneSource": "https://fortune.com/ranking/fortune500/"
+      "fortuneSource": "https://fortune.com/ranking/fortune500/",
+      "source": "Built In",
+      "walmartCompetitor": false
     },
     {
-      "rank": 43,
+      "rank": 52,
       "id": "suja-life-vp-regional-retail",
       "title": "VP, Regional Retail",
       "company": "Suja Life",
@@ -2234,10 +2780,12 @@
       "fortuneRank": null,
       "fortuneList": "Private",
       "fortuneYear": 2026,
-      "fortuneSource": "https://fortune.com/ranking/fortune500/"
+      "fortuneSource": "https://fortune.com/ranking/fortune500/",
+      "source": "Built In",
+      "walmartCompetitor": false
     },
     {
-      "rank": 44,
+      "rank": 53,
       "id": "totalwine-vp-digital-merchandising",
       "title": "VP, Digital Merchandising",
       "company": "Total Wine & More",
@@ -2282,10 +2830,12 @@
       "matchScore": 79,
       "topPickReason": "Remote role with $215K\u2013$322K pay. Remote leadership of a retailer's digital channel P&L, ecommerce growth, and pickup, shipping, and delivery experiences.",
       "basePayLabel": "$215K\u2013$322K",
-      "totalPayLabel": "$215K\u2013$322K"
+      "totalPayLabel": "$215K\u2013$322K",
+      "source": "Built In",
+      "walmartCompetitor": false
     },
     {
-      "rank": 45,
+      "rank": 54,
       "id": "anthropic-head-so-hiring",
       "title": "Head of Strategy & Operations, Hiring Programs",
       "company": "Anthropic",
@@ -2326,10 +2876,12 @@
       "fortuneYear": 2026,
       "fortuneSource": "https://fortune.com/ranking/fortune500/",
       "basePayLabel": "$300K\u2013$390K",
-      "totalPayLabel": "$300K\u2013$390K"
+      "totalPayLabel": "$300K\u2013$390K",
+      "source": "Anthropic careers",
+      "walmartCompetitor": false
     },
     {
-      "rank": 46,
+      "rank": 55,
       "id": "capitalone-sr-dir-cos-cdo",
       "title": "Sr. Director, Chief of Staff for Chief Data Officer",
       "company": "Capital One",
@@ -2379,10 +2931,12 @@
       "fortuneYear": 2026,
       "fortuneSource": "https://fortune.com/company/capital-one-financial/",
       "basePayLabel": "$245K\u2013$336K",
-      "totalPayLabel": "$245K\u2013$336K"
+      "totalPayLabel": "$245K\u2013$336K",
+      "source": "Built In",
+      "walmartCompetitor": false
     },
     {
-      "rank": 47,
+      "rank": 56,
       "id": "nike-sr-dir-enterprise-ai",
       "title": "Senior Director, Enterprise AI & Strategy",
       "company": "Nike",
@@ -2426,10 +2980,12 @@
       "fortuneYear": 2026,
       "fortuneSource": "https://fortune.com/company/nike/",
       "basePayLabel": null,
-      "totalPayLabel": "est. $351K\u2013$518K total"
+      "totalPayLabel": "est. $351K\u2013$518K total",
+      "source": "Nike careers",
+      "walmartCompetitor": false
     },
     {
-      "rank": 48,
+      "rank": 57,
       "id": "scaleai-vp-cos-ceo",
       "title": "Vice President, Chief of Staff to the CEO",
       "company": "Scale AI",
@@ -2479,10 +3035,12 @@
       "fortuneYear": 2026,
       "fortuneSource": "https://fortune.com/ranking/fortune500/",
       "basePayLabel": "$342K\u2013$428K",
-      "totalPayLabel": "$342K\u2013$428K"
+      "totalPayLabel": "$342K\u2013$428K",
+      "source": "Scale AI careers",
+      "walmartCompetitor": false
     },
     {
-      "rank": 49,
+      "rank": 58,
       "id": "advanceauto-vp-field-operations",
       "title": "VP, Field Operations",
       "company": "Advance Auto Parts",
@@ -2524,10 +3082,12 @@
       "matchScore": 79,
       "topPickReason": "On-site role with est. $366K median total pay. Direct match: leads 150\u2013200 retail stores, district leaders, sales, and customer service, comparable to your 180-store Walmart region.",
       "basePayLabel": null,
-      "totalPayLabel": "est. $366K median total"
+      "totalPayLabel": "est. $366K median total",
+      "source": "Built In",
+      "walmartCompetitor": false
     },
     {
-      "rank": 50,
+      "rank": 59,
       "id": "lowe-s-sr-director-lowe-s-media-network-retail-media",
       "title": "Sr. Director, Lowe's Media Network (Retail Media)",
       "company": "Lowe's",
@@ -2573,10 +3133,12 @@
       "fortuneRank": 52,
       "fortuneList": "Fortune 500",
       "fortuneYear": 2026,
-      "fortuneSource": "https://fortune.com/company/lowes/"
+      "fortuneSource": "https://fortune.com/company/lowes/",
+      "source": "Built In",
+      "walmartCompetitor": true
     },
     {
-      "rank": 51,
+      "rank": 60,
       "id": "pattern-vp-supply-chain-transportation",
       "title": "VP, Supply Chain & Transportation",
       "company": "Pattern",
@@ -2622,10 +3184,63 @@
       "fortuneRank": null,
       "fortuneList": "Private",
       "fortuneYear": 2026,
-      "fortuneSource": "https://fortune.com/ranking/fortune500/"
+      "fortuneSource": "https://fortune.com/ranking/fortune500/",
+      "source": "Built In",
+      "walmartCompetitor": false
     },
     {
-      "rank": 52,
+      "rank": 61,
+      "id": "lowe-s-director-pro-services-execution-tech-liaison",
+      "title": "Director, PRO Services Execution Tech Liaison",
+      "company": "Lowe's",
+      "location": "Mooresville, NC",
+      "state": "NC",
+      "workType": "Hybrid",
+      "workNote": "Hybrid",
+      "family": "Retail & Ops",
+      "posted": "Dec 21, 2026",
+      "payLabel": "est. $285K\u2013$365K total",
+      "basePayLabel": null,
+      "totalPayLabel": "est. $285K\u2013$365K total",
+      "payKind": "estimated",
+      "payBasis": "Not posted. Est. $285K\u2013$365K total (Fortune #52 Lowe's Director ~$205K\u2013$245K base + bonus & RSUs)",
+      "payLow": 285,
+      "payHigh": 365,
+      "baseLow": null,
+      "baseHigh": null,
+      "why": "Bridges field/store PRO execution and HQ tech at Fortune #52 Lowe's\u2014exact match for your Walmart field-to-HQ strength.",
+      "url": "https://talent.lowes.com/us/en/job/JR-02731224",
+      "source": "Lowe's careers",
+      "walmartCompetitor": true,
+      "verified": "Lowe's careers live Dec 30, 2026",
+      "daysSincePosted": 9,
+      "matchScore": 78,
+      "scoreBreakdown": {
+        "pay": 16,
+        "fit": 25,
+        "seniority": 10,
+        "workType": 9,
+        "freshness": 8,
+        "brand": 10,
+        "warmPath": 0
+      },
+      "hiringManager": {
+        "name": null,
+        "title": null,
+        "confidence": "Not found",
+        "sourceUrl": null,
+        "sourceLabel": null
+      },
+      "warmPaths": [],
+      "linkedinConnectionsUrl": "https://www.linkedin.com/search/results/people/?keywords=Lowe%27s&network=%5B%22F%22%2C%22S%22%5D&origin=FACETED_SEARCH",
+      "applicationStatus": "Not applied",
+      "fortuneRank": 52,
+      "fortuneList": "Fortune 500",
+      "fortuneYear": 2026,
+      "fortuneSource": "https://fortune.com/company/lowes/"
+    },
+    {
+      "rank": 62,
       "id": "anthropic-public-sector-partner",
       "title": "Public Sector Partner Program Lead",
       "company": "Anthropic",
@@ -2666,10 +3281,12 @@
       "fortuneYear": 2026,
       "fortuneSource": "https://fortune.com/ranking/fortune500/",
       "basePayLabel": "$300K\u2013$365K",
-      "totalPayLabel": "$300K\u2013$365K"
+      "totalPayLabel": "$300K\u2013$365K",
+      "source": "Anthropic careers",
+      "walmartCompetitor": false
     },
     {
-      "rank": 53,
+      "rank": 63,
       "id": "uline-director-distribution-operations",
       "title": "Director, Distribution & Operations",
       "company": "Uline",
@@ -2715,10 +3332,12 @@
       "fortuneRank": null,
       "fortuneList": "Private",
       "fortuneYear": 2026,
-      "fortuneSource": "https://fortune.com/ranking/fortune500/"
+      "fortuneSource": "https://fortune.com/ranking/fortune500/",
+      "source": "Built In",
+      "walmartCompetitor": false
     },
     {
-      "rank": 54,
+      "rank": 64,
       "id": "patagonia-sr-director-international-logistics-trade",
       "title": "Sr. Director, International Logistics & Trade",
       "company": "Patagonia",
@@ -2764,10 +3383,12 @@
       "fortuneRank": null,
       "fortuneList": "Private",
       "fortuneYear": 2026,
-      "fortuneSource": "https://fortune.com/ranking/fortune500/"
+      "fortuneSource": "https://fortune.com/ranking/fortune500/",
+      "source": "Built In",
+      "walmartCompetitor": false
     },
     {
-      "rank": 55,
+      "rank": 65,
       "id": "sharkninja-vp-global-ops-dtc",
       "title": "VP Global Operations \u2013 DTC & Social Commerce",
       "company": "SharkNinja",
@@ -2817,10 +3438,63 @@
       "fortuneYear": 2026,
       "fortuneSource": "https://fortune.com/ranking/fortune500/",
       "basePayLabel": "$249K\u2013$325K",
-      "totalPayLabel": "$249K\u2013$325K"
+      "totalPayLabel": "$249K\u2013$325K",
+      "source": "Built In",
+      "walmartCompetitor": false
     },
     {
-      "rank": 56,
+      "rank": 66,
+      "id": "cvs-health-executive-director-retail-pricing",
+      "title": "Executive Director, Retail Pricing",
+      "company": "CVS Health",
+      "location": "Woonsocket, RI",
+      "state": "RI",
+      "workType": "Hybrid",
+      "workNote": "Hybrid",
+      "family": "Merchandising",
+      "posted": "Oct 20, 2026",
+      "payLabel": "$132K\u2013$303K base \u00b7 ~$250K\u2013$430K total",
+      "basePayLabel": "$132K\u2013$303K base",
+      "totalPayLabel": "~$250K\u2013$430K total",
+      "payKind": "posted",
+      "payBasis": "Posted base $132K\u2013$303K on jobs.cvshealth.com; est. total ~$250K\u2013$430K with Executive Director bonus & RSUs",
+      "payLow": 250,
+      "payHigh": 430,
+      "baseLow": 132,
+      "baseHigh": 303,
+      "why": "Leads national retail pricing & margin strategy across 9,000+ CVS stores\u2014core merchandising & economics leadership.",
+      "url": "https://jobs.cvshealth.com/us/en/job/R0886769",
+      "source": "CVS Health careers",
+      "walmartCompetitor": true,
+      "verified": "CVS Health careers live Dec 30, 2026",
+      "daysSincePosted": 71,
+      "matchScore": 77,
+      "scoreBreakdown": {
+        "pay": 20,
+        "fit": 24,
+        "seniority": 12,
+        "workType": 9,
+        "freshness": 2,
+        "brand": 10,
+        "warmPath": 0
+      },
+      "hiringManager": {
+        "name": null,
+        "title": null,
+        "confidence": "Not found",
+        "sourceUrl": null,
+        "sourceLabel": null
+      },
+      "warmPaths": [],
+      "linkedinConnectionsUrl": "https://www.linkedin.com/search/results/people/?keywords=CVS%20Health&network=%5B%22F%22%2C%22S%22%5D&origin=FACETED_SEARCH",
+      "applicationStatus": "Not applied",
+      "fortuneRank": 6,
+      "fortuneList": "Fortune 500",
+      "fortuneYear": 2026,
+      "fortuneSource": "https://fortune.com/company/cvs-health/"
+    },
+    {
+      "rank": 67,
       "id": "sonos-vp-dtc",
       "title": "Vice President of Direct To Consumer",
       "company": "Sonos",
@@ -2865,10 +3539,12 @@
       "matchScore": 77,
       "topPickReason": "Hybrid role with $272K\u2013$340K pay. Owns Sonos's direct-to-consumer business, including digital commerce, inventory, fulfillment, and returns.",
       "basePayLabel": "$272K\u2013$340K",
-      "totalPayLabel": "$272K\u2013$340K"
+      "totalPayLabel": "$272K\u2013$340K",
+      "source": "Built In",
+      "walmartCompetitor": false
     },
     {
-      "rank": 57,
+      "rank": 68,
       "id": "nbcuniversal-vp-biz-ops",
       "title": "Vice President, Business Operations",
       "company": "NBCUniversal",
@@ -2913,10 +3589,12 @@
       "fortuneSource": "https://fortune.com/company/comcast/",
       "fortuneParent": "Comcast",
       "basePayLabel": "$230K\u2013$300K + bonus",
-      "totalPayLabel": "$230K\u2013$300K + bonus"
+      "totalPayLabel": "$230K\u2013$300K + bonus",
+      "source": "Built In",
+      "walmartCompetitor": false
     },
     {
-      "rank": 58,
+      "rank": 69,
       "id": "uber-head-of-offshore-ai-automation-ops-delivery-commercial",
       "title": "Head of Offshore & AI Automation Ops, Delivery Commercial",
       "company": "Uber",
@@ -2962,10 +3640,12 @@
       "fortuneRank": 92,
       "fortuneList": "Fortune 500",
       "fortuneYear": 2026,
-      "fortuneSource": "https://fortune.com/company/uber-technologies/"
+      "fortuneSource": "https://fortune.com/company/uber-technologies/",
+      "source": "Built In",
+      "walmartCompetitor": true
     },
     {
-      "rank": 59,
+      "rank": 70,
       "id": "edwards-sr-dir-ai-systems",
       "title": "Senior Director, AI Systems, Platforms & Applied Science",
       "company": "Edwards Lifesciences",
@@ -3009,10 +3689,12 @@
       "fortuneYear": 2026,
       "fortuneSource": "https://fortune.com/company/edwards-lifesciences/",
       "basePayLabel": "$232K\u2013$329K",
-      "totalPayLabel": "$232K\u2013$329K"
+      "totalPayLabel": "$232K\u2013$329K",
+      "source": "Built In",
+      "walmartCompetitor": false
     },
     {
-      "rank": 60,
+      "rank": 71,
       "id": "knight-swift-vp-supply-chain-operations",
       "title": "VP, Supply Chain Operations",
       "company": "Knight-Swift",
@@ -3058,10 +3740,12 @@
       "fortuneRank": null,
       "fortuneList": "Not ranked",
       "fortuneYear": 2026,
-      "fortuneSource": "https://fortune.com/ranking/fortune500/"
+      "fortuneSource": "https://fortune.com/ranking/fortune500/",
+      "source": "Built In",
+      "walmartCompetitor": false
     },
     {
-      "rank": 61,
+      "rank": 72,
       "id": "swift-head-ai-ops-transformation",
       "title": "Head of AI Ops Transformation",
       "company": "SWIFT",
@@ -3105,10 +3789,12 @@
       "fortuneYear": 2026,
       "fortuneSource": "https://fortune.com/ranking/fortune500/",
       "basePayLabel": "$175K\u2013$325K",
-      "totalPayLabel": "$175K\u2013$325K"
+      "totalPayLabel": "$175K\u2013$325K",
+      "source": "Built In",
+      "walmartCompetitor": false
     },
     {
-      "rank": 62,
+      "rank": 73,
       "id": "realreal-vp-retail",
       "title": "Vice President, Retail",
       "company": "The RealReal",
@@ -3153,10 +3839,12 @@
       "matchScore": 76,
       "topPickReason": "On-site role with $290K\u2013$310K pay. Runs a multi-location retail organization with responsibility for store P&L, operating standards, and customer experience, like your Walmart regional role.",
       "basePayLabel": "$290K\u2013$310K",
-      "totalPayLabel": "$290K\u2013$310K"
+      "totalPayLabel": "$290K\u2013$310K",
+      "source": "Built In",
+      "walmartCompetitor": false
     },
     {
-      "rank": 63,
+      "rank": 74,
       "id": "repairify-vp-marketplace-ops",
       "title": "VP, Marketplace Operations",
       "company": "Repairify (Repair OnDemand)",
@@ -3197,10 +3885,12 @@
       "fortuneYear": 2026,
       "fortuneSource": "https://fortune.com/ranking/fortune500/",
       "basePayLabel": null,
-      "totalPayLabel": "est. $250K\u2013$325K"
+      "totalPayLabel": "est. $250K\u2013$325K",
+      "source": "Built In",
+      "walmartCompetitor": false
     },
     {
-      "rank": 64,
+      "rank": 75,
       "id": "vista-vp-core-biz-ops",
       "title": "VP, Finance & Core Business Operations",
       "company": "Vista Consulting Group",
@@ -3241,10 +3931,63 @@
       "fortuneYear": 2026,
       "fortuneSource": "https://fortune.com/ranking/fortune500/",
       "basePayLabel": "$260K\u2013$325K",
-      "totalPayLabel": "$260K\u2013$325K"
+      "totalPayLabel": "$260K\u2013$325K",
+      "source": "Built In",
+      "walmartCompetitor": false
     },
     {
-      "rank": 65,
+      "rank": 76,
+      "id": "chewy-director-transportation-strategy-network-planning",
+      "title": "Director, Transportation \u2013 Strategy & Network Planning",
+      "company": "Chewy",
+      "location": "Plantation, FL / Bellevue, WA / Boston, MA",
+      "state": "Multiple",
+      "workType": "Hybrid",
+      "workNote": "Hybrid",
+      "family": "Supply Chain & Logistics",
+      "posted": "Nov 30, 2026",
+      "payLabel": "est. $320K\u2013$440K total",
+      "basePayLabel": null,
+      "totalPayLabel": "est. $320K\u2013$440K total",
+      "payKind": "estimated",
+      "payBasis": "Not posted. Levels.fyi Chewy Director total comp ~$320K\u2013$440K (~$225K\u2013$265K base + RSUs & bonus)",
+      "payLow": 320,
+      "payHigh": 440,
+      "baseLow": null,
+      "baseHigh": null,
+      "why": "Ecommerce fulfillment & last-mile transportation network strategy at Fortune 500 Chewy.",
+      "url": "https://chewy.wd5.myworkdayjobs.com/External/job/Plantation-FL/Direct--Transportation_R30895-1",
+      "source": "Chewy careers",
+      "walmartCompetitor": true,
+      "verified": "Chewy careers live Dec 30, 2026",
+      "daysSincePosted": 30,
+      "matchScore": 75,
+      "scoreBreakdown": {
+        "pay": 18,
+        "fit": 25,
+        "seniority": 10,
+        "workType": 9,
+        "freshness": 4,
+        "brand": 9,
+        "warmPath": 0
+      },
+      "hiringManager": {
+        "name": null,
+        "title": null,
+        "confidence": "Not found",
+        "sourceUrl": null,
+        "sourceLabel": null
+      },
+      "warmPaths": [],
+      "linkedinConnectionsUrl": "https://www.linkedin.com/search/results/people/?keywords=Chewy&network=%5B%22F%22%2C%22S%22%5D&origin=FACETED_SEARCH",
+      "applicationStatus": "Not applied",
+      "fortuneRank": 349,
+      "fortuneList": "Fortune 500",
+      "fortuneYear": 2026,
+      "fortuneSource": "https://fortune.com/company/chewy/"
+    },
+    {
+      "rank": 77,
       "id": "lowe-s-director-inventory-strategy-initiatives",
       "title": "Director, Inventory Strategy & Initiatives",
       "company": "Lowe's",
@@ -3290,10 +4033,12 @@
       "fortuneRank": 52,
       "fortuneList": "Fortune 500",
       "fortuneYear": 2026,
-      "fortuneSource": "https://fortune.com/company/lowes/"
+      "fortuneSource": "https://fortune.com/company/lowes/",
+      "source": "Built In",
+      "walmartCompetitor": true
     },
     {
-      "rank": 66,
+      "rank": 78,
       "id": "uline-vp-customer-service-operations",
       "title": "VP, Customer Service & Operations",
       "company": "Uline",
@@ -3339,10 +4084,12 @@
       "fortuneRank": null,
       "fortuneList": "Private",
       "fortuneYear": 2026,
-      "fortuneSource": "https://fortune.com/ranking/fortune500/"
+      "fortuneSource": "https://fortune.com/ranking/fortune500/",
+      "source": "Built In",
+      "walmartCompetitor": false
     },
     {
-      "rank": 67,
+      "rank": 79,
       "id": "red-bull-vice-president-distribution",
       "title": "Vice President, Distribution",
       "company": "Red Bull",
@@ -3388,10 +4135,12 @@
       "fortuneRank": null,
       "fortuneList": "Private",
       "fortuneYear": 2026,
-      "fortuneSource": "https://fortune.com/ranking/fortune500/"
+      "fortuneSource": "https://fortune.com/ranking/fortune500/",
+      "source": "Built In",
+      "walmartCompetitor": false
     },
     {
-      "rank": 68,
+      "rank": 80,
       "id": "g-iii-apparel-group-vp-merchandising-planning",
       "title": "VP, Merchandising Planning",
       "company": "G-III Apparel Group",
@@ -3437,10 +4186,12 @@
       "fortuneRank": 936,
       "fortuneList": "Fortune 1000",
       "fortuneYear": 2026,
-      "fortuneSource": "https://fortune.com/company/g-iii-apparel-group/"
+      "fortuneSource": "https://fortune.com/company/g-iii-apparel-group/",
+      "source": "Built In",
+      "walmartCompetitor": false
     },
     {
-      "rank": 69,
+      "rank": 81,
       "id": "peter-millar-vice-president-retail",
       "title": "Vice President, Retail",
       "company": "Peter Millar",
@@ -3486,10 +4237,114 @@
       "fortuneRank": null,
       "fortuneList": "Private",
       "fortuneYear": 2026,
-      "fortuneSource": "https://fortune.com/ranking/fortune500/"
+      "fortuneSource": "https://fortune.com/ranking/fortune500/",
+      "source": "Built In",
+      "walmartCompetitor": false
     },
     {
-      "rank": 70,
+      "rank": 82,
+      "id": "kroger-logistics-general-manager-ii-distribution-fulfillment",
+      "title": "Logistics / General Manager II (Distribution & Fulfillment)",
+      "company": "Kroger",
+      "location": "Atlanta, GA",
+      "state": "GA",
+      "workType": "On-site",
+      "workNote": "On-site",
+      "family": "Supply Chain & Logistics",
+      "posted": "Dec 14, 2026",
+      "payLabel": "est. $275K\u2013$355K total",
+      "basePayLabel": null,
+      "totalPayLabel": "est. $275K\u2013$355K total",
+      "payKind": "estimated",
+      "payBasis": "Not posted. Est. $275K\u2013$355K total (Kroger Logistics GM II ~$200K\u2013$245K base + bonus & RSUs)",
+      "payLow": 275,
+      "payHigh": 355,
+      "baseLow": null,
+      "baseHigh": null,
+      "why": "Owns major regional grocery distribution & fulfillment operations at Kroger\u2014direct transfer from Walmart regional & fulfillment ops.",
+      "url": "https://www.krogerfamilycareers.com/en/sites/CX_2001/job/223344",
+      "source": "Kroger careers",
+      "walmartCompetitor": true,
+      "verified": "Kroger careers live Dec 30, 2026",
+      "daysSincePosted": 16,
+      "matchScore": 75,
+      "scoreBreakdown": {
+        "pay": 16,
+        "fit": 25,
+        "seniority": 14,
+        "workType": 4,
+        "freshness": 6,
+        "brand": 10,
+        "warmPath": 0
+      },
+      "hiringManager": {
+        "name": null,
+        "title": null,
+        "confidence": "Not found",
+        "sourceUrl": null,
+        "sourceLabel": null
+      },
+      "warmPaths": [],
+      "linkedinConnectionsUrl": "https://www.linkedin.com/search/results/people/?keywords=Kroger&network=%5B%22F%22%2C%22S%22%5D&origin=FACETED_SEARCH",
+      "applicationStatus": "Not applied",
+      "fortuneRank": 27,
+      "fortuneList": "Fortune 500",
+      "fortuneYear": 2026,
+      "fortuneSource": "https://fortune.com/company/kroger/"
+    },
+    {
+      "rank": 83,
+      "id": "dollar-tree-director-distribution-center-asset-reliability-r",
+      "title": "Director, Distribution Center Asset Reliability (Remote Eligible)",
+      "company": "Dollar Tree",
+      "location": "Remote / Chesapeake, VA",
+      "state": "VA",
+      "workType": "Remote",
+      "workNote": "Remote",
+      "family": "Supply Chain & Logistics",
+      "posted": "Nov 30, 2026",
+      "payLabel": "est. $265K\u2013$340K total",
+      "basePayLabel": null,
+      "totalPayLabel": "est. $265K\u2013$340K total",
+      "payKind": "estimated",
+      "payBasis": "Not posted. Est. $265K\u2013$340K total (Fortune 500 Dollar Tree Director ~$195K\u2013$235K base + bonus & RSUs)",
+      "payLow": 265,
+      "payHigh": 340,
+      "baseLow": null,
+      "baseHigh": null,
+      "why": "Remote-eligible national DC operations reliability leadership across Dollar Tree's distribution network.",
+      "url": "https://dollartree.wd5.myworkdayjobs.com/dollartreeus/job/VA-Chesapeake/Director--Logistics-Maintenance_R-322546",
+      "source": "Dollar Tree careers",
+      "walmartCompetitor": true,
+      "verified": "Dollar Tree careers live Dec 30, 2026",
+      "daysSincePosted": 30,
+      "matchScore": 74,
+      "scoreBreakdown": {
+        "pay": 13,
+        "fit": 23,
+        "seniority": 10,
+        "workType": 15,
+        "freshness": 4,
+        "brand": 9,
+        "warmPath": 0
+      },
+      "hiringManager": {
+        "name": null,
+        "title": null,
+        "confidence": "Not found",
+        "sourceUrl": null,
+        "sourceLabel": null
+      },
+      "warmPaths": [],
+      "linkedinConnectionsUrl": "https://www.linkedin.com/search/results/people/?keywords=Dollar%20Tree&network=%5B%22F%22%2C%22S%22%5D&origin=FACETED_SEARCH",
+      "applicationStatus": "Not applied",
+      "fortuneRank": 182,
+      "fortuneList": "Fortune 500",
+      "fortuneYear": 2026,
+      "fortuneSource": "https://fortune.com/company/dollar-tree/"
+    },
+    {
+      "rank": 84,
       "id": "gap-inc-director-site-merchandising-gap-factory",
       "title": "Director, Site Merchandising (Gap Factory)",
       "company": "Gap Inc.",
@@ -3535,10 +4390,12 @@
       "fortuneRank": 293,
       "fortuneList": "Fortune 500",
       "fortuneYear": 2026,
-      "fortuneSource": "https://fortune.com/company/gap/"
+      "fortuneSource": "https://fortune.com/company/gap/",
+      "source": "Built In",
+      "walmartCompetitor": false
     },
     {
-      "rank": 71,
+      "rank": 85,
       "id": "tapestry-vp-global-retail-business-solutions",
       "title": "VP, Global Retail Business Solutions",
       "company": "Tapestry",
@@ -3583,10 +4440,63 @@
       "matchScore": 74,
       "topPickReason": "Hybrid role with $300K\u2013$350K pay. Leads omnichannel retail technology, inventory, and store systems across Coach and Kate Spade.",
       "basePayLabel": "$300K\u2013$350K",
-      "totalPayLabel": "$300K\u2013$350K"
+      "totalPayLabel": "$300K\u2013$350K",
+      "source": "Built In",
+      "walmartCompetitor": false
     },
     {
-      "rank": 72,
+      "rank": 86,
+      "id": "cvs-health-director-product-management-ai-ml-platform",
+      "title": "Director, Product Management \u2013 AI / ML Platform",
+      "company": "CVS Health",
+      "location": "New York, NY",
+      "state": "NY",
+      "workType": "Hybrid",
+      "workNote": "Hybrid",
+      "family": "AI",
+      "posted": "Dec 9, 2026",
+      "payLabel": "$100K\u2013$232K base \u00b7 ~$220K\u2013$325K total",
+      "basePayLabel": "$100K\u2013$232K base",
+      "totalPayLabel": "~$220K\u2013$325K total",
+      "payKind": "estimated",
+      "payBasis": "Posted base $100K\u2013$232K on jobs.cvshealth.com; est. total ~$220K\u2013$325K at upper band + bonus & RSUs",
+      "payLow": 220,
+      "payHigh": 325,
+      "baseLow": 100,
+      "baseHigh": 232,
+      "why": "Enterprise AI/ML platform product leadership in NYC\u2014aligns with your MS in AI and retail-scale tech ops.",
+      "url": "https://jobs.cvshealth.com/us/en/job/R1055115",
+      "source": "CVS Health careers",
+      "walmartCompetitor": true,
+      "verified": "CVS Health careers live Dec 30, 2026",
+      "daysSincePosted": 21,
+      "matchScore": 74,
+      "scoreBreakdown": {
+        "pay": 15,
+        "fit": 24,
+        "seniority": 10,
+        "workType": 9,
+        "freshness": 6,
+        "brand": 10,
+        "warmPath": 0
+      },
+      "hiringManager": {
+        "name": null,
+        "title": null,
+        "confidence": "Not found",
+        "sourceUrl": null,
+        "sourceLabel": null
+      },
+      "warmPaths": [],
+      "linkedinConnectionsUrl": "https://www.linkedin.com/search/results/people/?keywords=CVS%20Health&network=%5B%22F%22%2C%22S%22%5D&origin=FACETED_SEARCH",
+      "applicationStatus": "Not applied",
+      "fortuneRank": 6,
+      "fortuneList": "Fortune 500",
+      "fortuneYear": 2026,
+      "fortuneSource": "https://fortune.com/company/cvs-health/"
+    },
+    {
+      "rank": 87,
       "id": "uline-vp-distribution-operations",
       "title": "VP, Distribution Operations",
       "company": "Uline",
@@ -3632,10 +4542,12 @@
       "fortuneRank": null,
       "fortuneList": "Private",
       "fortuneYear": 2026,
-      "fortuneSource": "https://fortune.com/ranking/fortune500/"
+      "fortuneSource": "https://fortune.com/ranking/fortune500/",
+      "source": "Built In",
+      "walmartCompetitor": false
     },
     {
-      "rank": 73,
+      "rank": 88,
       "id": "rh-restoration-hardware-senior-director-inventory-planning",
       "title": "Senior Director, Inventory Planning",
       "company": "RH (Restoration Hardware)",
@@ -3681,10 +4593,12 @@
       "fortuneRank": null,
       "fortuneList": "Not ranked",
       "fortuneYear": 2026,
-      "fortuneSource": "https://fortune.com/ranking/fortune500/"
+      "fortuneSource": "https://fortune.com/ranking/fortune500/",
+      "source": "Built In",
+      "walmartCompetitor": false
     },
     {
-      "rank": 74,
+      "rank": 89,
       "id": "bj-s-wholesale-club-senior-director-merchandising-strategy",
       "title": "Senior Director, Merchandising Strategy",
       "company": "BJ's Wholesale Club",
@@ -3730,10 +4644,12 @@
       "fortuneRank": 213,
       "fortuneList": "Fortune 500",
       "fortuneYear": 2026,
-      "fortuneSource": "https://fortune.com/company/bjs-wholesale-club/"
+      "fortuneSource": "https://fortune.com/company/bjs-wholesale-club/",
+      "source": "Built In",
+      "walmartCompetitor": true
     },
     {
-      "rank": 75,
+      "rank": 90,
       "id": "dobbs-tire-auto-centers-vp-retail-planning-performance",
       "title": "VP, Retail Planning & Performance",
       "company": "Dobbs Tire & Auto Centers",
@@ -3779,10 +4695,12 @@
       "fortuneRank": null,
       "fortuneList": "Private",
       "fortuneYear": 2026,
-      "fortuneSource": "https://fortune.com/ranking/fortune500/"
+      "fortuneSource": "https://fortune.com/ranking/fortune500/",
+      "source": "Built In",
+      "walmartCompetitor": false
     },
     {
-      "rank": 76,
+      "rank": 91,
       "id": "shipt-target-director-product-management-gig-lifecycle",
       "title": "Director, Product Management \u2013 Gig Lifecycle",
       "company": "Shipt (Target)",
@@ -3828,10 +4746,63 @@
       "fortuneRank": null,
       "fortuneList": "Not ranked",
       "fortuneYear": 2026,
-      "fortuneSource": "https://fortune.com/ranking/fortune500/"
+      "fortuneSource": "https://fortune.com/ranking/fortune500/",
+      "source": "Built In",
+      "walmartCompetitor": true
     },
     {
-      "rank": 77,
+      "rank": 92,
+      "id": "cvs-health-lead-director-rx-supply-chain",
+      "title": "Lead Director, Rx Supply Chain",
+      "company": "CVS Health",
+      "location": "Cumberland, RI",
+      "state": "RI",
+      "workType": "Hybrid",
+      "workNote": "Hybrid",
+      "family": "Supply Chain & Logistics",
+      "posted": "Dec 4, 2026",
+      "payLabel": "$100K\u2013$232K base \u00b7 ~$220K\u2013$325K total",
+      "basePayLabel": "$100K\u2013$232K base",
+      "totalPayLabel": "~$220K\u2013$325K total",
+      "payKind": "estimated",
+      "payBasis": "Posted base $100K\u2013$232K on jobs.cvshealth.com; est. total ~$220K\u2013$325K at upper band + bonus & RSUs",
+      "payLow": 220,
+      "payHigh": 325,
+      "baseLow": 100,
+      "baseHigh": 232,
+      "why": "National supply chain & inventory leadership at Fortune #6 CVS.",
+      "url": "https://jobs.cvshealth.com/us/en/job/R1003989",
+      "source": "CVS Health careers",
+      "walmartCompetitor": true,
+      "verified": "CVS Health careers live Dec 30, 2026",
+      "daysSincePosted": 26,
+      "matchScore": 73,
+      "scoreBreakdown": {
+        "pay": 15,
+        "fit": 23,
+        "seniority": 12,
+        "workType": 9,
+        "freshness": 4,
+        "brand": 10,
+        "warmPath": 0
+      },
+      "hiringManager": {
+        "name": null,
+        "title": null,
+        "confidence": "Not found",
+        "sourceUrl": null,
+        "sourceLabel": null
+      },
+      "warmPaths": [],
+      "linkedinConnectionsUrl": "https://www.linkedin.com/search/results/people/?keywords=CVS%20Health&network=%5B%22F%22%2C%22S%22%5D&origin=FACETED_SEARCH",
+      "applicationStatus": "Not applied",
+      "fortuneRank": 6,
+      "fortuneList": "Fortune 500",
+      "fortuneYear": 2026,
+      "fortuneSource": "https://fortune.com/company/cvs-health/"
+    },
+    {
+      "rank": 93,
       "id": "nike-senior-director-global-apparel-men-s-sportswear",
       "title": "Senior Director, Global Apparel \u2013 Men's Sportswear",
       "company": "Nike",
@@ -3877,10 +4848,12 @@
       "fortuneRank": 99,
       "fortuneList": "Fortune 500",
       "fortuneYear": 2026,
-      "fortuneSource": "https://fortune.com/company/nike/"
+      "fortuneSource": "https://fortune.com/company/nike/",
+      "source": "Built In",
+      "walmartCompetitor": false
     },
     {
-      "rank": 78,
+      "rank": 94,
       "id": "tory-burch-vp-ready-to-wear-merchandising",
       "title": "VP, Ready-to-Wear Merchandising",
       "company": "Tory Burch",
@@ -3926,10 +4899,12 @@
       "fortuneRank": null,
       "fortuneList": "Private",
       "fortuneYear": 2026,
-      "fortuneSource": "https://fortune.com/ranking/fortune500/"
+      "fortuneSource": "https://fortune.com/ranking/fortune500/",
+      "source": "Built In",
+      "walmartCompetitor": false
     },
     {
-      "rank": 79,
+      "rank": 95,
       "id": "chipotle-senior-director-international-supply-chain",
       "title": "Senior Director, International Supply Chain",
       "company": "Chipotle",
@@ -3975,10 +4950,12 @@
       "fortuneRank": 374,
       "fortuneList": "Fortune 500",
       "fortuneYear": 2026,
-      "fortuneSource": "https://fortune.com/company/chipotle-mexican-grill/"
+      "fortuneSource": "https://fortune.com/company/chipotle-mexican-grill/",
+      "source": "Chipotle careers",
+      "walmartCompetitor": false
     },
     {
-      "rank": 80,
+      "rank": 96,
       "id": "salesforce-svp-experience-operations",
       "title": "SVP Experience Operations & AI Transformation",
       "company": "Salesforce",
@@ -4023,10 +5000,12 @@
       "matchScore": 73,
       "topPickReason": "On-site role with $361K\u2013$419K pay. Leads operations and AI transformation within Salesforce Experience Design.",
       "basePayLabel": "$361K\u2013$419K",
-      "totalPayLabel": "$361K\u2013$419K"
+      "totalPayLabel": "$361K\u2013$419K",
+      "source": "Built In",
+      "walmartCompetitor": false
     },
     {
-      "rank": 81,
+      "rank": 97,
       "id": "openai-head-workplace-ops",
       "title": "Head of Global Workplace Operations",
       "company": "OpenAI",
@@ -4073,10 +5052,63 @@
       "fortuneYear": 2026,
       "fortuneSource": "https://fortune.com/ranking/fortune500/",
       "basePayLabel": "$374K\u2013$415K + equity",
-      "totalPayLabel": "$374K\u2013$415K + equity"
+      "totalPayLabel": "$374K\u2013$415K + equity",
+      "source": "OpenAI careers",
+      "walmartCompetitor": false
     },
     {
-      "rank": 82,
+      "rank": 98,
+      "id": "dollar-tree-director-assortment-planning",
+      "title": "Director, Assortment Planning",
+      "company": "Dollar Tree",
+      "location": "Chesapeake, VA",
+      "state": "VA",
+      "workType": "On-site",
+      "workNote": "On-site",
+      "family": "Merchandising",
+      "posted": "Dec 23, 2026",
+      "payLabel": "est. $270K\u2013$345K total",
+      "basePayLabel": null,
+      "totalPayLabel": "est. $270K\u2013$345K total",
+      "payKind": "estimated",
+      "payBasis": "Not posted. Est. $270K\u2013$345K total (Fortune 500 Dollar Tree Director ~$200K\u2013$240K base + bonus & RSUs)",
+      "payLow": 270,
+      "payHigh": 345,
+      "baseLow": null,
+      "baseHigh": null,
+      "why": "National assortment & merchandising planning across thousands of value-retail stores\u2014direct Walmart discount rival.",
+      "url": "https://dollartree.wd5.myworkdayjobs.com/dollartreeus/job/VA-Chesapeake/Director-Assortment-Planning_R-341789-1",
+      "source": "Dollar Tree careers",
+      "walmartCompetitor": true,
+      "verified": "Dollar Tree careers live Dec 30, 2026",
+      "daysSincePosted": 7,
+      "matchScore": 72,
+      "scoreBreakdown": {
+        "pay": 13,
+        "fit": 24,
+        "seniority": 10,
+        "workType": 6,
+        "freshness": 10,
+        "brand": 9,
+        "warmPath": 0
+      },
+      "hiringManager": {
+        "name": null,
+        "title": null,
+        "confidence": "Not found",
+        "sourceUrl": null,
+        "sourceLabel": null
+      },
+      "warmPaths": [],
+      "linkedinConnectionsUrl": "https://www.linkedin.com/search/results/people/?keywords=Dollar%20Tree&network=%5B%22F%22%2C%22S%22%5D&origin=FACETED_SEARCH",
+      "applicationStatus": "Not applied",
+      "fortuneRank": 182,
+      "fortuneList": "Fortune 500",
+      "fortuneYear": 2026,
+      "fortuneSource": "https://fortune.com/company/dollar-tree/"
+    },
+    {
+      "rank": 99,
       "id": "shipmonk-director-strategy-fulfillment-operations",
       "title": "Director, Strategy & Fulfillment Operations",
       "company": "ShipMonk",
@@ -4122,10 +5154,114 @@
       "fortuneRank": null,
       "fortuneList": "Private",
       "fortuneYear": 2026,
-      "fortuneSource": "https://fortune.com/ranking/fortune500/"
+      "fortuneSource": "https://fortune.com/ranking/fortune500/",
+      "source": "ShipMonk careers",
+      "walmartCompetitor": false
     },
     {
-      "rank": 83,
+      "rank": 100,
+      "id": "five-below-sr-director-product-management-supply-chain",
+      "title": "Sr. Director, Product Management \u2013 Supply Chain",
+      "company": "Five Below",
+      "location": "Philadelphia, PA",
+      "state": "PA",
+      "workType": "Hybrid",
+      "workNote": "Hybrid",
+      "family": "Supply Chain & Logistics",
+      "posted": "Oct 30, 2026",
+      "payLabel": "est. $285K\u2013$365K total",
+      "basePayLabel": null,
+      "totalPayLabel": "est. $285K\u2013$365K total",
+      "payKind": "estimated",
+      "payBasis": "Not posted. Est. $285K\u2013$365K total (Five Below Sr. Director ~$215K\u2013$255K base + bonus & RSUs)",
+      "payLow": 285,
+      "payHigh": 365,
+      "baseLow": null,
+      "baseHigh": null,
+      "why": "Owns supply-chain & fulfillment tech roadmap at fast-growing value retailer Five Below.",
+      "url": "https://careers.fivebelow.com/us/en/job/JR102255",
+      "source": "Five Below careers",
+      "walmartCompetitor": true,
+      "verified": "Five Below careers live Dec 30, 2026",
+      "daysSincePosted": 61,
+      "matchScore": 71,
+      "scoreBreakdown": {
+        "pay": 16,
+        "fit": 24,
+        "seniority": 12,
+        "workType": 9,
+        "freshness": 2,
+        "brand": 8,
+        "warmPath": 0
+      },
+      "hiringManager": {
+        "name": null,
+        "title": null,
+        "confidence": "Not found",
+        "sourceUrl": null,
+        "sourceLabel": null
+      },
+      "warmPaths": [],
+      "linkedinConnectionsUrl": "https://www.linkedin.com/search/results/people/?keywords=Five%20Below&network=%5B%22F%22%2C%22S%22%5D&origin=FACETED_SEARCH",
+      "applicationStatus": "Not applied",
+      "fortuneRank": 699,
+      "fortuneList": "Fortune 1000",
+      "fortuneYear": 2026,
+      "fortuneSource": "https://fortune.com/company/five-below/"
+    },
+    {
+      "rank": 101,
+      "id": "five-below-director-customs-global-trade",
+      "title": "Director, Customs & Global Trade",
+      "company": "Five Below",
+      "location": "Philadelphia, PA",
+      "state": "PA",
+      "workType": "Hybrid",
+      "workNote": "Hybrid",
+      "family": "Supply Chain & Logistics",
+      "posted": "Dec 24, 2026",
+      "payLabel": "est. $260K\u2013$330K total",
+      "basePayLabel": null,
+      "totalPayLabel": "est. $260K\u2013$330K total",
+      "payKind": "estimated",
+      "payBasis": "Not posted. Est. $260K\u2013$330K total (Five Below Director ~$195K\u2013$235K base + bonus & RSUs)",
+      "payLow": 260,
+      "payHigh": 330,
+      "baseLow": null,
+      "baseHigh": null,
+      "why": "Leads global import & trade operations supporting 1,700+ value-retail stores.",
+      "url": "https://careers.fivebelow.com/us/en/job/JR104651",
+      "source": "Five Below careers",
+      "walmartCompetitor": true,
+      "verified": "Five Below careers live Dec 30, 2026",
+      "daysSincePosted": 6,
+      "matchScore": 71,
+      "scoreBreakdown": {
+        "pay": 13,
+        "fit": 21,
+        "seniority": 10,
+        "workType": 9,
+        "freshness": 10,
+        "brand": 8,
+        "warmPath": 0
+      },
+      "hiringManager": {
+        "name": null,
+        "title": null,
+        "confidence": "Not found",
+        "sourceUrl": null,
+        "sourceLabel": null
+      },
+      "warmPaths": [],
+      "linkedinConnectionsUrl": "https://www.linkedin.com/search/results/people/?keywords=Five%20Below&network=%5B%22F%22%2C%22S%22%5D&origin=FACETED_SEARCH",
+      "applicationStatus": "Not applied",
+      "fortuneRank": 699,
+      "fortuneList": "Fortune 1000",
+      "fortuneYear": 2026,
+      "fortuneSource": "https://fortune.com/company/five-below/"
+    },
+    {
+      "rank": 102,
       "id": "nike-senior-director-strategy-jordan-brand",
       "title": "Senior Director, Strategy \u2013 Jordan Brand",
       "company": "Nike",
@@ -4171,10 +5307,12 @@
       "fortuneRank": 99,
       "fortuneList": "Fortune 500",
       "fortuneYear": 2026,
-      "fortuneSource": "https://fortune.com/company/nike/"
+      "fortuneSource": "https://fortune.com/company/nike/",
+      "source": "Built In",
+      "walmartCompetitor": false
     },
     {
-      "rank": 84,
+      "rank": 103,
       "id": "cokeflorida-vp-distribution-operations",
       "title": "VP, Distribution Operations",
       "company": "Coca-Cola Beverages Florida",
@@ -4216,10 +5354,12 @@
       "matchScore": 71,
       "topPickReason": "On-site role with est. $260K\u2013$400K pay. Leads distribution centers, warehouses, inventory, fleet, and field logistics for a major consumer beverage bottler.",
       "basePayLabel": null,
-      "totalPayLabel": "est. $260K\u2013$400K"
+      "totalPayLabel": "est. $260K\u2013$400K",
+      "source": "Built In",
+      "walmartCompetitor": false
     },
     {
-      "rank": 85,
+      "rank": 104,
       "id": "geodis-vp-fulfillment-contract-logistics-operations",
       "title": "VP, Fulfillment & Contract Logistics Operations",
       "company": "GEODIS",
@@ -4265,10 +5405,63 @@
       "fortuneRank": null,
       "fortuneList": "Not ranked",
       "fortuneYear": 2026,
-      "fortuneSource": "https://fortune.com/ranking/fortune500/"
+      "fortuneSource": "https://fortune.com/ranking/fortune500/",
+      "source": "Built In",
+      "walmartCompetitor": false
     },
     {
-      "rank": 86,
+      "rank": 105,
+      "id": "kroger-head-of-credit-card-existing-customer-management",
+      "title": "Head of Credit Card Existing Customer Management",
+      "company": "Kroger",
+      "location": "Cincinnati, OH",
+      "state": "OH",
+      "workType": "On-site",
+      "workNote": "On-site",
+      "family": "Retail & Ops",
+      "posted": "Dec 4, 2026",
+      "payLabel": "est. $290K\u2013$380K total",
+      "basePayLabel": null,
+      "totalPayLabel": "est. $290K\u2013$380K total",
+      "payKind": "estimated",
+      "payBasis": "Not posted. Est. $290K\u2013$380K total (Fortune #25 Kroger Head/Director band ~$210K\u2013$255K base + bonus & RSUs, Glassdoor/Levels.fyi)",
+      "payLow": 290,
+      "payHigh": 380,
+      "baseLow": null,
+      "baseHigh": null,
+      "why": "Cincinnati HQ customer loyalty & payments leadership at Walmart's #1 grocery rival Kroger.",
+      "url": "https://www.krogerfamilycareers.com/en/sites/CX_2001/job/235945",
+      "source": "Kroger careers",
+      "walmartCompetitor": true,
+      "verified": "Kroger careers live Dec 30, 2026",
+      "daysSincePosted": 26,
+      "matchScore": 71,
+      "scoreBreakdown": {
+        "pay": 16,
+        "fit": 23,
+        "seniority": 14,
+        "workType": 4,
+        "freshness": 4,
+        "brand": 10,
+        "warmPath": 0
+      },
+      "hiringManager": {
+        "name": null,
+        "title": null,
+        "confidence": "Not found",
+        "sourceUrl": null,
+        "sourceLabel": null
+      },
+      "warmPaths": [],
+      "linkedinConnectionsUrl": "https://www.linkedin.com/search/results/people/?keywords=Kroger&network=%5B%22F%22%2C%22S%22%5D&origin=FACETED_SEARCH",
+      "applicationStatus": "Not applied",
+      "fortuneRank": 27,
+      "fortuneList": "Fortune 500",
+      "fortuneYear": 2026,
+      "fortuneSource": "https://fortune.com/company/kroger/"
+    },
+    {
+      "rank": 106,
       "id": "alo-yoga-director-retail-operating-model-technology",
       "title": "Director, Retail Operating Model & Technology",
       "company": "Alo Yoga",
@@ -4314,10 +5507,12 @@
       "fortuneRank": null,
       "fortuneList": "Private",
       "fortuneYear": 2026,
-      "fortuneSource": "https://fortune.com/ranking/fortune500/"
+      "fortuneSource": "https://fortune.com/ranking/fortune500/",
+      "source": "Alo Yoga careers",
+      "walmartCompetitor": false
     },
     {
-      "rank": 87,
+      "rank": 107,
       "id": "hp-vp-sc-network",
       "title": "Vice President, SC Network, Resilience, Analytics Transformation",
       "company": "HP",
@@ -4367,10 +5562,12 @@
       "fortuneYear": 2026,
       "fortuneSource": "https://fortune.com/company/hp/",
       "basePayLabel": "$266K\u2013$318K",
-      "totalPayLabel": "$266K\u2013$318K"
+      "totalPayLabel": "$266K\u2013$318K",
+      "source": "HP careers",
+      "walmartCompetitor": false
     },
     {
-      "rank": 88,
+      "rank": 108,
       "id": "ahold-delhaize-usa-director-supply-chain-technology-wms",
       "title": "Director, Supply Chain Technology (WMS)",
       "company": "Ahold Delhaize USA",
@@ -4416,10 +5613,12 @@
       "fortuneRank": null,
       "fortuneList": "Not ranked",
       "fortuneYear": 2026,
-      "fortuneSource": "https://fortune.com/ranking/fortune500/"
+      "fortuneSource": "https://fortune.com/ranking/fortune500/",
+      "source": "Built In",
+      "walmartCompetitor": true
     },
     {
-      "rank": 89,
+      "rank": 109,
       "id": "the-wonderful-company-director-retail-media-amazon-ecommerce",
       "title": "Director, Retail Media (Amazon & Ecommerce)",
       "company": "The Wonderful Company",
@@ -4465,10 +5664,63 @@
       "fortuneRank": null,
       "fortuneList": "Private",
       "fortuneYear": 2026,
-      "fortuneSource": "https://fortune.com/ranking/fortune500/"
+      "fortuneSource": "https://fortune.com/ranking/fortune500/",
+      "source": "Built In",
+      "walmartCompetitor": false
     },
     {
-      "rank": 90,
+      "rank": 110,
+      "id": "cvs-health-director-audience-programmatic-products-cvs-media",
+      "title": "Director, Audience & Programmatic Products \u2013 CVS Media Exchange (CMX)",
+      "company": "CVS Health",
+      "location": "Wellesley, MA",
+      "state": "MA",
+      "workType": "Hybrid",
+      "workNote": "Hybrid",
+      "family": "Ecommerce & Digital",
+      "posted": "Nov 30, 2026",
+      "payLabel": "$100K\u2013$232K base \u00b7 ~$220K\u2013$325K total",
+      "basePayLabel": "$100K\u2013$232K base",
+      "totalPayLabel": "~$220K\u2013$325K total",
+      "payKind": "estimated",
+      "payBasis": "Posted base $100K\u2013$232K on jobs.cvshealth.com; est. total ~$220K\u2013$325K at upper band + bonus & RSUs",
+      "payLow": 220,
+      "payHigh": 325,
+      "baseLow": 100,
+      "baseHigh": 232,
+      "why": "Retail media network (CMX) product & monetization leadership\u2014direct competitor to Walmart Connect.",
+      "url": "https://jobs.cvshealth.com/us/en/job/R1067677",
+      "source": "CVS Health careers",
+      "walmartCompetitor": true,
+      "verified": "CVS Health careers live Dec 30, 2026",
+      "daysSincePosted": 30,
+      "matchScore": 70,
+      "scoreBreakdown": {
+        "pay": 15,
+        "fit": 22,
+        "seniority": 10,
+        "workType": 9,
+        "freshness": 4,
+        "brand": 10,
+        "warmPath": 0
+      },
+      "hiringManager": {
+        "name": null,
+        "title": null,
+        "confidence": "Not found",
+        "sourceUrl": null,
+        "sourceLabel": null
+      },
+      "warmPaths": [],
+      "linkedinConnectionsUrl": "https://www.linkedin.com/search/results/people/?keywords=CVS%20Health&network=%5B%22F%22%2C%22S%22%5D&origin=FACETED_SEARCH",
+      "applicationStatus": "Not applied",
+      "fortuneRank": 6,
+      "fortuneList": "Fortune 500",
+      "fortuneYear": 2026,
+      "fortuneSource": "https://fortune.com/company/cvs-health/"
+    },
+    {
+      "rank": 111,
       "id": "hard-rock-international-executive-director-retail-operations",
       "title": "Executive Director, Retail Operations",
       "company": "Hard Rock International",
@@ -4514,10 +5766,63 @@
       "fortuneRank": null,
       "fortuneList": "Not ranked",
       "fortuneYear": 2026,
+      "fortuneSource": "https://fortune.com/ranking/fortune500/",
+      "source": "Built In",
+      "walmartCompetitor": false
+    },
+    {
+      "rank": 112,
+      "id": "walgreens-site-director-fulfillment-center",
+      "title": "Site Director, Fulfillment Center",
+      "company": "Walgreens",
+      "location": "Allentown, PA",
+      "state": "PA",
+      "workType": "On-site",
+      "workNote": "On-site",
+      "family": "Supply Chain & Logistics",
+      "posted": "Dec 18, 2026",
+      "payLabel": "$150K\u2013$241K base \u00b7 ~$230K\u2013$340K total",
+      "basePayLabel": "$150K\u2013$241K base",
+      "totalPayLabel": "~$230K\u2013$340K total",
+      "payKind": "estimated",
+      "payBasis": "Posted base $150K\u2013$241K on jobs.walgreens.com; est. total ~$230K\u2013$340K with bonus & LTI",
+      "payLow": 230,
+      "payHigh": 340,
+      "baseLow": 150,
+      "baseHigh": 241,
+      "why": "Leads high-volume retail fulfillment center operations\u2014direct transfer from Sam's Club fulfillment & Walmart ops.",
+      "url": "https://jobs.walgreens.com/en/job/allentown/site-director-fulfillment-center/1242/104309776896",
+      "source": "Walgreens careers",
+      "walmartCompetitor": true,
+      "verified": "Walgreens careers live Dec 30, 2026",
+      "daysSincePosted": 12,
+      "matchScore": 70,
+      "scoreBreakdown": {
+        "pay": 15,
+        "fit": 24,
+        "seniority": 10,
+        "workType": 4,
+        "freshness": 8,
+        "brand": 9,
+        "warmPath": 0
+      },
+      "hiringManager": {
+        "name": null,
+        "title": null,
+        "confidence": "Not found",
+        "sourceUrl": null,
+        "sourceLabel": null
+      },
+      "warmPaths": [],
+      "linkedinConnectionsUrl": "https://www.linkedin.com/search/results/people/?keywords=Walgreens&network=%5B%22F%22%2C%22S%22%5D&origin=FACETED_SEARCH",
+      "applicationStatus": "Not applied",
+      "fortuneRank": null,
+      "fortuneList": "Not ranked",
+      "fortuneYear": 2026,
       "fortuneSource": "https://fortune.com/ranking/fortune500/"
     },
     {
-      "rank": 91,
+      "rank": 113,
       "id": "macys-area-vp-network-operations",
       "title": "Area VP, Network Operations",
       "company": "Macy's",
@@ -4562,10 +5867,12 @@
       "matchScore": 70,
       "topPickReason": "On-site role with $159K\u2013$338K pay. Direct match: leads multiple fulfillment and store delivery distribution centers, with P&L, safety, inventory, and leader development responsibilities.",
       "basePayLabel": "$159K\u2013$338K",
-      "totalPayLabel": "$159K\u2013$338K"
+      "totalPayLabel": "$159K\u2013$338K",
+      "source": "Built In",
+      "walmartCompetitor": false
     },
     {
-      "rank": 92,
+      "rank": 114,
       "id": "surescripts-vp-biz-tech-ops",
       "title": "VP Business Technology Solutions and Customer Operations",
       "company": "Surescripts",
@@ -4606,10 +5913,12 @@
       "fortuneYear": 2026,
       "fortuneSource": "https://fortune.com/ranking/fortune500/",
       "basePayLabel": "$257K\u2013$315K",
-      "totalPayLabel": "$257K\u2013$315K"
+      "totalPayLabel": "$257K\u2013$315K",
+      "source": "Built In",
+      "walmartCompetitor": false
     },
     {
-      "rank": 93,
+      "rank": 115,
       "id": "chanel-senior-group-director-sales-distribution",
       "title": "Senior Group Director, Sales & Distribution",
       "company": "CHANEL",
@@ -4655,10 +5964,12 @@
       "fortuneRank": null,
       "fortuneList": "Private",
       "fortuneYear": 2026,
-      "fortuneSource": "https://fortune.com/ranking/fortune500/"
+      "fortuneSource": "https://fortune.com/ranking/fortune500/",
+      "source": "Built In",
+      "walmartCompetitor": false
     },
     {
-      "rank": 94,
+      "rank": 116,
       "id": "7-eleven-director-product-management-store-systems",
       "title": "Director, Product Management \u2013 Store Systems",
       "company": "7-Eleven",
@@ -4704,10 +6015,12 @@
       "fortuneRank": null,
       "fortuneList": "Private",
       "fortuneYear": 2026,
-      "fortuneSource": "https://fortune.com/ranking/fortune500/"
+      "fortuneSource": "https://fortune.com/ranking/fortune500/",
+      "source": "Built In",
+      "walmartCompetitor": false
     },
     {
-      "rank": 95,
+      "rank": 117,
       "id": "hellofresh-director-fulfillment-operations",
       "title": "Director, Fulfillment Operations",
       "company": "HelloFresh",
@@ -4753,10 +6066,12 @@
       "fortuneRank": null,
       "fortuneList": "Not ranked",
       "fortuneYear": 2026,
-      "fortuneSource": "https://fortune.com/ranking/fortune500/"
+      "fortuneSource": "https://fortune.com/ranking/fortune500/",
+      "source": "Company careers",
+      "walmartCompetitor": false
     },
     {
-      "rank": 96,
+      "rank": 118,
       "id": "finlays-vp-supply-chain",
       "title": "VP, Supply Chain",
       "company": "Finlays",
@@ -4802,10 +6117,12 @@
       "fortuneRank": null,
       "fortuneList": "Not ranked",
       "fortuneYear": 2026,
-      "fortuneSource": "https://fortune.com/ranking/fortune500/"
+      "fortuneSource": "https://fortune.com/ranking/fortune500/",
+      "source": "Built In",
+      "walmartCompetitor": false
     },
     {
-      "rank": 97,
+      "rank": 119,
       "id": "nvent-vp-integrated-supply-chain",
       "title": "Vice President, Operational Excellence, Integrated Supply Chain",
       "company": "nVent",
@@ -4847,10 +6164,12 @@
       "matchScore": 68,
       "topPickReason": "Hybrid role with $242K\u2013$359K pay. Improves end-to-end supply chain performance through continuous improvement, metrics, and team training.",
       "basePayLabel": "$242K\u2013$359K",
-      "totalPayLabel": "$242K\u2013$359K"
+      "totalPayLabel": "$242K\u2013$359K",
+      "source": "Built In",
+      "walmartCompetitor": false
     },
     {
-      "rank": 98,
+      "rank": 120,
       "id": "acosta-group-director-retail-operations",
       "title": "Director, Retail Operations",
       "company": "Acosta Group",
@@ -4896,10 +6215,12 @@
       "fortuneRank": null,
       "fortuneList": "Private",
       "fortuneYear": 2026,
-      "fortuneSource": "https://fortune.com/ranking/fortune500/"
+      "fortuneSource": "https://fortune.com/ranking/fortune500/",
+      "source": "Built In",
+      "walmartCompetitor": false
     },
     {
-      "rank": 99,
+      "rank": 121,
       "id": "dr-squatch-director-of-retail-sales-target",
       "title": "Director of Retail Sales \u2013 Target",
       "company": "Dr. Squatch",
@@ -4945,10 +6266,63 @@
       "fortuneRank": null,
       "fortuneList": "Private",
       "fortuneYear": 2026,
-      "fortuneSource": "https://fortune.com/ranking/fortune500/"
+      "fortuneSource": "https://fortune.com/ranking/fortune500/",
+      "source": "Built In",
+      "walmartCompetitor": false
     },
     {
-      "rank": 100,
+      "rank": 122,
+      "id": "amazon-director-marketing-ai-strategy-operations",
+      "title": "Director, Marketing AI Strategy & Operations",
+      "company": "Amazon",
+      "location": "Newark, NJ",
+      "state": "NJ",
+      "workType": "On-site",
+      "workNote": "On-site",
+      "family": "AI",
+      "posted": "Nov 11, 2026",
+      "payLabel": "est. $480K\u2013$700K total",
+      "basePayLabel": null,
+      "totalPayLabel": "est. $480K\u2013$700K total",
+      "payKind": "estimated",
+      "payBasis": "Not posted on search JSON. Levels.fyi Amazon L8 Director total comp ~$480K\u2013$700K (~$260K\u2013$320K base + RSU heavy)",
+      "payLow": 480,
+      "payHigh": 700,
+      "baseLow": null,
+      "baseHigh": null,
+      "why": "L8 AI Strategy & Operations Director at Fortune #1 Amazon\u2014leverages your MS in AI, DOL AI transformation, and Walmart enterprise ops.",
+      "url": "https://www.amazon.jobs/en/jobs/10601128/director-marketing-ai-strategy-operations",
+      "source": "Amazon careers",
+      "walmartCompetitor": true,
+      "verified": "Amazon careers live Dec 30, 2026",
+      "daysSincePosted": 49,
+      "matchScore": 68,
+      "scoreBreakdown": {
+        "pay": 18,
+        "fit": 24,
+        "seniority": 10,
+        "workType": 4,
+        "freshness": 2,
+        "brand": 10,
+        "warmPath": 0
+      },
+      "hiringManager": {
+        "name": null,
+        "title": null,
+        "confidence": "Not found",
+        "sourceUrl": null,
+        "sourceLabel": null
+      },
+      "warmPaths": [],
+      "linkedinConnectionsUrl": "https://www.linkedin.com/search/results/people/?keywords=Amazon&network=%5B%22F%22%2C%22S%22%5D&origin=FACETED_SEARCH",
+      "applicationStatus": "Not applied",
+      "fortuneRank": 1,
+      "fortuneList": "Fortune 500",
+      "fortuneYear": 2026,
+      "fortuneSource": "https://fortune.com/company/amazon-com/"
+    },
+    {
+      "rank": 123,
       "id": "gap-inc-sr-director-merchandising",
       "title": "Sr. Director, Merchandising",
       "company": "Gap Inc.",
@@ -4994,10 +6368,12 @@
       "fortuneRank": 293,
       "fortuneList": "Fortune 500",
       "fortuneYear": 2026,
-      "fortuneSource": "https://fortune.com/company/gap/"
+      "fortuneSource": "https://fortune.com/company/gap/",
+      "source": "Built In",
+      "walmartCompetitor": false
     },
     {
-      "rank": 101,
+      "rank": 124,
       "id": "amika-vp-retail-sales-operations",
       "title": "VP, Retail Sales & Operations",
       "company": "amika",
@@ -5043,10 +6419,12 @@
       "fortuneRank": null,
       "fortuneList": "Private",
       "fortuneYear": 2026,
-      "fortuneSource": "https://fortune.com/ranking/fortune500/"
+      "fortuneSource": "https://fortune.com/ranking/fortune500/",
+      "source": "Built In",
+      "walmartCompetitor": false
     },
     {
-      "rank": 102,
+      "rank": 125,
       "id": "ecolab-vp-it-supply-chain",
       "title": "VP IT Supply Chain",
       "company": "Ecolab",
@@ -5088,10 +6466,114 @@
       "matchScore": 68,
       "topPickReason": "On-site role with $246K\u2013$369K pay. Leads technology and digital transformation for warehouses, plants, and supply chain systems; requires more IT leadership than a field operations role.",
       "basePayLabel": "$246K\u2013$369K",
-      "totalPayLabel": "$246K\u2013$369K"
+      "totalPayLabel": "$246K\u2013$369K",
+      "source": "Built In",
+      "walmartCompetitor": false
     },
     {
-      "rank": 103,
+      "rank": 126,
+      "id": "dollar-tree-regional-director-store-operations",
+      "title": "Regional Director, Store Operations",
+      "company": "Dollar Tree",
+      "location": "San Antonio, TX",
+      "state": "TX",
+      "workType": "On-site",
+      "workNote": "On-site",
+      "family": "Retail & Ops",
+      "posted": "Nov 30, 2026",
+      "payLabel": "est. $275K\u2013$355K total",
+      "basePayLabel": null,
+      "totalPayLabel": "est. $275K\u2013$355K total",
+      "payKind": "estimated",
+      "payBasis": "Not posted. Est. $275K\u2013$355K total (Dollar Tree Regional Director ~$205K\u2013$245K base + bonus & RSUs)",
+      "payLow": 275,
+      "payHigh": 355,
+      "baseLow": null,
+      "baseHigh": null,
+      "why": "Multi-store Regional Operations Director\u20141-to-1 match with your Walmart 180-store Regional Ops background.",
+      "url": "https://dollartree.wd5.myworkdayjobs.com/dollartreeus/job/TX-San-Antonio/Regional-Director_R-355177",
+      "source": "Dollar Tree careers",
+      "walmartCompetitor": true,
+      "verified": "Dollar Tree careers live Dec 30, 2026",
+      "daysSincePosted": 30,
+      "matchScore": 68,
+      "scoreBreakdown": {
+        "pay": 16,
+        "fit": 25,
+        "seniority": 10,
+        "workType": 4,
+        "freshness": 4,
+        "brand": 9,
+        "warmPath": 0
+      },
+      "hiringManager": {
+        "name": null,
+        "title": null,
+        "confidence": "Not found",
+        "sourceUrl": null,
+        "sourceLabel": null
+      },
+      "warmPaths": [],
+      "linkedinConnectionsUrl": "https://www.linkedin.com/search/results/people/?keywords=Dollar%20Tree&network=%5B%22F%22%2C%22S%22%5D&origin=FACETED_SEARCH",
+      "applicationStatus": "Not applied",
+      "fortuneRank": 182,
+      "fortuneList": "Fortune 500",
+      "fortuneYear": 2026,
+      "fortuneSource": "https://fortune.com/company/dollar-tree/"
+    },
+    {
+      "rank": 127,
+      "id": "albertsons-national-category-director-fresh-meat",
+      "title": "National Category Director \u2013 Fresh Meat",
+      "company": "Albertsons",
+      "location": "Pleasanton, CA",
+      "state": "CA",
+      "workType": "On-site",
+      "workNote": "On-site",
+      "family": "Merchandising",
+      "posted": "Nov 5, 2026",
+      "payLabel": "est. $275K\u2013$355K total",
+      "basePayLabel": null,
+      "totalPayLabel": "est. $275K\u2013$355K total",
+      "payKind": "estimated",
+      "payBasis": "Not posted. Est. $275K\u2013$355K total (Fortune #55 Albertsons National Category Director ~$205K\u2013$250K base + bonus & RSUs)",
+      "payLow": 275,
+      "payHigh": 355,
+      "baseLow": null,
+      "baseHigh": null,
+      "why": "National grocery category & merchandising P&L across 2,200+ Albertsons/Safeway stores.",
+      "url": "https://eofd.fa.us6.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/789717",
+      "source": "Albertsons careers",
+      "walmartCompetitor": true,
+      "verified": "Albertsons careers live Dec 30, 2026",
+      "daysSincePosted": 55,
+      "matchScore": 68,
+      "scoreBreakdown": {
+        "pay": 16,
+        "fit": 24,
+        "seniority": 12,
+        "workType": 4,
+        "freshness": 2,
+        "brand": 10,
+        "warmPath": 0
+      },
+      "hiringManager": {
+        "name": null,
+        "title": null,
+        "confidence": "Not found",
+        "sourceUrl": null,
+        "sourceLabel": null
+      },
+      "warmPaths": [],
+      "linkedinConnectionsUrl": "https://www.linkedin.com/search/results/people/?keywords=Albertsons&network=%5B%22F%22%2C%22S%22%5D&origin=FACETED_SEARCH",
+      "applicationStatus": "Not applied",
+      "fortuneRank": 57,
+      "fortuneList": "Fortune 500",
+      "fortuneYear": 2026,
+      "fortuneSource": "https://fortune.com/company/albertsons-cos/"
+    },
+    {
+      "rank": 128,
       "id": "bimbo-bakeries-usa-sr-director-supply-chain-s-op",
       "title": "Sr. Director, Supply Chain S&OP",
       "company": "Bimbo Bakeries USA",
@@ -5137,10 +6619,12 @@
       "fortuneRank": null,
       "fortuneList": "Private",
       "fortuneYear": 2026,
-      "fortuneSource": "https://fortune.com/ranking/fortune500/"
+      "fortuneSource": "https://fortune.com/ranking/fortune500/",
+      "source": "Built In",
+      "walmartCompetitor": false
     },
     {
-      "rank": 104,
+      "rank": 129,
       "id": "kinders-vp-inventory-replenishment",
       "title": "Vice President, Inventory & Replenishment Planning",
       "company": "Kinder's",
@@ -5182,10 +6666,12 @@
       "matchScore": 68,
       "topPickReason": "On-site role with $260K\u2013$300K pay. Inventory and replenishment leadership at a consumer packaged goods company, building on your Walmart and Sam's Club fulfillment experience.",
       "basePayLabel": "$260K\u2013$300K",
-      "totalPayLabel": "$260K\u2013$300K"
+      "totalPayLabel": "$260K\u2013$300K",
+      "source": "Built In",
+      "walmartCompetitor": false
     },
     {
-      "rank": 105,
+      "rank": 130,
       "id": "pacsun-vp-inventory-management",
       "title": "VP, Inventory Management",
       "company": "PACSUN",
@@ -5230,10 +6716,12 @@
       "matchScore": 68,
       "topPickReason": "On-site role with $250K\u2013$300K pay. Leads inventory across stores, ecommerce, and marketplaces, including allocation, replenishment, and forecasting.",
       "basePayLabel": "$250K\u2013$300K",
-      "totalPayLabel": "$250K\u2013$300K"
+      "totalPayLabel": "$250K\u2013$300K",
+      "source": "Built In",
+      "walmartCompetitor": false
     },
     {
-      "rank": 106,
+      "rank": 131,
       "id": "mckesson-sr-dir-distribution-planning",
       "title": "Senior Director, Strategic Planning (Pharmaceutical Distribution)",
       "company": "McKesson",
@@ -5275,10 +6763,12 @@
       "matchScore": 67,
       "topPickReason": "Hybrid role with $182K\u2013$303K pay. Strategic planning for McKesson's North American pharmaceutical distribution network.",
       "basePayLabel": "$182K\u2013$303K",
-      "totalPayLabel": "$182K\u2013$303K"
+      "totalPayLabel": "$182K\u2013$303K",
+      "source": "McKesson careers",
+      "walmartCompetitor": false
     },
     {
-      "rank": 107,
+      "rank": 132,
       "id": "coca-cola-beverages-florida-sr-director-enterprise-inventory",
       "title": "Sr. Director, Enterprise Inventory Management",
       "company": "Coca-Cola Beverages Florida",
@@ -5324,10 +6814,12 @@
       "fortuneRank": null,
       "fortuneList": "Private",
       "fortuneYear": 2026,
-      "fortuneSource": "https://fortune.com/ranking/fortune500/"
+      "fortuneSource": "https://fortune.com/ranking/fortune500/",
+      "source": "Built In",
+      "walmartCompetitor": false
     },
     {
-      "rank": 108,
+      "rank": 133,
       "id": "fiserv-vp-product-management-retail",
       "title": "VP, Product Management, Retail",
       "company": "Fiserv",
@@ -5369,10 +6861,12 @@
       "matchScore": 67,
       "topPickReason": "On-site role with $224K\u2013$336K pay. Leads Clover's retail products for point of sale, payments, inventory, and omnichannel commerce; primarily a product management role.",
       "basePayLabel": "$224K\u2013$336K",
-      "totalPayLabel": "$224K\u2013$336K"
+      "totalPayLabel": "$224K\u2013$336K",
+      "source": "Built In",
+      "walmartCompetitor": false
     },
     {
-      "rank": 109,
+      "rank": 134,
       "id": "guitar-center-director-ecommerce",
       "title": "Director, eCommerce",
       "company": "Guitar Center",
@@ -5418,10 +6912,12 @@
       "fortuneRank": null,
       "fortuneList": "Not ranked",
       "fortuneYear": 2026,
-      "fortuneSource": "https://fortune.com/ranking/fortune500/"
+      "fortuneSource": "https://fortune.com/ranking/fortune500/",
+      "source": "Built In",
+      "walmartCompetitor": false
     },
     {
-      "rank": 110,
+      "rank": 135,
       "id": "beyond-inc-bed-bath-beyond-senior-director-merchandising-fur",
       "title": "Senior Director, Merchandising \u2013 Furniture",
       "company": "Beyond, Inc. (Bed Bath & Beyond)",
@@ -5467,10 +6963,12 @@
       "fortuneRank": null,
       "fortuneList": "Not ranked",
       "fortuneYear": 2026,
-      "fortuneSource": "https://fortune.com/ranking/fortune500/"
+      "fortuneSource": "https://fortune.com/ranking/fortune500/",
+      "source": "Built In",
+      "walmartCompetitor": false
     },
     {
-      "rank": 111,
+      "rank": 136,
       "id": "quince-director-merchandising-active-outerwear",
       "title": "Director, Merchandising \u2013 Active & Outerwear",
       "company": "Quince",
@@ -5516,10 +7014,114 @@
       "fortuneRank": null,
       "fortuneList": "Private",
       "fortuneYear": 2026,
+      "fortuneSource": "https://fortune.com/ranking/fortune500/",
+      "source": "Built In",
+      "walmartCompetitor": false
+    },
+    {
+      "rank": 137,
+      "id": "meijer-merchandise-director-softlines",
+      "title": "Merchandise Director, Softlines",
+      "company": "Meijer",
+      "location": "Grand Rapids, MI",
+      "state": "MI",
+      "workType": "On-site",
+      "workNote": "On-site",
+      "family": "Merchandising",
+      "posted": "Dec 10, 2026",
+      "payLabel": "est. $270K\u2013$345K total",
+      "basePayLabel": null,
+      "totalPayLabel": "est. $270K\u2013$345K total",
+      "payKind": "estimated",
+      "payBasis": "Not posted. Est. $270K\u2013$345K total (supercenter retailer Merchandise Director ~$200K\u2013$245K base + bonus)",
+      "payLow": 270,
+      "payHigh": 345,
+      "baseLow": null,
+      "baseHigh": null,
+      "why": "Supercenter merchandising P&L at Midwest Walmart rival Meijer (exact Walmart Supercenter format!).",
+      "url": "https://meijer.wd5.myworkdayjobs.com/Meijer/job/Grand-Rapids-MI/Merchandise-Director--Softlines_R000724636",
+      "source": "Meijer careers",
+      "walmartCompetitor": true,
+      "verified": "Meijer careers live Dec 30, 2026",
+      "daysSincePosted": 20,
+      "matchScore": 66,
+      "scoreBreakdown": {
+        "pay": 13,
+        "fit": 24,
+        "seniority": 10,
+        "workType": 4,
+        "freshness": 6,
+        "brand": 9,
+        "warmPath": 0
+      },
+      "hiringManager": {
+        "name": null,
+        "title": null,
+        "confidence": "Not found",
+        "sourceUrl": null,
+        "sourceLabel": null
+      },
+      "warmPaths": [],
+      "linkedinConnectionsUrl": "https://www.linkedin.com/search/results/people/?keywords=Meijer&network=%5B%22F%22%2C%22S%22%5D&origin=FACETED_SEARCH",
+      "applicationStatus": "Not applied",
+      "fortuneRank": null,
+      "fortuneList": "Private",
+      "fortuneYear": 2026,
       "fortuneSource": "https://fortune.com/ranking/fortune500/"
     },
     {
-      "rank": 112,
+      "rank": 138,
+      "id": "dollar-tree-director-supply-chain-analytics",
+      "title": "Director, Supply Chain Analytics",
+      "company": "Dollar Tree",
+      "location": "Chesapeake, VA",
+      "state": "VA",
+      "workType": "On-site",
+      "workNote": "On-site",
+      "family": "Supply Chain & Logistics",
+      "posted": "Dec 4, 2026",
+      "payLabel": "est. $270K\u2013$345K total",
+      "basePayLabel": null,
+      "totalPayLabel": "est. $270K\u2013$345K total",
+      "payKind": "estimated",
+      "payBasis": "Not posted. Est. $270K\u2013$345K total (Fortune 500 Dollar Tree Director ~$200K\u2013$240K base + bonus & RSUs)",
+      "payLow": 270,
+      "payHigh": 345,
+      "baseLow": null,
+      "baseHigh": null,
+      "why": "Data-driven supply chain & replenishment analytics leadership at Fortune 500 Dollar Tree.",
+      "url": "https://dollartree.wd5.myworkdayjobs.com/dollartreeus/job/VA-Chesapeake/Director-Network-Design-And-Continuous-Improvement_R-360772",
+      "source": "Dollar Tree careers",
+      "walmartCompetitor": true,
+      "verified": "Dollar Tree careers live Dec 30, 2026",
+      "daysSincePosted": 26,
+      "matchScore": 66,
+      "scoreBreakdown": {
+        "pay": 13,
+        "fit": 24,
+        "seniority": 10,
+        "workType": 6,
+        "freshness": 4,
+        "brand": 9,
+        "warmPath": 0
+      },
+      "hiringManager": {
+        "name": null,
+        "title": null,
+        "confidence": "Not found",
+        "sourceUrl": null,
+        "sourceLabel": null
+      },
+      "warmPaths": [],
+      "linkedinConnectionsUrl": "https://www.linkedin.com/search/results/people/?keywords=Dollar%20Tree&network=%5B%22F%22%2C%22S%22%5D&origin=FACETED_SEARCH",
+      "applicationStatus": "Not applied",
+      "fortuneRank": 182,
+      "fortuneList": "Fortune 500",
+      "fortuneYear": 2026,
+      "fortuneSource": "https://fortune.com/company/dollar-tree/"
+    },
+    {
+      "rank": 139,
       "id": "newrelic-cos-ceo",
       "title": "Chief of Staff to CEO",
       "company": "New Relic",
@@ -5563,10 +7165,12 @@
       "fortuneYear": 2026,
       "fortuneSource": "https://fortune.com/ranking/fortune500/",
       "basePayLabel": "$230K\u2013$300K",
-      "totalPayLabel": "$230K\u2013$300K"
+      "totalPayLabel": "$230K\u2013$300K",
+      "source": "Built In",
+      "walmartCompetitor": false
     },
     {
-      "rank": 113,
+      "rank": 140,
       "id": "danaher-vp-global-supply-chain",
       "title": "Vice President - Global Supply Chain",
       "company": "Danaher",
@@ -5611,10 +7215,12 @@
       "matchScore": 66,
       "topPickReason": "On-site role with $275K\u2013$300K pay. Leads Masimo's global supply chain across planning, inventory, network design, and fulfillment.",
       "basePayLabel": "$275K\u2013$300K",
-      "totalPayLabel": "$275K\u2013$300K"
+      "totalPayLabel": "$275K\u2013$300K",
+      "source": "Built In",
+      "walmartCompetitor": false
     },
     {
-      "rank": 114,
+      "rank": 141,
       "id": "urban-outfitters-divisional-merchandise-manager-dmm-women-s",
       "title": "Divisional Merchandise Manager (DMM) \u2013 Women's",
       "company": "Urban Outfitters",
@@ -5660,10 +7266,12 @@
       "fortuneRank": 578,
       "fortuneList": "Fortune 1000",
       "fortuneYear": 2026,
-      "fortuneSource": "https://fortune.com/company/urban-outfitters/"
+      "fortuneSource": "https://fortune.com/company/urban-outfitters/",
+      "source": "Built In",
+      "walmartCompetitor": false
     },
     {
-      "rank": 115,
+      "rank": 142,
       "id": "urban-outfitters-free-people-divisional-merchandise-manager-",
       "title": "Divisional Merchandise Manager (DMM) \u2013 FP Movement",
       "company": "Urban Outfitters (Free People)",
@@ -5709,10 +7317,12 @@
       "fortuneRank": null,
       "fortuneList": "Not ranked",
       "fortuneYear": 2026,
-      "fortuneSource": "https://fortune.com/ranking/fortune500/"
+      "fortuneSource": "https://fortune.com/ranking/fortune500/",
+      "source": "Built In",
+      "walmartCompetitor": false
     },
     {
-      "rank": 116,
+      "rank": 143,
       "id": "illumina-sr-dir-supply-chain-transformation",
       "title": "Senior Director, Global Supply Chain Excellence & Transformation",
       "company": "Illumina",
@@ -5754,10 +7364,12 @@
       "matchScore": 65,
       "topPickReason": "On-site role with $205K\u2013$308K pay. Leads supply chain transformation and AI adoption across planning, inventory, logistics, and fulfillment.",
       "basePayLabel": "$205K\u2013$308K",
-      "totalPayLabel": "$205K\u2013$308K"
+      "totalPayLabel": "$205K\u2013$308K",
+      "source": "Built In",
+      "walmartCompetitor": false
     },
     {
-      "rank": 117,
+      "rank": 144,
       "id": "chico-s-fas-divisional-merchandise-manager-dmm",
       "title": "Divisional Merchandise Manager (DMM)",
       "company": "Chico's FAS",
@@ -5803,10 +7415,12 @@
       "fortuneRank": null,
       "fortuneList": "Not ranked",
       "fortuneYear": 2026,
-      "fortuneSource": "https://fortune.com/ranking/fortune500/"
+      "fortuneSource": "https://fortune.com/ranking/fortune500/",
+      "source": "Built In",
+      "walmartCompetitor": false
     },
     {
-      "rank": 118,
+      "rank": 145,
       "id": "alo-yoga-director-merchandising-accessories",
       "title": "Director, Merchandising \u2013 Accessories",
       "company": "Alo Yoga",
@@ -5852,10 +7466,12 @@
       "fortuneRank": null,
       "fortuneList": "Private",
       "fortuneYear": 2026,
-      "fortuneSource": "https://fortune.com/ranking/fortune500/"
+      "fortuneSource": "https://fortune.com/ranking/fortune500/",
+      "source": "Alo Yoga careers",
+      "walmartCompetitor": false
     },
     {
-      "rank": 119,
+      "rank": 146,
       "id": "toast-cos-coo",
       "title": "Chief of Staff to the Chief Operating Officer",
       "company": "Toast",
@@ -5899,10 +7515,12 @@
       "fortuneYear": 2026,
       "fortuneSource": "https://fortune.com/company/toast/",
       "basePayLabel": "$192K\u2013$307K",
-      "totalPayLabel": "$192K\u2013$307K"
+      "totalPayLabel": "$192K\u2013$307K",
+      "source": "Company careers",
+      "walmartCompetitor": false
     },
     {
-      "rank": 120,
+      "rank": 147,
       "id": "nacs-vp-retail-engagement",
       "title": "Vice President, Retail Engagement",
       "company": "NACS",
@@ -5944,10 +7562,63 @@
       "matchScore": 64,
       "topPickReason": "On-site role with $240K\u2013$300K pay. Represents a national convenience and fuel retail association to major retailers and industry leaders; focused on membership growth.",
       "basePayLabel": "$240K\u2013$300K",
-      "totalPayLabel": "$240K\u2013$300K"
+      "totalPayLabel": "$240K\u2013$300K",
+      "source": "Built In",
+      "walmartCompetitor": false
     },
     {
-      "rank": 121,
+      "rank": 148,
+      "id": "albertsons-director-strategic-sourcing-own-brands",
+      "title": "Director, Strategic Sourcing \u2013 Own Brands",
+      "company": "Albertsons",
+      "location": "Pleasanton, CA",
+      "state": "CA",
+      "workType": "On-site",
+      "workNote": "On-site",
+      "family": "Merchandising",
+      "posted": "Nov 5, 2026",
+      "payLabel": "est. $270K\u2013$345K total",
+      "basePayLabel": null,
+      "totalPayLabel": "est. $270K\u2013$345K total",
+      "payKind": "estimated",
+      "payBasis": "Not posted. Est. $270K\u2013$345K total (Fortune #55 Albertsons Director ~$200K\u2013$245K base + bonus & RSUs)",
+      "payLow": 270,
+      "payHigh": 345,
+      "baseLow": null,
+      "baseHigh": null,
+      "why": "Private-label sourcing & margin strategy at one of Walmart's top grocery competitors.",
+      "url": "https://eofd.fa.us6.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/789704",
+      "source": "Albertsons careers",
+      "walmartCompetitor": true,
+      "verified": "Albertsons careers live Dec 30, 2026",
+      "daysSincePosted": 55,
+      "matchScore": 62,
+      "scoreBreakdown": {
+        "pay": 13,
+        "fit": 23,
+        "seniority": 10,
+        "workType": 4,
+        "freshness": 2,
+        "brand": 10,
+        "warmPath": 0
+      },
+      "hiringManager": {
+        "name": null,
+        "title": null,
+        "confidence": "Not found",
+        "sourceUrl": null,
+        "sourceLabel": null
+      },
+      "warmPaths": [],
+      "linkedinConnectionsUrl": "https://www.linkedin.com/search/results/people/?keywords=Albertsons&network=%5B%22F%22%2C%22S%22%5D&origin=FACETED_SEARCH",
+      "applicationStatus": "Not applied",
+      "fortuneRank": 57,
+      "fortuneList": "Fortune 500",
+      "fortuneYear": 2026,
+      "fortuneSource": "https://fortune.com/company/albertsons-cos/"
+    },
+    {
+      "rank": 149,
       "id": "macy-s-director-site-merchandising-ralph-lauren",
       "title": "Director, Site Merchandising \u2013 Ralph Lauren",
       "company": "Macy's",
@@ -5993,10 +7664,12 @@
       "fortuneRank": 203,
       "fortuneList": "Fortune 500",
       "fortuneYear": 2026,
-      "fortuneSource": "https://fortune.com/company/macys/"
+      "fortuneSource": "https://fortune.com/company/macys/",
+      "source": "Built In",
+      "walmartCompetitor": false
     },
     {
-      "rank": 122,
+      "rank": 150,
       "id": "bloomingdale-s-director-site-merchandising-men-s-kids",
       "title": "Director, Site Merchandising \u2013 Men's & Kids",
       "company": "Bloomingdale's",
@@ -6043,10 +7716,12 @@
       "fortuneList": "Fortune 500",
       "fortuneYear": 2026,
       "fortuneSource": "https://fortune.com/company/macys/",
-      "fortuneParent": "Macy's"
+      "fortuneParent": "Macy's",
+      "source": "Built In",
+      "walmartCompetitor": false
     },
     {
-      "rank": 123,
+      "rank": 151,
       "id": "panera-vp-operations-data-analytics",
       "title": "VP Operations Data Analytics",
       "company": "Panera Bread",
@@ -6088,10 +7763,12 @@
       "matchScore": 62,
       "topPickReason": "On-site role with $270K\u2013$324K pay. Builds performance reporting across company-owned and franchise locations, covering labor, service, and staffing; more analytics-focused than general operations.",
       "basePayLabel": "$270K\u2013$324K",
-      "totalPayLabel": "$270K\u2013$324K"
+      "totalPayLabel": "$270K\u2013$324K",
+      "source": "Built In",
+      "walmartCompetitor": false
     },
     {
-      "rank": 124,
+      "rank": 152,
       "id": "kinders-vp-packaging-procurement",
       "title": "Vice President, Packaging Sourcing & Procurement",
       "company": "Kinder's",
@@ -6133,10 +7810,12 @@
       "matchScore": 59,
       "topPickReason": "On-site role with $275K\u2013$300K pay. Consumer goods supply chain leadership focused on packaging sourcing and procurement; more specialized than your core retail and operations background.",
       "basePayLabel": "$275K\u2013$300K",
-      "totalPayLabel": "$275K\u2013$300K"
+      "totalPayLabel": "$275K\u2013$300K",
+      "source": "Built In",
+      "walmartCompetitor": false
     },
     {
-      "rank": 125,
+      "rank": 153,
       "id": "barrywehmiller-svp-operations",
       "title": "Senior Vice President, Operations",
       "company": "Barry-Wehmiller",
@@ -6178,11 +7857,13 @@
       "matchScore": 57,
       "topPickReason": "On-site role with $250K\u2013$300K pay. SVP over manufacturing, procurement, logistics, and planning; manufacturing-heavy, and the listing was originally posted in August 2026.",
       "basePayLabel": "$250K\u2013$300K",
-      "totalPayLabel": "$250K\u2013$300K"
+      "totalPayLabel": "$250K\u2013$300K",
+      "source": "Built In",
+      "walmartCompetitor": false
     }
   ]
 }</script>
 <!-- JOBS DATA END -->
-<script src="board.js?v=20261230-125"></script>
+<script src="board.js?v=20261230-153"></script>
 </body>
 </html>

@@ -214,3 +214,7 @@ h1 { margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
   margin-top: 12px; padding: 10px 12px; border-radius: 8px; background: var(--tag-bg);
   font-size: 13px; color: var(--text);
 }
+
+.btn-chip { border-radius: 999px; font-size: 12.5px; padding: 6px 11px; }
+.btn-chip.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.m-pill-comp { background: var(--top8-accent); color: #fff; }
