@@ -4,6 +4,8 @@ let workFilter = "All";
 let familyFilter = "All";
 let wmCompOnly = false;
 let krogerOnly = false;
+let vpOnly = false;
+let beatsOnly = false;
 let noMoveOnly = false;
 let twoDaysOnly = false;
 
@@ -181,10 +183,8 @@ function shortLoc(j) {
 }
 
 function shortPay(j) {
-  if (j.basePayLabel && j.totalPayLabel && j.basePayLabel !== j.totalPayLabel) {
-    return j.basePayLabel + " · " + j.totalPayLabel;
-  }
-  return j.payLabel || "";
+  if (j.cardPayLabel) return j.cardPayLabel;
+  return j.payLabel || "Pay not posted";
 }
 
 function renderCard(j, isTop8) {
@@ -199,6 +199,7 @@ function renderCard(j, isTop8) {
     ${fortune ? '<span class="card-fortune">· ' + esc(fortune) + "</span>" : ""}
     ${internalHtml}
     ${isNew(j) ? '<span class="card-new">NEW</span>' : ""}
+    ${j.beatsWalmart ? '<span class="card-new">Beats Walmart</span>' : ""}
   </div>
   <div class="card-co" title="${esc(j.company)}">${esc(j.company)}</div>
   <div class="card-title" title="${esc(j.title)}">${esc(j.title)}</div>
@@ -239,7 +240,9 @@ function openModal(j) {
     </div>
     ${j.rank <= 8 && j.topPickReason ? '<div class="m-block"><strong>Top pick reason</strong>' + esc(j.topPickReason) + "</div>" : ""}
     <div class="m-block"><strong>Why it fits</strong>${esc(j.why)}</div>
-    <div class="m-block"><strong>Pay source</strong>${j.payKind === "posted" ? "Posted range" : (j.basePayLabel && j.basePayLabel.includes("equity (not disclosed)") ? "Posted base" : j.basePayLabel ? "Posted base · Est. total" : "Estimated total")} — ${esc(j.payBasis)}</div>
+    <div class="m-block"><strong>Posted pay</strong>${esc(j.cardPayLabel || "Pay not posted")}</div>
+    ${j.estimateDetail ? '<div class="m-block"><strong>Our estimate of total incl. bonus/stock</strong>' + esc(j.estimateDetail) + "</div>" : ""}
+    <div class="m-block"><strong>Pay source</strong>${esc(j.payBasis)}</div>
     <div class="m-block"><strong>Listing source</strong>${esc(j.source || "Company careers")}</div>
     <div class="m-block"><strong>Likely hiring manager</strong>${hmHtml}</div>
     <div class="m-block"><strong>Warm paths</strong>${warmHtml}</div>
@@ -365,6 +368,14 @@ document.getElementById("kroger-btn").addEventListener("click", () => {
   renderAll();
 });
 
+document.getElementById("vp-only-btn").addEventListener("click", () => {
+  vpOnly = !vpOnly;
+  renderAll();
+});
+document.getElementById("beats-walmart-btn").addEventListener("click", () => {
+  beatsOnly = !beatsOnly;
+  renderAll();
+});
 document.getElementById("starred-btn").addEventListener("click", () => {
   starredOnly = !starredOnly;
   renderAll();
@@ -389,7 +400,7 @@ document.getElementById("hidden-btn").addEventListener("click", () => {
   hiddenOnly = !hiddenOnly;
   renderAll();
 });
-["wm-comp-btn", "kroger-btn", "starred-btn", "new-btn", "no-move-btn", "two-days-btn"].forEach(id => {
+["wm-comp-btn", "kroger-btn", "starred-btn", "new-btn", "no-move-btn", "two-days-btn", "vp-only-btn", "beats-walmart-btn"].forEach(id => {
   document.getElementById(id).addEventListener("click", () => { hiddenOnly = false; }, true);
 });
 ["min-match", "min-pay", "state-filter", "source-filter", "status-filter", "fortune-filter", "sort-by"].forEach(id => {
@@ -497,6 +508,8 @@ function getFiltered() {
     if (newOnly && !isNew(j)) return false;
     if (wmCompOnly && !j.walmartCompetitor) return false;
     if (krogerOnly && !/kroger|84\.51/i.test(j.company)) return false;
+    if (vpOnly && !j.vpPlus) return false;
+    if (beatsOnly && !j.beatsWalmart) return false;
     if (workFilter !== "All" && j.workType !== workFilter) return false;
     if (familyFilter !== "All" && j.family !== familyFilter) return false;
     if (j.matchScore < minMatch) return false;
@@ -527,7 +540,7 @@ function renderAll() {
     ? JOBS.filter(isHidden).sort((a, b) => b.matchScore - a.matchScore || a.rank - b.rank)
     : getFiltered();
   const sortBy = document.getElementById("sort-by").value;
-  const isDefault = !hiddenOnly && !twoDaysOnly && !noMoveOnly && !starredOnly && !newOnly && !wmCompOnly && !krogerOnly && workFilter === "All" && familyFilter === "All" &&
+  const isDefault = !hiddenOnly && !twoDaysOnly && !noMoveOnly && !starredOnly && !newOnly && !wmCompOnly && !krogerOnly && !vpOnly && !beatsOnly && workFilter === "All" && familyFilter === "All" &&
     document.getElementById("min-match").value === "0" &&
     document.getElementById("min-pay").value === "0" &&
     document.getElementById("state-filter").value === "All" &&
@@ -607,6 +620,8 @@ document.getElementById("reset-btn").addEventListener("click", () => {
   familyFilter = "All";
   wmCompOnly = false;
   krogerOnly = false;
+  vpOnly = false;
+  beatsOnly = false;
   starredOnly = false;
   newOnly = false;
   noMoveOnly = false;
