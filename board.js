@@ -295,7 +295,7 @@ renderFamilies();
 
 function jobStates(j) {
   if (j.state !== "Multiple") return [j.state];
-  return Array.from(new Set((j.location.match(/,\s*([A-Z]{2})(?=;|$)/g) || []).map(x => x.replace(/[,\s]/g, ""))));
+  return Array.from(new Set((j.location.match(/,\s*([A-Z]{2})(?=;|$|\s)/g) || []).map(x => x.replace(/[,\s]/g, ""))));
 }
 function renderLocationFilters() {
   const populate = (id, values, allLabel) => {
