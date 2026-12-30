@@ -5,6 +5,7 @@ let familyFilter = "All";
 let wmCompOnly = false;
 let krogerOnly = false;
 let noMoveOnly = false;
+let twoDaysOnly = false;
 
 let starredOnly = false;
 let newOnly = false;
@@ -97,10 +98,16 @@ function fmtDays(d, posted) {
 }
 
 function noMoveNeeded(j) {
+  if (typeof j.worksForMe === "boolean") return j.worksForMe;
   return j.workType === "Remote" || j.workType === "NWA" ||
     /\b(bentonville|rogers|springdale|fayetteville)\b.{0,20}\b(ar|arkansas)\b/i.test(j.location || "");
 }
 
+function officeFitHtml(j) {
+  if (!j.officeFit) return "";
+  const cls = j.officeFit === "2 days or fewer" ? "card-fit-yes" : j.officeFit === "3+ days" ? "card-fit-more" : "card-fit-unknown";
+  return '<div class="card-fit ' + cls + '">' + esc(j.officeFit) + "</div>";
+}
 function shortLoc(j) {
   if (j.workType === "Remote") return "Remote";
   if (j.workType === "NWA") return j.location || "Bentonville, AR";
@@ -134,6 +141,7 @@ function renderCard(j, isTop8) {
   <div class="card-place">
   <div class="card-loc" title="${esc(j.location)}">${esc(shortLoc(j))}</div>
     ${j.officeCard ? '<div class="card-office">' + esc(j.officeCard) + "</div>" : ""}
+    ${officeFitHtml(j)}
   </div>
 </button>${starButton(j, false)}</div>`;
 }
@@ -170,7 +178,7 @@ function openModal(j) {
     <div class="m-block"><strong>Listing source</strong>${esc(j.source || "Company careers")}</div>
     <div class="m-block"><strong>Likely hiring manager</strong>${hmHtml}</div>
     <div class="m-block"><strong>Warm paths</strong>${warmHtml}</div>
-    <div class="m-block"><strong>Office days</strong>${esc(j.officeDays || "Not stated")}</div>
+    <div class="m-block"><strong>Office days</strong>${esc(j.officeDays || "Not stated")}${officeFitHtml(j)}</div>
     ${j.travel ? '<div class="m-block"><strong>Travel</strong>' + esc(j.travel) + "</div>" : ""}
     <div class="m-actions">
       <a class="m-btn-primary" href="${esc(j.url)}" target="_blank" rel="noopener noreferrer">Open job posting &nearr;</a>
@@ -252,9 +260,13 @@ function updateChipButtons() {
   newBtn.classList.toggle("active", newOnly);
   newBtn.setAttribute("aria-pressed", String(newOnly));
   const nmBtn = document.getElementById("no-move-btn");
-  nmBtn.textContent = "No move needed (" + JOBS.filter(noMoveNeeded).length + ")";
+  nmBtn.textContent = "Works for me (" + JOBS.filter(noMoveNeeded).length + ")";
   nmBtn.classList.toggle("active", noMoveOnly);
   nmBtn.setAttribute("aria-pressed", String(noMoveOnly));
+  const tdBtn = document.getElementById("two-days-btn");
+  tdBtn.textContent = "2 days or fewer only (" + JOBS.filter(j => j.twoDaysOrFewer).length + ")";
+  tdBtn.classList.toggle("active", twoDaysOnly);
+  tdBtn.setAttribute("aria-pressed", String(twoDaysOnly));
   const kBtn = document.getElementById("kroger-btn");
   kBtn.classList.toggle("active", krogerOnly);
   kBtn.setAttribute("aria-pressed", String(krogerOnly));
@@ -284,6 +296,12 @@ document.getElementById("new-btn").addEventListener("click", () => {
 
 document.getElementById("no-move-btn").addEventListener("click", () => {
   noMoveOnly = !noMoveOnly;
+  if (!noMoveOnly) twoDaysOnly = false;
+  renderAll();
+});
+document.getElementById("two-days-btn").addEventListener("click", () => {
+  twoDaysOnly = !twoDaysOnly;
+  if (twoDaysOnly) noMoveOnly = true;
   renderAll();
 });
 
@@ -299,6 +317,7 @@ function getFiltered() {
 
   let list = JOBS.filter(j => {
     if (noMoveOnly && !noMoveNeeded(j)) return false;
+    if (twoDaysOnly && !j.twoDaysOrFewer) return false;
     if (starredOnly && !isStarred(j)) return false;
     if (newOnly && !isNew(j)) return false;
     if (wmCompOnly && !j.walmartCompetitor) return false;
@@ -331,7 +350,7 @@ function renderAll() {
   updateChipButtons();
   const list = getFiltered();
   const sortBy = document.getElementById("sort-by").value;
-  const isDefault = !noMoveOnly && !starredOnly && !newOnly && !wmCompOnly && !krogerOnly && workFilter === "All" && familyFilter === "All" &&
+  const isDefault = !twoDaysOnly && !noMoveOnly && !starredOnly && !newOnly && !wmCompOnly && !krogerOnly && workFilter === "All" && familyFilter === "All" &&
     document.getElementById("min-match").value === "0" &&
     document.getElementById("min-pay").value === "0" &&
     document.getElementById("state-filter").value === "All" &&
@@ -359,7 +378,7 @@ function renderAll() {
     allGrid.innerHTML = rest.map(j => renderCard(j, false)).join("");
   } else {
     top8Wrap.hidden = true;
-    allHeading.textContent = noMoveOnly ? "No Move Needed" : starredOnly ? "Starred Roles" : newOnly ? "New This Week" : krogerOnly ? "Kroger Roles" : (wmCompOnly ? "Walmart Competitors" : (familyFilter === "All" ? "Matching Roles" : familyFilter));
+    allHeading.textContent = noMoveOnly ? (twoDaysOnly ? "Works for Me: 2 Days or Fewer" : "Works for Me") : starredOnly ? "Starred Roles" : newOnly ? "New This Week" : krogerOnly ? "Kroger Roles" : (wmCompOnly ? "Walmart Competitors" : (familyFilter === "All" ? "Matching Roles" : familyFilter));
     allCount.textContent = list.length + " role" + (list.length === 1 ? "" : "s");
     allGrid.innerHTML = list.length
       ? list.map(j => renderCard(j, j.rank <= 8)).join("")
@@ -400,6 +419,7 @@ document.getElementById("reset-btn").addEventListener("click", () => {
   starredOnly = false;
   newOnly = false;
   noMoveOnly = false;
+  twoDaysOnly = false;
   updateChipButtons();
   document.getElementById("min-match").value = "0";
   document.getElementById("min-pay").value = "0";
