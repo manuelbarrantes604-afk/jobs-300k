@@ -29,42 +29,37 @@
             <div class="rank" aria-label="Rank ${j.rank}">#${j.rank}</div>
             <div class="fortune">${j.fortuneRank !== null && j.fortuneRank !== undefined ? '<a href="' + esc(j.fortuneSource) + '" target="_blank" rel="noopener noreferrer">' + esc(j.fortuneList + " #" + j.fortuneRank + (j.fortuneParent ? " (" + j.fortuneParent + ")" : "")) + "</a> <small>· " + esc(j.fortuneYear) + "</small>" : esc(j.fortuneList || "Not ranked")}</div>
           </div>
-          <div class="top-row">
-            <div class="badges">
-                            <span class="pill ${matchCls}">${j.matchScore}% match</span>
-              <span class="pill">${esc(j.workType)}</span>
-              <span class="pill">${esc(j.applicationStatus || "Not applied")}</span>
-            </div>
-            <span class="days">${esc(fmtDays(j.daysSincePosted, j.posted))}</span>
-          </div>
-          <div>
-            <div class="co">${esc(j.company)} · ${esc(j.family)}</div>
-            <div class="title">${esc(j.title)}</div>
-            <div class="loc">${esc(j.location)}${j.workNote && j.workNote !== j.workType ? " (" + esc(j.workNote) + ")" : ""}</div>
-          </div>
-          <div class="pay-box">
-            <div class="pay-val">${esc(j.payLabel)}</div>
-            <div class="pay-meta">${j.payKind === "posted" ? "Posted range" : "Estimated pay"} · ${esc(j.payBasis)}</div>
-          </div>
-          <div class="why">${esc(isTop && j.topPickReason ? j.topPickReason : j.why)}</div>
-          <div class="meta">
-            <div><strong>Hiring lead:</strong> ${hmHtml}</div>
-            <div><strong>Warm paths:</strong> ${warmHtml}</div>
-            <div class="links">
-              <a href="${esc(j.url)}" target="_blank" rel="noopener noreferrer">Open job posting</a>
-              <a href="${esc(j.linkedinConnectionsUrl)}" target="_blank" rel="noopener noreferrer">LinkedIn: find your connections</a>
-            </div>
-          </div>
-          <div class="apply-row">
-            <span>To apply, text Job Scout: <strong>apply #${j.rank}</strong></span>
-          </div>
-        </article>
+          <div class="card-main">
+  <div class="co">${esc(j.company)}</div>
+  <div class="title" title="${esc(j.title)}">${esc(j.title)}</div>
+</div>
+<div class="pay-val">${esc(j.payLabel)}</div>
+<div class="card-summary">${esc([j.workType, j.daysSincePosted == null ? "Date unknown" : j.daysSincePosted === 0 ? "Today" : j.daysSincePosted + "d ago", j.matchScore + "% match"].join(" · "))}</div>
+<details class="card-details">
+  <summary>Details</summary>
+  <div class="meta">
+    ${isTop && j.topPickReason ? '<div class="why"><strong>Top pick:</strong> ' + esc(j.topPickReason) + "</div>" : ""}
+    <div class="why"><strong>Why it fits:</strong> ${esc(j.why)}</div>
+    <div><strong>Title:</strong> ${esc(j.title)}</div>
+    <div><strong>Location:</strong> ${esc(j.location)}${j.workNote ? " (" + esc(j.workNote) + ")" : ""}</div>
+    <div><strong>Pay source:</strong> ${j.payKind === "posted" ? "Posted range" : "Estimated pay"} · ${esc(j.payBasis)}</div>
+    <div><strong>Posted:</strong> ${esc(j.posted || "Unknown")} · ${esc(j.family)}</div>
+    <div><strong>Status:</strong> ${esc(j.applicationStatus || "Not applied")}</div>
+    <div><strong>Hiring lead:</strong> ${hmHtml}</div>
+    <div><strong>Warm paths:</strong> ${warmHtml}</div>
+    <div class="links">
+      <a href="${esc(j.url)}" target="_blank" rel="noopener noreferrer">Open job posting</a>
+      <a href="${esc(j.linkedinConnectionsUrl)}" target="_blank" rel="noopener noreferrer">LinkedIn: find your connections</a>
+    </div>
+  </div>
+</details>
+<div class="apply-row"><span>To apply, text Job Scout: <strong>apply #${j.rank}</strong></span></div>
+</article>
       `;
     }
 
-    document.getElementById("subtitle").textContent =
-      JOBS.length + " verified live $300K+ roles · Updated " + DATA.lastUpdated + " · Next refresh " + DATA.nextRefresh;
-    document.getElementById("formula-note").textContent = DATA.scoringFormulaNote;
+    document.getElementById("subtitle").textContent = JOBS.length + " live leadership roles, updated " + DATA.lastUpdated + ".";
+    document.getElementById("formula-note").textContent = "Match % combines your experience, pay, seniority, work location, posting age, company size, and connections.";
 
     const remoteN = JOBS.filter(j => j.workType === "Remote").length;
     const hybridN = JOBS.filter(j => j.workType === "Hybrid").length;
