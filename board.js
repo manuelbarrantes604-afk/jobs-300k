@@ -3,6 +3,7 @@
     const JOBS = DATA.jobs || [];
     let workFilter = "All";
     let familyFilter = "All";
+    let openJob = null;
 
     function esc(s) {
       return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -13,68 +14,44 @@
       if (d === 1) return "1 day ago (" + posted + ")";
       return d + " days ago (" + posted + ")";
     }
-    function renderCard(j, isTop) {
-      const matchCls = j.matchScore >= 88 ? "match-hi" : (j.matchScore >= 80 ? "match-mid" : "");
+    function renderCard(j) {
       const hm = j.hiringManager || {};
       const hmHtml = hm.name
         ? esc(hm.name) + (hm.title ? ", " + esc(hm.title) : "") + " (" + esc(hm.confidence) + ")" + (hm.sourceUrl ? ' · <a href="' + esc(hm.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(hm.sourceLabel || "Source") + "</a>" : "")
-        : "Not found in public org listings";
+        : "Not found";
       const warms = j.warmPaths || [];
       const warmHtml = warms.length
         ? warms.map(w => '<a href="' + esc(w.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(w.label) + "</a> — " + esc(w.detail)).join(" · ")
-        : "No public ex-Walmart/WHF exec verified yet";
-      return `
-        <article class="card" id="${isTop ? "top-" : "job-"}${j.rank}">
-          <div class="rank-block">
-            <div class="rank" aria-label="Rank ${j.rank}">#${j.rank}</div>
-            <div class="fortune">${j.fortuneRank !== null && j.fortuneRank !== undefined ? '<a href="' + esc(j.fortuneSource) + '" target="_blank" rel="noopener noreferrer">' + esc(j.fortuneList + " #" + j.fortuneRank + (j.fortuneParent ? " (" + j.fortuneParent + ")" : "")) + "</a> <small>· " + esc(j.fortuneYear) + "</small>" : esc(j.fortuneList || "Not ranked")}</div>
-          </div>
-          <div class="card-main">
-  <div class="co">${esc(j.company)}</div>
-  <div class="title" title="${esc(j.title)}">${esc(j.title)}</div>
-</div>
-<div class="pay-val">${esc(j.payLabel)}</div>
-<div class="card-summary">${esc([j.workType, j.daysSincePosted == null ? "Date unknown" : j.daysSincePosted === 0 ? "Today" : j.daysSincePosted + "d ago", j.matchScore + "% match"].join(" · "))}</div>
-<details class="card-details">
-  <summary>Details</summary>
-  <div class="meta">
-    ${isTop && j.topPickReason ? '<div class="why"><strong>Top pick:</strong> ' + esc(j.topPickReason) + "</div>" : ""}
-    <div class="why"><strong>Why it fits:</strong> ${esc(j.why)}</div>
-    <div><strong>Title:</strong> ${esc(j.title)}</div>
-    <div><strong>Location:</strong> ${esc(j.location)}${j.workNote ? " (" + esc(j.workNote) + ")" : ""}</div>
-    <div><strong>Pay source:</strong> ${j.payKind === "posted" ? "Posted range" : "Estimated pay"} · ${esc(j.payBasis)}</div>
-    <div><strong>Posted:</strong> ${esc(j.posted || "Unknown")} · ${esc(j.family)}</div>
-    <div><strong>Status:</strong> ${esc(j.applicationStatus || "Not applied")}</div>
+        : "Not found";
+      const fortune = j.fortuneRank ? (j.fortuneList === "Fortune 500" ? "F500" : "F1000") + " #" + j.fortuneRank : "";
+      const open = openJob === j.id;
+      const days = j.daysSincePosted == null ? "Posted date unknown" : j.daysSincePosted === 0 ? "Posted today (" + j.posted + ")" : j.daysSincePosted + "d ago (" + j.posted + ")";
+      const extraHtml = "#" + j.rank + " · " + esc(j.family) + " · " + esc(j.applicationStatus || "Not applied") + (j.fortuneRank ? ' · <a href="' + esc(j.fortuneSource) + '" target="_blank" rel="noopener noreferrer">' + esc(j.fortuneList + " #" + j.fortuneRank + (j.fortuneParent ? " (" + j.fortuneParent + ")" : "") + " · " + j.fortuneYear) + "</a>" : "");
+      return `<article class="job-row" id="job-${j.rank}">
+  <button type="button" class="row-summary" aria-expanded="${open}" aria-controls="details-${j.rank}">
+    <span class="rank">#${j.rank}</span>
+    <span class="fortune">${esc(fortune)}</span>
+    <span class="co" title="${esc(j.company)}">${esc(j.company)}</span>
+    <span class="title" title="${esc(j.title)}">${esc(j.title)}</span>
+    <span class="pay-val">${esc(j.payLabel)}</span>
+    <span class="match">${j.matchScore}%</span>
+  </button>
+  <div class="row-details" id="details-${j.rank}" ${open ? "" : "hidden"}>
+    <div><strong>${esc(j.title)}</strong></div>
+    <div>${esc(j.workType)} · ${esc(j.location)}${j.workNote && j.workNote !== j.workType ? " (" + esc(j.workNote) + ")" : ""} · ${esc(days)}</div>
+    ${j.rank <= 8 && j.topPickReason ? "<div><strong>Top pick:</strong> " + esc(j.topPickReason) + "</div>" : ""}
+    <div><strong>Why it fits:</strong> ${esc(j.why)}</div>
     <div><strong>Hiring lead:</strong> ${hmHtml}</div>
     <div><strong>Warm paths:</strong> ${warmHtml}</div>
-    <div class="links">
-      <a href="${esc(j.url)}" target="_blank" rel="noopener noreferrer">Open job posting</a>
-      <a href="${esc(j.linkedinConnectionsUrl)}" target="_blank" rel="noopener noreferrer">LinkedIn: find your connections</a>
-    </div>
+    <div><strong>Pay source:</strong> ${j.payKind === "posted" ? "Posted range" : "Estimated pay"} · ${esc(j.payBasis)}</div>
+    <div class="extra-detail">${extraHtml}</div>
+    <div class="links"><a href="${esc(j.url)}" target="_blank" rel="noopener noreferrer">Open job posting</a><a href="${esc(j.linkedinConnectionsUrl)}" target="_blank" rel="noopener noreferrer">LinkedIn: find your connections</a></div>
+    <div class="apply-row">To apply, text Job Scout:&nbsp;<strong>apply #${j.rank}</strong></div>
   </div>
-</details>
-<div class="apply-row"><span>To apply, text Job Scout: <strong>apply #${j.rank}</strong></span></div>
-</article>
-      `;
+</article>`;
     }
 
-    document.getElementById("subtitle").textContent = JOBS.length + " live leadership roles, updated " + DATA.lastUpdated + ".";
-    document.getElementById("formula-note").textContent = "Match % combines your experience, pay, seniority, work location, posting age, company size, and connections.";
-
-    const remoteN = JOBS.filter(j => j.workType === "Remote").length;
-    const hybridN = JOBS.filter(j => j.workType === "Hybrid").length;
-    const onsiteN = JOBS.filter(j => j.workType === "On-site").length;
-    const hmN = JOBS.filter(j => j.hiringManager && j.hiringManager.name).length;
-    const warmN = JOBS.filter(j => j.warmPaths && j.warmPaths.length > 0).length;
-
-    document.getElementById("metrics").innerHTML = [
-      { val: JOBS.length, lbl: "Live $300K+ roles", det: "Verified open " + DATA.lastUpdated },
-      { val: remoteN, lbl: "Remote roles", det: hybridN + " hybrid · " + onsiteN + " on-site" },
-      { val: (JOBS[0]?.matchScore ?? 0) + "%", lbl: "Top match", det: (JOBS[0]?.company ?? "") + " (#1)" },
-      { val: hmN + " / " + warmN, lbl: "Hiring leads / warm paths", det: "Named org leads / verified intros" },
-    ].map(m => '<div class="metric"><div class="val">' + esc(m.val) + '</div><div class="lbl">' + esc(m.lbl) + '</div><div class="det">' + esc(m.det) + "</div></div>").join("");
-
-    document.getElementById("top8-grid").innerHTML = [...JOBS].sort((a, b) => a.rank - b.rank).slice(0, 8).map(j => renderCard(j, true)).join("");
+    document.getElementById("subtitle").textContent = JOBS.length + " roles · updated " + DATA.lastUpdated.split(",")[0] + " · refreshes Mondays";
 
     const families = ["All","AI","Retail & Ops","Supply Chain & Logistics","Ecommerce & Digital","Policy","Chief of Staff"];
     function renderFamilies() {
@@ -142,12 +119,46 @@
       else if (sortBy === "pay") list.sort((a, b) => b.payHigh - a.payHigh || b.payLow - a.payLow || a.rank - b.rank);
       else if (sortBy === "fresh") list.sort((a, b) => (a.daysSincePosted ?? 999) - (b.daysSincePosted ?? 999) || a.rank - b.rank);
 
-      document.getElementById("all-heading").textContent = "All " + JOBS.length + " ranked roles";
-      document.getElementById("count-cap").textContent = "Showing " + list.length + " of " + JOBS.length + " roles · Default sort is Recommended rank";
-      document.getElementById("all-grid").innerHTML = list.length
-        ? list.map(j => renderCard(j, false)).join("")
-        : '<div class="empty">No roles match your current filters. Click Reset to view all ' + JOBS.length + ' roles.</div>';
+      if (!list.some(j => j.id === openJob)) openJob = null;
+      const activeFilters = [
+        workFilter !== "All", minMatch > 0, minPay > 0, st !== "All", status !== "All", fortune !== "All", sortBy !== "rank"
+      ].filter(Boolean).length;
+      document.getElementById("filters-toggle").textContent = "Filters" + (activeFilters ? " (" + activeFilters + ")" : "");
+      document.getElementById("count-cap").textContent = "Showing " + list.length + " of " + JOBS.length + " roles";
+      let markup = "";
+      list.forEach((j, index) => {
+        if (sortBy === "rank") {
+          if (index === 0 && j.rank <= 8) markup += '<div class="list-label">Top 8 this week</div>';
+          if (j.rank > 8 && (index === 0 || list[index - 1].rank <= 8)) markup += '<div class="list-label">More roles</div>';
+        }
+        markup += renderCard(j);
+      });
+      document.getElementById("all-grid").innerHTML = list.length ? markup : '<div class="empty">No roles match your filters.</div>';
     }
+
+    document.getElementById("all-grid").addEventListener("click", event => {
+      const button = event.target.closest(".row-summary");
+      if (!button) return;
+      const row = button.closest(".job-row");
+      const rank = Number(row.id.replace("job-", ""));
+      const job = JOBS.find(j => j.rank === rank);
+      const willOpen = openJob !== job.id;
+      document.querySelectorAll("#all-grid .row-summary").forEach(b => {
+        b.setAttribute("aria-expanded", "false");
+        b.nextElementSibling.hidden = true;
+      });
+      openJob = willOpen ? job.id : null;
+      if (willOpen) {
+        button.setAttribute("aria-expanded", "true");
+        button.nextElementSibling.hidden = false;
+      }
+    });
+
+    document.getElementById("filters-toggle").addEventListener("click", () => {
+      const panel = document.getElementById("filters-panel");
+      panel.hidden = !panel.hidden;
+      document.getElementById("filters-toggle").setAttribute("aria-expanded", String(!panel.hidden));
+    });
 
     ["min-match", "min-pay", "state-filter", "status-filter", "fortune-filter", "sort-by"].forEach(id => {
       document.getElementById(id).addEventListener("change", renderAll);
