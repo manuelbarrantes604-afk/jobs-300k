@@ -173,6 +173,7 @@ function officeFitHtml(j) {
   return '<div class="card-fit ' + cls + '">' + esc(j.officeFit) + "</div>";
 }
 function shortLoc(j) {
+  if (j.workType === "Remote" && j.officeCard === "Remote · location restricted") return j.location;
   if (j.workType === "Remote") return "Remote";
   if (j.workType === "NWA") return j.location || "Bentonville, AR";
   const loc = (j.location || "").split(";")[0].replace(/,\s*USA$/i, "").trim();
