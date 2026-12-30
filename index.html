@@ -1,951 +1,441 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Manny's $300K+ Jobs</title>
-<style>
-:root{--bg:#fff;--subtle:#f6f6f5;--text:#171717;--secondary:rgba(23,23,23,.65);--tertiary:rgba(23,23,23,.52);--border:rgba(23,23,23,.15);--primary:#171717;--on-primary:#fff;--accent-bg:#eaf1fc;--accent:#1d4f91;--success-bg:#e8f5ec;--success:#1d6b38;--fill:rgba(23,23,23,.06)}
-@media(prefers-color-scheme:dark){:root{--bg:#141414;--subtle:#1d1d1d;--text:#f2f2f2;--secondary:rgba(242,242,242,.68);--tertiary:rgba(242,242,242,.55);--border:rgba(242,242,242,.16);--primary:#f2f2f2;--on-primary:#141414;--accent-bg:#1c2b42;--accent:#a9caff;--success-bg:#183322;--success:#9adcb0;--fill:rgba(242,242,242,.1)}}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:24px}
-main{width:100%;max-width:1280px;margin:0 auto;padding:40px 28px 48px}
-h1{font-size:32px;line-height:38px;margin:0 0 10px;letter-spacing:-.02em}
-h2{font-size:24px;line-height:30px;margin:0 0 14px;letter-spacing:-.01em}
-.sub{color:var(--secondary);margin:0}
-.updated{font-size:14px;color:var(--secondary);margin:6px 0 0}
-.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin:28px 0 36px;padding:22px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
-.stat b{display:block;font-size:30px;line-height:36px;font-weight:600}
-.stat .name{font-size:15px;font-weight:600}
-.stat .detail{font-size:13px;line-height:18px;color:var(--secondary);margin-top:2px}
-.filters{background:var(--subtle);border:1px solid var(--border);border-radius:16px;padding:22px;margin-bottom:36px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
-button,select,input{font-family:inherit}
-.chip,.sort button,.reset{border:1px solid var(--border);background:var(--bg);color:var(--text);border-radius:999px;padding:8px 15px;font-size:15px;font-weight:600;cursor:pointer;min-height:40px}
-.chip[aria-pressed=true],.sort button[aria-pressed=true]{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
-button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.slider{margin-bottom:20px}
-.slider-head{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--secondary);font-weight:600;margin-bottom:4px}
-#payValue{color:var(--text)}
-input[type=range]{width:100%;accent-color:var(--primary);margin:0;height:30px;cursor:pointer}
-.fields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.field label{display:block;font-size:14px;color:var(--secondary);margin-bottom:6px}
-.field input,.field select{width:100%;min-width:0;height:44px;border:1px solid var(--border);border-radius:10px;background:var(--bg);color:var(--text);padding:0 12px;font-size:16px;text-overflow:ellipsis}
-.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:18px}
-.sort{display:flex;flex-wrap:wrap;gap:6px}
-.sort button{font-size:14px;padding:6px 12px;min-height:36px}
-.reset{background:var(--fill);border-color:transparent;font-size:14px;padding:6px 12px;min-height:36px}
-#count{margin-left:auto;font-size:14px;color:var(--secondary);font-weight:600}
-.caption{font-size:14px;line-height:21px;color:var(--secondary);margin:-4px 0 18px}
-.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.card{display:flex;flex-direction:column;gap:8px;border:1px solid var(--border);border-radius:16px;padding:22px;background:var(--bg);min-width:0;overflow-wrap:anywhere}
-.payrow{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px}
-.pay{font-size:30px;line-height:36px;font-weight:700;letter-spacing:-.01em}
-.kind{font-size:13px;color:var(--secondary)}
-.basis{font-size:12px;line-height:18px;color:var(--tertiary)}
-.card h3{font-size:19px;line-height:25px;font-weight:600;margin:6px 0 0}
-.company{font-size:16px;color:var(--secondary);margin:0}
-.badges{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.badge{display:inline-flex;align-items:center;gap:6px;background:var(--fill);border-radius:999px;padding:3px 10px;font-size:13px;line-height:19px;color:var(--text)}
-.badge:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;flex:none;opacity:.65}
-.badge.remote{background:var(--accent-bg);color:var(--accent)}
-.badge.strong{background:var(--success-bg);color:var(--success)}
-.meta{font-size:14px;line-height:20px;color:var(--secondary);margin:0}
-.why{font-size:15px;line-height:22px;margin:2px 0 6px}
-.apply{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid var(--border);border-radius:12px;padding:11px 16px;color:var(--text);font-weight:600;text-decoration:none}
-.apply small{font-weight:400;color:var(--secondary);font-size:12px}
-.apply:hover{background:var(--subtle)}
-.empty{border:1px solid var(--border);border-radius:16px;padding:24px;color:var(--secondary)}
-footer{margin-top:40px;padding-top:24px;border-top:1px solid var(--border);color:var(--secondary);font-size:14px;line-height:22px}
-summary{cursor:pointer;font-weight:600;color:var(--text)}
-footer p{margin:10px 0 0}
-@media(max-width:900px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:640px){main{padding:24px 16px 36px}h1{font-size:28px;line-height:33px}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px;margin:22px 0 26px}.stat:last-child{grid-column:1/-1}.cards,.fields{grid-template-columns:1fr}.filters,.card{padding:16px}.chip{padding:7px 12px;font-size:14px}.pay{font-size:27px;line-height:33px}#count{margin-left:0;width:100%}}
-</style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Manny's $300K+ Jobs — Ranked Weekly Board</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --subtle: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-2: #475569;
+      --text-3: #64748b;
+      --accent: #0f4c81;
+      --accent-soft: #e0f2fe;
+      --green: #047857;
+      --green-soft: #d1fae5;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+      --radius: 14px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1120;
+        --surface: #111827;
+        --subtle: #1e293b;
+        --border: #1f2937;
+        --border-strong: #334155;
+        --text: #f8fafc;
+        --text-2: #cbd5e1;
+        --text-3: #94a3b8;
+        --accent: #60a5fa;
+        --accent-soft: #1e3a5f;
+        --green: #34d399;
+        --green-soft: #064e3b;
+        --amber: #fbbf24;
+        --amber-soft: #451a03;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 28px 20px 64px; }
+    header { margin-bottom: 24px; }
+    h1 { margin: 0 0 6px; font-size: clamp(1.6rem, 3vw, 2.25rem); letter-spacing: -0.02em; }
+    .sub { color: var(--text-2); margin: 0 0 12px; font-size: 0.98rem; }
+    .formula {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 0.9rem;
+      color: var(--text-2);
+      margin-bottom: 18px;
+    }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .metric {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+    .metric .val { font-size: 1.75rem; font-weight: 700; letter-spacing: -0.02em; }
+    .metric .lbl { font-size: 0.85rem; color: var(--text-2); font-weight: 600; }
+    .metric .det { font-size: 0.78rem; color: var(--text-3); margin-top: 2px; }
+    .cta-banner {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 9px 16px;
+      border-radius: 9px;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-quiet {
+      background: var(--subtle);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+    }
+    h2 { margin: 28px 0 6px; font-size: 1.35rem; letter-spacing: -0.01em; }
+    .sec-cap { color: var(--text-3); font-size: 0.88rem; margin: 0 0 16px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .badges { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .rank { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 700; font-size: 0.88rem; }
+    .pill {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--subtle);
+      color: var(--text-2);
+    }
+    .pill.match-hi { background: var(--green-soft); color: var(--green); }
+    .pill.match-mid { background: var(--accent-soft); color: var(--accent); }
+    .days { font-size: 0.78rem; color: var(--text-3); }
+    .co { font-size: 0.85rem; font-weight: 600; color: var(--text-2); }
+    .title { font-size: 1.12rem; font-weight: 700; margin: 2px 0; line-height: 1.3; }
+    .loc { font-size: 0.86rem; color: var(--text-2); }
+    .pay-box {
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .pay-val { font-size: 1.35rem; font-weight: 800; letter-spacing: -0.01em; }
+    .pay-meta { font-size: 0.78rem; color: var(--text-2); margin-top: 2px; }
+    .why { font-size: 0.9rem; color: var(--text); }
+    .meta {
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+      font-size: 0.84rem;
+      color: var(--text-2);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .meta strong { color: var(--text); }
+    a { color: var(--accent); }
+    .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 2px; font-weight: 600; }
+    .apply-row {
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+      font-size: 0.84rem;
+      color: var(--text-2);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .filters {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .seg { display: flex; flex-wrap: wrap; gap: 8px; }
+    .seg button {
+      background: var(--subtle);
+      color: var(--text-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .seg button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    select, input[type="search"] {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.88rem;
+    }
+    input[type="search"] { flex: 1; min-width: 220px; }
+    .empty {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      text-align: center;
+      color: var(--text-2);
+    }
+  </style>
 </head>
 <body>
-<main>
-<header>
-<h1>Manny's $300K+ Jobs</h1>
-<p class="sub">AI · Retail · Ops · Ecommerce — refreshed weekly</p>
-<p class="updated" id="updated">Last updated Dec 30, 2026</p>
-</header>
+  <div class="wrap">
+    <header>
+      <h1>Manny's $300K+ Jobs</h1>
+      <p class="sub" id="subtitle">Loading board…</p>
+      <div class="formula" id="formula-note"></div>
+      <div class="metrics" id="metrics"></div>
+      <div class="cta-banner">
+        <div>
+          <strong>Want one-tap Apply buttons?</strong> Open the interactive Canvas board to trigger Job Scout's résumé tailoring, cover letter, and application workflow directly.
+        </div>
+        <a class="btn" id="canvas-link" href="https://cursor.com/canvas/store-d47cb207-360f-41e3-bd54-11f7adb3469d/673846d4-e8bb-407e-a321-5e7cb046af93" target="_blank" rel="noopener noreferrer">Open Interactive Board</a>
+      </div>
+    </header>
 
-<div class="stats" id="stats"></div>
+    <section>
+      <h2>This week's Top 8</h2>
+      <p class="sec-cap">Ranked #1–#8 by match % · Say "apply #N" to Job Scout or tap Apply on the interactive Canvas page.</p>
+      <div class="grid" id="top8-grid"></div>
+    </section>
 
-<section class="filters" aria-labelledby="filterHeading">
-<h2 id="filterHeading">Filter jobs</h2>
-<div class="chips" id="chips" role="group" aria-label="Work type"></div>
-<div class="slider">
-<div class="slider-head"><label for="minPay">Minimum pay (top of range)</label><output id="payValue" for="minPay">Any</output></div>
-<input type="range" id="minPay" min="0" max="600" step="25" value="0">
-</div>
-<div class="fields">
-<div class="field"><label for="search">Search</label><input type="search" id="search" placeholder="Title, company, keyword" autocomplete="off"></div>
-<div class="field"><label for="family">Role family</label><select id="family"></select></div>
-<div class="field"><label for="state">State</label><select id="state"></select></div>
-<div class="field"><label for="fit">Fit</label><select id="fit"></select></div>
-</div>
-<div class="toolbar">
-<div class="sort" id="sort" role="group" aria-label="Sort jobs"></div>
-<button type="button" class="reset" id="reset">Reset filters</button>
-<span id="count" aria-live="polite"></span>
-</div>
-</section>
+    <section>
+      <h2 id="all-heading">All ranked roles</h2>
+      <p class="sec-cap" id="count-cap"></p>
+      <div class="filters">
+        <div class="seg" id="work-seg"></div>
+        <div class="controls">
+          <select id="min-match">
+            <option value="0">Any match %</option>
+            <option value="90">90%+ match</option>
+            <option value="85">85%+ match</option>
+            <option value="80">80%+ match</option>
+            <option value="75">75%+ match</option>
+          </select>
+          <select id="min-pay">
+            <option value="0">Any pay</option>
+            <option value="300">$300K+ high</option>
+            <option value="350">$350K+ high</option>
+            <option value="400">$400K+ high</option>
+          </select>
+          <select id="family-filter"></select>
+          <select id="state-filter"></select>
+          <select id="status-filter">
+            <option value="All">All statuses</option>
+            <option value="Not applied">Not applied</option>
+            <option value="Applying">Applying</option>
+            <option value="Applied">Applied</option>
+          </select>
+          <select id="sort-by">
+            <option value="rank">Sort: Recommended rank</option>
+            <option value="match">Sort: Highest match %</option>
+            <option value="pay">Sort: Highest pay</option>
+            <option value="fresh">Sort: Newest posted</option>
+          </select>
+          <input type="search" id="search-input" placeholder="Search company, title, hiring lead, warm path..." />
+          <button class="btn btn-quiet" id="reset-btn" type="button">Reset</button>
+        </div>
+      </div>
+      <div class="grid" id="all-grid"></div>
+    </section>
+  </div>
 
-<section aria-labelledby="rolesHeading">
-<h2 id="rolesHeading">Open roles</h2>
-<p class="caption">Default order: Remote, then NW Arkansas, then Hybrid, then On-site; Strong fits first, then highest pay. Pay marked est. is an estimate, not the employer's posted range; its source is shown on the card.</p>
-<div class="cards" id="cards"></div>
-</section>
+  <!-- JOBS DATA START -->
+  <script id="jobs-data" type="application/json">{"version":"JS-9","lastUpdated":"Dec 30, 2026","nextRefresh":"Monday, Jan 4, 2027 (6:00 AM ET)","canvasUrl":"https://cursor.com/canvas/store-d47cb207-360f-41e3-bd54-11f7adb3469d/673846d4-e8bb-407e-a321-5e7cb046af93","scoringFormulaNote":"Match % scores every role 0–100 on fit to your Walmart ops, MS in AI, and White House Fellow background (25 pts), pay ≥$300K (20 pts), seniority (15 pts), work type with remote first (15 pts), freshness (10 pts), company scale (10 pts), and hiring-manager / warm-path clarity (5 pts).","count":40,"jobs":[{"rank":1,"id":"servicenow-vp-ai-transformation","title":"VP, AI Transformation & Change","company":"ServiceNow","location":"Remote or hybrid, Austin, TX","state":"TX","workType":"Remote","workNote":"Remote or hybrid","family":"AI transformation","posted":"Dec 30, 2026","daysSincePosted":0,"payLabel":"est. $516K–$860K total","payKind":"estimated","payBasis":"Not posted. Glassdoor ServiceNow Vice President total pay $516K–$860K (median $656K); base $250K–$364K","payLow":516,"payHigh":860,"matchScore":97,"why":"Owns the agentic AI roadmap and the change and skilling plan for the global Field org, a direct match for AI adoption in the workplace.","topPickReason":"Remote VP leading enterprise AI transformation with a direct ex-Walmart C-suite warm path (Jacqui Canney) and $516K–$860K est. total pay.","url":"https://builtin.com/job/vice-president-ai-transformation-change/14027763","hiringManager":{"name":"Chris Bedi","title":"Chief Customer Officer & AI Enterprise Advisor","confidence":"Likely – public org info","sourceUrl":"https://www.servicenow.com/company/leadership/chris-bedi.html","sourceLabel":"ServiceNow Leadership"},"warmPaths":[{"label":"Jacqui Canney (Ex-Walmart EVP)","detail":"Chief People & AI Enablement Officer at ServiceNow; formerly EVP Global People Division at Walmart.","sourceUrl":"https://www.servicenow.com/company/leadership/jacqui-canney.html"}],"linkedinConnectionsUrl":"https://www.linkedin.com/search/results/people/?keywords=ServiceNow&network=%5B%22F%22%2C%22S%22%5D&origin=FACETED_SEARCH","applicationStatus":"Not applied"},{"rank":2,"id":"nationwide-vp-ai-enablement","title":"VP, AI Enablement – AI-Native Transformation","company":"Nationwide","location":"Remote or Columbus, OH","state":"OH","workType":"Remote","workNote":"In-office or remote","family":"AI transformation","posted":"Dec 21, 2026","daysSincePosted":9,"payLabel":"$271K–$451K","payKind":"posted","payBasis":"Posted base range $270,750–$451,250","payLow":271,"payHigh":451,"matchScore":93,"why":"Leads AI-native process transformation across a large enterprise, matching your DOL AI-in-the-workplace work and Walmart-scale change leadership.","topPickReason":"Remote VP owning AI-native enterprise transformation ($271K–$451K posted) under newly appointed CTO Michael Carrel.","url":"https://builtin.com/job/vp-ai-enablement-ai-native-transformation/13818408","hiringManager":{"name":"Michael Carrel","title":"Chief Technology Officer","confidence":"Likely – public org info","sourceUrl":"https://news.nationwide.com/nationwide-appoints-michael-carrel-to-chief-technology-officer-jim-fowler-departs/","sourceLabel":"Nationwide Newsroom"},"warmPaths":[],"linkedinConnectionsUrl":"https://www.linkedin.com/search/results/people/?keywords=Nationwide&network=%5B%22F%22%2C%22S%22%5D&origin=FACETED_SEARCH","applicationStatus":"Not applied"},{"rank":3,"id":"openai-global-head-ai-academy","title":"Global Head of AI Transformation Academy","company":"OpenAI","location":"Hybrid, San Francisco","state":"CA","workType":"Hybrid","workNote":"Hybrid","family":"AI transformation","posted":"Dec 24, 2026","daysSincePosted":6,"payLabel":"$347K–$405K + equity","payKind":"posted","payBasis":"Posted base $347K–$405K, offers equity","payLow":347,"payHigh":405,"matchScore":90,"why":"Builds programs that help organizations and their workforces adopt AI, close to your AI-in-the-workplace focus.","topPickReason":"High-visibility OpenAI role ($347K–$405K + equity posted, fresh Dec 24) training enterprise workforces on AI — directly echoing your DOL AI workplace work.","url":"https://jobs.ashbyhq.com/openai/046e0795-a31d-4436-8cd2-e02b764e36b1","hiringManager":{"name":null,"confidence":"Not found"},"warmPaths":[{"label":"Dean Ball (Ex-White House OSTP)","detail":"Head of Strategic Futures at OpenAI; former White House OSTP Senior Policy Advisor.","sourceUrl":"https://www.thefai.org/profile/dean-ball"}],"linkedinConnectionsUrl":"https://www.linkedin.com/search/results/people/?keywords=OpenAI&network=%5B%22F%22%2C%22S%22%5D&origin=FACETED_SEARCH","applicationStatus":"Not applied"},{"rank":4,"id":"caresource-svp-cx","title":"SVP, Customer Experience & Service Operations","company":"CareSource","location":"Remote, USA","state":"US","workType":"Remote","workNote":"Remote","family":"Operations & CX","posted":"Dec 14, 2026","daysSincePosted":16,"payLabel":"$300K–$500K","payKind":"posted","payBasis":"Posted base range $300,000–$500,000, plus bonus","payLow":300,"payHigh":500,"matchScore":89,"why":"Enterprise service-operations leadership with AI transformation listed as preferred experience; your multi-state ops leadership fits.","topPickReason":"Remote SVP of Customer Experience & Service Ops ($300K–$500K posted) explicitly seeking AI transformation + multi-state ops scale.","url":"https://builtin.com/job/svp-customer-experience-and-service-operations-preferred-experience-ai-transformation-member-experience-managed-care/13294958","hiringManager":{"name":"Erhardt Preitauer","title":"President & CEO","confidence":"Likely – public org info","sourceUrl":"https://www.caresource.com/about-us/executive-leadership/","sourceLabel":"CareSource Leadership"},"warmPaths":[],"linkedinConnectionsUrl":"https://www.linkedin.com/search/results/people/?keywords=CareSource&network=%5B%22F%22%2C%22S%22%5D&origin=FACETED_SEARCH","applicationStatus":"Not applied"},{"rank":5,"id":"asurion-sr-dir-supply-chain","title":"Senior Director, Supply Chain Operations, Transportation & Global Logistics","company":"Asurion","location":"Remote, USA","state":"US","workType":"Remote","workNote":"Remote","family":"Supply chain & logistics","posted":"Dec 29, 2026","daysSincePosted":1,"payLabel":"est. $312K–$470K total","payKind":"estimated","payBasis":"Not posted. Glassdoor Asurion Senior Director total pay $312K–$470K (median $378K)","payLow":312,"payHigh":470,"matchScore":88,"why":"Runs forward and reverse logistics and fulfillment for a 500–800 person org, close to your last-mile and fulfillment background.","topPickReason":"Remote Senior Director of Supply Chain & Logistics ($312K–$470K est. total, posted Dec 29) under SVP Nathan Lamb.","url":"https://builtin.com/job/senior-director-supply-chain-operations-transportation-global-logistics/14000550","hiringManager":{"name":"Nathan Lamb","title":"SVP, Global Supply Chain","confidence":"Likely – public org info","sourceUrl":"https://www.asurion.com/about/leadership/","sourceLabel":"Asurion Leadership"},"warmPaths":[],"linkedinConnectionsUrl":"https://www.linkedin.com/search/results/people/?keywords=Asurion&network=%5B%22F%22%2C%22S%22%5D&origin=FACETED_SEARCH","applicationStatus":"Not applied"},{"rank":6,"id":"beigene-vp-ai-strategy","title":"VP, AI Strategy, Partnerships & Value","company":"BeOne Medicines (BeiGene)","location":"Remote, US","state":"US","workType":"Remote","workNote":"Remote","family":"AI transformation","posted":"Dec 19, 2026","daysSincePosted":11,"payLabel":"$345K–$431K","payKind":"posted","payBasis":"Posted base range $345,000–$431,200, bonus and equity eligible","payLow":345,"payHigh":431,"matchScore":87,"why":"Owns enterprise AI strategy and value; strong pay, but the partnerships side leans business development in pharma.","topPickReason":"Remote VP of AI Strategy & Value ($345K–$431K posted) combining enterprise AI roadmap ownership with C-suite executive alignment.","url":"https://builtin.com/job/vice-president-strategy-partnerships-value/12881354","hiringManager":{"name":null,"confidence":"Not found"},"warmPaths":[],"linkedinConnectionsUrl":"https://www.linkedin.com/search/results/people/?keywords=BeOne%20Medicines&network=%5B%22F%22%2C%22S%22%5D&origin=FACETED_SEARCH","applicationStatus":"Not applied"},{"rank":7,"id":"beigene-vp-ai-products","title":"VP, AI Products, Engineering & Transformation","company":"BeOne Medicines (BeiGene)","location":"Remote, USA","state":"US","workType":"Remote","workNote":"Remote","family":"AI Transformation","posted":"Dec 19, 2026","daysSincePosted":11,"payLabel":"$345K–$431K","payKind":"posted","payBasis":"Posted base salary range $345,000–$431,000, plus bonus & equity","payLow":345,"payHigh":431,"matchScore":87,"why":"Remote VP role owning enterprise AI product delivery and organizational transformation at global scale; pairs your MS in AI with multi-org execution.","topPickReason":"Remote VP of AI Products & Transformation ($345K–$431K posted), freshly reposted and aligned with your MS in AI + org transformation.","url":"https://builtin.com/job/vice-president-ai-products-engineering-transformation/12881348","hiringManager":{"name":null,"confidence":"Not found"},"warmPaths":[],"linkedinConnectionsUrl":"https://www.linkedin.com/search/results/people/?keywords=BeOne%20Medicines&network=%5B%22F%22%2C%22S%22%5D&origin=FACETED_SEARCH","applicationStatus":"Not applied"},{"rank":8,"id":"replit-vp-federal-strategy","title":"VP Federal Strategy & Partnership","company":"Replit","location":"Remote","state":"US","workType":"Remote","workNote":"Remote","family":"Strategy & chief of staff","posted":"Dec 7, 2026","daysSincePosted":23,"payLabel":"$320K–$380K + equity","payKind":"posted","payBasis":"Posted base $320K–$380K, offers equity","payLow":320,"payHigh":380,"matchScore":87,"why":"Remote VP at an AI coding company where your federal network helps; the role is partnership and sales oriented.","topPickReason":"Remote VP of Federal Strategy ($320K–$380K + equity posted) directly monetizing your White House Fellow / DOL federal network.","url":"https://jobs.ashbyhq.com/replit/b29a67f9-3c02-4bea-9658-4cd429715e08","hiringManager":{"name":"Michele Catasta","title":"President","confidence":"Likely – public org info","sourceUrl":"https://replit.com/about","sourceLabel":"Replit About"},"warmPaths":[{"label":"Rory Coffin (Federal Sales)","detail":"Director, Federal Sales at Replit (USMC veteran & federal tech leader).","sourceUrl":"https://linkedin.com/in/rory-coffin"}],"linkedinConnectionsUrl":"https://www.linkedin.com/search/results/people/?keywords=Replit&network=%5B%22F%22%2C%22S%22%5D&origin=FACETED_SEARCH","applicationStatus":"Not applied"},{"rank":9,"id":"cvs-ed-enterprise-strategy","title":"Executive Director, Enterprise Strategy","company":"CVS Health","location":"Remote (work from home), CT","state":"CT","workType":"Remote","workNote":"Work from home","family":"Strategy & chief of staff","posted":"Dec 18, 2026","daysSincePosted":12,"payLabel":"$175K–$335K","payKind":"posted","payBasis":"Posted range $175,100–$334,750; top of range clears $300K","payLow":175,"payHigh":335,"matchScore":87,"why":"Remote enterprise strategy role at a major retailer and health company; strategy consulting background may be preferred.","topPickReason":"","url":"https://cvshealth.wd1.myworkdayjobs.com/CVS_Health_Careers/job/CT---Work-from-home/Executive-Director--Enterprise-Strategy_R1066551","hiringManager":{"name":"Larry McGrath","title":"EVP, Chief Strategy Officer","confidence":"Likely – public org info","sourceUrl":"https://www.cvshealth.com/about/leadership/larry-mcgrath.html","sourceLabel":"CVS Health Leadership"},"warmPaths":[{"label":"Jack Hanlon (Ex-Walmart / Jet.com)","detail":"SVP, AI & Analytics at CVS Health; formerly Jet.com and Walmart.","sourceUrl":"https://linkedin.com/in/jhanlon"}],"linkedinConnectionsUrl":"https://www.linkedin.com/search/results/people/?keywords=CVS%20Health&network=%5B%22F%22%2C%22S%22%5D&origin=FACETED_SEARCH","applicationStatus":"Not applied"},{"rank":10,"id":"crowdstrike-vp-ai-safety","title":"Vice President, AI Safety","company":"CrowdStrike","location":"Remote or hybrid, USA","state":"US","workType":"Remote","workNote":"Remote or hybrid","family":"AI transformation","posted":"Dec 22, 2026","daysSincePosted":8,"payLabel":"$350K–$375K + bonus + equity","payKind":"posted","payBasis":"Posted base $350,000–$375,000 + variable + equity","payLow":350,"payHigh":375,"matchScore":86,"why":"Senior AI governance role at a top security company; likely wants a deeper AI safety or policy background.","topPickReason":"","url":"https://builtin.com/job/vp-ai-safety/13844236","hiringManager":{"name":null,"confidence":"Not found"},"warmPaths":[],"linkedinConnectionsUrl":"https://www.linkedin.com/search/results/people/?keywords=CrowdStrike&network=%5B%22F%22%2C%22S%22%5D&origin=FACETED_SEARCH","applicationStatus":"Not applied"},{"rank":11,"id":"fathom-vp-regulatory-policy","title":"VP, Regulatory & Policy Development","company":"Fathom","location":"Washington, DC or Remote","state":"DC","workType":"Remote","workNote":"Remote or Hybrid (DC / Berkeley)","family":"AI Policy & Gov","posted":"Dec 22, 2026","daysSincePosted":8,"payLabel":"$300K–$325K","payKind":"posted","payBasis":"Posted base salary range $300,000–$325,000","payLow":300,"payHigh":325,"matchScore":86,"why":"Leads AI governance and federal regulatory policy alongside the CEO in DC; strong bridge from your White House Fellow / DOL AI workplace mandate.","topPickReason":"","url":"https://builtin.com/job/vp-regulatory-policy-development/13857822","hiringManager":{"name":null,"confidence":"Not found"},"warmPaths":[{"label":"Dean Ball (Fathom Fellow → White House OSTP)","detail":"Former Fathom Fellow who moved to White House OSTP — direct federal AI policy bridge.","sourceUrl":"https://www.linkedin.com/posts/fathom-org_congratulations-to-fathom-fellow-dean-ball-activity-7318276423331307520-o7x3"}],"linkedinConnectionsUrl":"https://www.linkedin.com/search/results/people/?keywords=Fathom&network=%5B%22F%22%2C%22S%22%5D&origin=FACETED_SEARCH","applicationStatus":"Not applied"},{"rank":12,"id":"jpmc-agentic-ai-transformation","title":"Agentic AI Transformation Lead – Executive Director","company":"JPMorganChase","location":"Hybrid, New York, NY","state":"NY","workType":"Hybrid","workNote":"Hybrid","family":"AI transformation","posted":"Dec 29, 2026","daysSincePosted":1,"payLabel":"est. $252K–$373K total","payKind":"estimated","payBasis":"Not posted. Glassdoor JPMorganChase Executive Director total pay $252K–$373K (median $304K)","payLow":252,"payHigh":373,"matchScore":86,"why":"Sets the agentic AI roadmap for Wealth Management data and analytics; data-heavy, but a real AI transformation seat.","topPickReason":"","url":"https://builtin.com/job/ccb-data-and-analytics-generic-us-chase/13902470","hiringManager":{"name":"Seth Wheeler","title":"Chief Data & Analytics Officer, CCB","confidence":"Likely – public org info","sourceUrl":"https://media.chase.com/leadership/seth-wheeler","sourceLabel":"Chase Media Center"},"warmPaths":[{"label":"Matthew Phillips (WHF '17–18)","detail":"White House Fellows alumnus at JPMorganChase.","sourceUrl":"https://whff.org/whf-profile-matthew-phillips-2017-18/"}],"linkedinConnectionsUrl":"https://www.linkedin.com/search/results/people/?keywords=JPMorganChase&network=%5B%22F%22%2C%22S%22%5D&origin=FACETED_SEARCH","applicationStatus":"Not applied"},{"rank":13,"id":"block-head-onboarding-ops","title":"Head of US Onboarding Operations","company":"Block","location":"Remote or office, US","state":"US","workType":"Remote","workNote":"In-office or remote","family":"Operations & CX","posted":"Dec 19, 2026","daysSincePosted":11,"payLabel":"$207K–$311K","payKind":"posted","payBasis":"Posted range $207,400–$311,200 across zones","payLow":207,"payHigh":311,"matchScore":85,"why":"Leads distributed operations teams; asks for 12+ years of ops leadership, ideally in commerce or field operations.","topPickReason":"","url":"https://builtin.com/job/head-us-onboarding-operations/13077076","hiringManager":{"name":"Owen Jennings","title":"Executive Officer & Head of Business","confidence":"Likely – public org info","sourceUrl":"https://linkedin.com/in/owenbrittonjennings","sourceLabel":"LinkedIn"},"warmPaths":[],"linkedinConnectionsUrl":"https://www.linkedin.com/search/results/people/?keywords=Block&network=%5B%22F%22%2C%22S%22%5D&origin=FACETED_SEARCH","applicationStatus":"Not applied"},{"rank":14,"id":"optum-vp-product-agentic","title":"VP of Product, Agentic Platform – AI and Product Office","company":"Optum","location":"Remote, Boston area","state":"MA","workType":"Remote","workNote":"In-office or remote","family":"AI transformation","posted":"Dec 15, 2026","daysSincePosted":15,"payLabel":"$200K–$344K","payKind":"posted","payBasis":"Posted range $200,400–$343,500","payLow":200,"payHigh":344,"matchScore":84,"why":"VP over an agentic AI platform at UnitedHealth Group; product management background likely expected.","topPickReason":"","url":"https://builtin.com/job/vp-product-agentic-platform-ai-and-product-office-remote/13522503","hiringManager":{"name":"Ujjwal Ratan","title":"Chief AI Officer, Optum Insight","confidence":"Likely – public org info","sourceUrl":"https://linkedin.com/in/ujjwalratan","sourceLabel":"LinkedIn"},"warmPaths":[],"linkedinConnectionsUrl":"https://www.linkedin.com/search/results/people/?keywords=Optum&network=%5B%22F%22%2C%22S%22%5D&origin=FACETED_SEARCH","applicationStatus":"Not applied"},{"rank":15,"id":"hpe-vp-hr-tech-ai","title":"Vice President, HR Technology & AI Enablement","company":"Hewlett Packard Enterprise","location":"Hybrid, Spring, TX","state":"TX","workType":"Hybrid","workNote":"Hybrid, ~2 office days a week","family":"AI transformation","posted":"Dec 11, 2026","daysSincePosted":19,"payLabel":"$230K–$507K","payKind":"posted","payBasis":"Posted base $230,000–$507,000 (Texas), variable incentives may apply","payLow":230,"payHigh":507,"matchScore":84,"why":"AI enablement for the workforce from the HR technology side, directly tied to your DOL AI-in-the-workplace work.","topPickReason":"","url":"https://builtin.com/job/vice-president-hr-technology-ai-enablement/13202087","hiringManager":{"name":"Stacy Dillow","title":"EVP & Chief People Officer","confidence":"Likely – public org info","sourceUrl":"https://www.hpe.com/us/en/leadership/stacy-dillow.html","sourceLabel":"HPE Leadership"},"warmPaths":[],"linkedinConnectionsUrl":"https://www.linkedin.com/search/results/people/?keywords=Hewlett%20Packard%20Enterprise&network=%5B%22F%22%2C%22S%22%5D&origin=FACETED_SEARCH","applicationStatus":"Not applied"},{"rank":16,"id":"motive-sr-dir-gtm-so","title":"Senior Director, GTM Strategy & Operations","company":"Motive","location":"Remote, US","state":"US","workType":"Remote","workNote":"Remote","family":"Strategy & chief of staff","posted":"Dec 11, 2026","daysSincePosted":19,"payLabel":"$322K–$403K","payKind":"posted","payBasis":"Posted for San Francisco $322,000–$403,000; NYC/Seattle $309,000–$386,000; plus equity","payLow":322,"payHigh":403,"matchScore":83,"why":"Strategy and operations leadership at a fleet and logistics tech company; the go-to-market focus is the stretch.","topPickReason":"","url":"https://builtin.com/job/senior-director-gtm-strategy-operations/13169469","hiringManager":{"name":"Shoaib Makani","title":"Co-Founder & CEO","confidence":"Likely – public org info","sourceUrl":"https://gomotive.com/company/leadership/","sourceLabel":"Motive Leadership"},"warmPaths":[],"linkedinConnectionsUrl":"https://www.linkedin.com/search/results/people/?keywords=Motive&network=%5B%22F%22%2C%22S%22%5D&origin=FACETED_SEARCH","applicationStatus":"Not applied"},{"rank":17,"id":"fullsteam-vp-ops-retail","title":"VP of Operations, Retail","company":"Fullsteam","location":"Remote, US","state":"US","workType":"Remote","workNote":"Remote","family":"Retail & ecommerce","posted":"Dec 29, 2026","daysSincePosted":1,"payLabel":"est. $250K–$325K","payKind":"estimated","payBasis":"Not posted. Comparable posted VP operations ranges: SharkNinja VP Global Ops $249K–$325K; Surescripts VP $257K–$315K","payLow":250,"payHigh":325,"matchScore":83,"why":"P&L owner for a retail vertical software business, working across product, operations, support and sales.","topPickReason":"","url":"https://builtin.com/job/vp-operations-retail/14016354","hiringManager":{"name":"Michael Lawler","title":"Chief Executive Officer","confidence":"Likely – public org info","sourceUrl":"https://linkedin.com/in/michael-lawler-b00197a2","sourceLabel":"LinkedIn"},"warmPaths":[],"linkedinConnectionsUrl":"https://www.linkedin.com/search/results/people/?keywords=Fullsteam&network=%5B%22F%22%2C%22S%22%5D&origin=FACETED_SEARCH","applicationStatus":"Not applied"},{"rank":18,"id":"openai-head-ai-transformation-east","title":"Head of AI Transformation, US East","company":"OpenAI","location":"Hybrid, New York City","state":"NY","workType":"Hybrid","workNote":"Hybrid","family":"AI transformation","posted":"Nov 24, 2026","daysSincePosted":36,"payLabel":"$347K–$405K + equity","payKind":"posted","payBasis":"Posted base $347K–$405K, offers equity","payLow":347,"payHigh":405,"matchScore":83,"why":"Helps large enterprises adopt AI, where your operator credibility and DOL AI-workplace work stand out; asks 15+ years advising CEOs.","topPickReason":"","url":"https://jobs.ashbyhq.com/openai/69da58b8-4d52-4e67-b1a7-d12326910c68","hiringManager":{"name":null,"confidence":"Not found"},"warmPaths":[{"label":"Dean Ball (Ex-White House OSTP)","detail":"Head of Strategic Futures at OpenAI; former White House OSTP Senior Policy Advisor.","sourceUrl":"https://www.thefai.org/profile/dean-ball"}],"linkedinConnectionsUrl":"https://www.linkedin.com/search/results/people/?keywords=OpenAI&network=%5B%22F%22%2C%22S%22%5D&origin=FACETED_SEARCH","applicationStatus":"Not applied"},{"rank":19,"id":"sis-vp-ai-transformation","title":"VP AI Transformation","company":"Surgical Information Systems","location":"Remote or office, Naples, FL","state":"FL","workType":"Remote","workNote":"In-office or remote","family":"AI transformation","posted":"Dec 10, 2026","daysSincePosted":20,"payLabel":"est. $271K–$451K","payKind":"estimated","payBasis":"Not posted. Comparable posted VP AI transformation range: Nationwide VP AI Enablement $271K–$451K; SIS is smaller, so confirm.","payLow":271,"payHigh":451,"matchScore":82,"why":"Runs the operating model for a product and tech org moving to AI-first ways of working; asks 12+ years in tech companies.","topPickReason":"","url":"https://builtin.com/job/vp-ai-transformation/13150566","hiringManager":{"name":"Tim O'Brien","title":"Chief Executive Officer","confidence":"Likely – public org info","sourceUrl":"https://www.sisfirst.com/about-sis","sourceLabel":"SIS Leadership"},"warmPaths":[],"linkedinConnectionsUrl":"https://www.linkedin.com/search/results/people/?keywords=Surgical%20Information%20Systems&network=%5B%22F%22%2C%22S%22%5D&origin=FACETED_SEARCH","applicationStatus":"Not applied"},{"rank":20,"id":"centene-vp-operations","title":"Vice President, Operations (Health Plan)","company":"Centene","location":"Remote, KY","state":"KY","workType":"Remote","workNote":"Remote","family":"Operations & CX","posted":"Dec 15, 2026","daysSincePosted":15,"payLabel":"$172K–$327K","payKind":"posted","payBasis":"Posted range $171,900–$326,900; top of range clears $300K","payLow":172,"payHigh":327,"matchScore":82,"why":"Remote VP operations role at a large health insurer; healthcare operations experience may be preferred.","topPickReason":"","url":"https://centene.wd5.myworkdayjobs.com/Centene_External/job/Remote-KY/Vice-President--Operations--Health-Plan-_1680063","hiringManager":{"name":"Susan Smith","title":"Chief Operating Officer","confidence":"Likely – public org info","sourceUrl":"https://linkedin.com/in/susan-r-smith","sourceLabel":"LinkedIn"},"warmPaths":[],"linkedinConnectionsUrl":"https://www.linkedin.com/search/results/people/?keywords=Centene&network=%5B%22F%22%2C%22S%22%5D&origin=FACETED_SEARCH","applicationStatus":"Not applied"},{"rank":21,"id":"openai-head-ai-transformation-west","title":"Head of AI Transformation, US West","company":"OpenAI","location":"Hybrid, San Francisco","state":"CA","workType":"Hybrid","workNote":"Hybrid","family":"AI transformation","posted":"Nov 3, 2026","daysSincePosted":57,"payLabel":"$347K–$405K + equity","payKind":"posted","payBasis":"Posted base $347K–$405K, offers equity","payLow":347,"payHigh":405,"matchScore":82,"why":"West Coast twin of the US East AI transformation role, working with enterprise leaders on AI adoption.","topPickReason":"","url":"https://jobs.ashbyhq.com/openai/8d332d03-1f38-40e3-85be-b4c99231a896","hiringManager":{"name":null,"confidence":"Not found"},"warmPaths":[{"label":"Dean Ball (Ex-White House OSTP)","detail":"Head of Strategic Futures at OpenAI; former White House OSTP Senior Policy Advisor.","sourceUrl":"https://www.thefai.org/profile/dean-ball"}],"linkedinConnectionsUrl":"https://www.linkedin.com/search/results/people/?keywords=OpenAI&network=%5B%22F%22%2C%22S%22%5D&origin=FACETED_SEARCH","applicationStatus":"Not applied"},{"rank":22,"id":"yahoo-sr-dir-biz-product-ops","title":"Sr. Director, Business & Product Operations","company":"Yahoo","location":"Remote, US","state":"US","workType":"Remote","workNote":"Remote; flexible hybrid options","family":"Strategy & chief of staff","posted":"Dec 2, 2026","daysSincePosted":28,"payLabel":"$150K–$326K","payKind":"posted","payBasis":"Posted range $150,015–$326,390; top of range clears $300K","payLow":150,"payHigh":326,"matchScore":81,"why":"Senior business and product operations seat at a well-known consumer tech company; pay depends on level and location.","topPickReason":"","url":"https://builtin.com/job/sr-director-business-product-operations/12730657","hiringManager":{"name":"Jim Lanzone","title":"Chief Executive Officer","confidence":"Likely – public org info","sourceUrl":"https://www.yahooinc.com/our-story","sourceLabel":"Yahoo Leadership"},"warmPaths":[{"label":"Hari Vasudev (Walmart EVP / Ex-Yahoo)","detail":"EVP & Walmart U.S. Tech Operating Partner; former Yahoo executive who can bridge Walmart to Yahoo.","sourceUrl":"https://corporate.walmart.com/about/leadership/hari-vasudev"}],"linkedinConnectionsUrl":"https://www.linkedin.com/search/results/people/?keywords=Yahoo&network=%5B%22F%22%2C%22S%22%5D&origin=FACETED_SEARCH","applicationStatus":"Not applied"},{"rank":23,"id":"life360-vp-ai-transformation","title":"VP, AI Transformation","company":"Life360","location":"Remote, USA","state":"US","workType":"Remote","workNote":"Remote-first","family":"AI transformation","posted":"Dec 11, 2026","daysSincePosted":19,"payLabel":"est. ~$310K","payKind":"estimated","payBasis":"Not posted. Indeed average for Life360 VP of Product ~$310K; a Ladders listing shows $180K–$220K. Confirm early.","payLow":250,"payHigh":310,"matchScore":80,"why":"Owns company AI strategy and reports to the Chief People Officer, so it centers on how the whole workforce adopts AI.","topPickReason":"","url":"https://job-boards.greenhouse.io/life360/jobs/8983956002","hiringManager":{"name":"Lauren Antonoff","title":"Chief Executive Officer","confidence":"Likely – public org info","sourceUrl":"https://www.life360.com/leadership","sourceLabel":"Life360 Leadership"},"warmPaths":[],"linkedinConnectionsUrl":"https://www.linkedin.com/search/results/people/?keywords=Life360&network=%5B%22F%22%2C%22S%22%5D&origin=FACETED_SEARCH","applicationStatus":"Not applied"},{"rank":24,"id":"sap-head-gtm-so","title":"Head of GTM Strategy and Operations, Americas","company":"SAP","location":"Hybrid, Newtown Square, PA","state":"PA","workType":"Hybrid","workNote":"Hybrid","family":"Strategy & chief of staff","posted":"Dec 9, 2026","daysSincePosted":21,"payLabel":"$370K–$630K","payKind":"posted","payBasis":"Posted range $370,400–$629,600","payLow":370,"payHigh":630,"matchScore":80,"why":"Top-paying strategy and operations seat at a global software company; go-to-market focus is the stretch.","topPickReason":"","url":"https://builtin.com/job/head-gtm-strategy-and-operations-americas/13038281","hiringManager":{"name":"Jan Gilg","title":"Global President, Customer Success & Americas","confidence":"Likely – public org info","sourceUrl":"https://www.sap.com/about/regional-management-team.html","sourceLabel":"SAP Americas Leadership"},"warmPaths":[],"linkedinConnectionsUrl":"https://www.linkedin.com/search/results/people/?keywords=SAP&network=%5B%22F%22%2C%22S%22%5D&origin=FACETED_SEARCH","applicationStatus":"Not applied"},{"rank":25,"id":"anthropic-head-so-hiring","title":"Head of Strategy & Operations, Hiring Programs","company":"Anthropic","location":"Hybrid, New York City / SF / Seattle","state":"NY","workType":"Hybrid","workNote":"Hybrid, office 25%+ of time","family":"Strategy & chief of staff","posted":"Dec 22, 2026","daysSincePosted":8,"payLabel":"$300K–$390K","payKind":"posted","payBasis":"Posted annual salary $300,000–$390,000","payLow":300,"payHigh":390,"matchScore":79,"why":"Strategy and operations at a leading AI lab; the hiring-programs focus is narrower than your background.","topPickReason":"","url":"https://job-boards.greenhouse.io/anthropic/jobs/5518785008","hiringManager":{"name":null,"confidence":"Not found"},"warmPaths":[],"linkedinConnectionsUrl":"https://www.linkedin.com/search/results/people/?keywords=Anthropic&network=%5B%22F%22%2C%22S%22%5D&origin=FACETED_SEARCH","applicationStatus":"Not applied"},{"rank":26,"id":"capitalone-sr-dir-cos-cdo","title":"Sr. Director, Chief of Staff for Chief Data Officer","company":"Capital One","location":"Hybrid, McLean, VA / New York, NY","state":"VA","workType":"Hybrid","workNote":"Hybrid","family":"Strategy & chief of staff","posted":"Dec 2, 2026","daysSincePosted":28,"payLabel":"$245K–$336K","payKind":"posted","payBasis":"Posted: McLean $269,600–$307,700; New York $294,100–$335,700","payLow":245,"payHigh":336,"matchScore":79,"why":"Chief of staff to a chief data officer in the DC area, where your fellowship and data and AI exposure help.","topPickReason":"","url":"https://builtin.com/job/sr-director-chief-staff-chief-data-officer/12749678","hiringManager":{"name":"Prem Natarajan, PhD","title":"Chief Enterprise AI Officer & EVP AI, Data, Enterprise Engineering","confidence":"Likely – public org info","sourceUrl":"https://linkedin.com/in/natarajan","sourceLabel":"LinkedIn"},"warmPaths":[{"label":"Ryan Arnold (Walmart Partnership)","detail":"Managing VP, Capital One–Walmart Credit Card Partnership (DC/VA area).","sourceUrl":"https://linkedin.com/in/ryan-wallace-arnold"}],"linkedinConnectionsUrl":"https://www.linkedin.com/search/results/people/?keywords=Capital%20One&network=%5B%22F%22%2C%22S%22%5D&origin=FACETED_SEARCH","applicationStatus":"Not applied"},{"rank":27,"id":"nike-sr-dir-enterprise-ai","title":"Senior Director, Enterprise AI & Strategy","company":"Nike","location":"Beaverton, OR","state":"OR","workType":"On-site","workNote":"In office (Built In listing)","family":"AI transformation","posted":"Dec 22, 2026","daysSincePosted":8,"payLabel":"est. $351K–$518K total","payKind":"estimated","payBasis":"Not posted. Glassdoor Nike Senior Director, Beaverton total pay $351K–$518K (median $420K)","payLow":351,"payHigh":518,"matchScore":79,"why":"Sets Nike's enterprise AI strategy and workforce readiness, combining retail, strategy and AI adoption.","topPickReason":"","url":"https://nike.wd1.myworkdayjobs.com/nke/job/Beaverton-Oregon/Senior-Director--Enterprise-AI---Strategy_R-99227","hiringManager":{"name":"Dr. Muge Erdirik Dogan","title":"EVP & Chief Technology and AI Officer","confidence":"Likely – public org info","sourceUrl":"https://linkedin.com/in/mugeerdirikdogan","sourceLabel":"LinkedIn"},"warmPaths":[],"linkedinConnectionsUrl":"https://www.linkedin.com/search/results/people/?keywords=Nike&network=%5B%22F%22%2C%22S%22%5D&origin=FACETED_SEARCH","applicationStatus":"Not applied"},{"rank":28,"id":"scaleai-vp-cos-ceo","title":"Vice President, Chief of Staff to the CEO","company":"Scale AI","location":"San Francisco, CA","state":"CA","workType":"On-site","workNote":"On-site","family":"Strategy & chief of staff","posted":"Dec 1, 2026","daysSincePosted":29,"payLabel":"$342K–$428K","payKind":"posted","payBasis":"Posted range $342,400–$428,000","payLow":342,"payHigh":428,"matchScore":79,"why":"Chief of staff to the CEO of a major AI company; execution plus policy literacy is your edge.","topPickReason":"","url":"https://job-boards.greenhouse.io/scaleai/jobs/4759798005","hiringManager":{"name":"Francis deSouza","title":"Chief Executive Officer","confidence":"Named in posting","sourceUrl":"https://www.prnewswire.com/news-releases/scale-ai-appoints-francis-desouza-as-ceo-to-lead-next-phase-of-companys-growth-302838437.html","sourceLabel":"Scale AI Press Release"},"warmPaths":[{"label":"Michael Kratsios (White House OSTP / Ex-Scale AI)","detail":"President's Science & Technology Advisor and former Managing Director at Scale AI.","sourceUrl":"https://linkedin.com/in/michaelkratsios"}],"linkedinConnectionsUrl":"https://www.linkedin.com/search/results/people/?keywords=Scale%20AI&network=%5B%22F%22%2C%22S%22%5D&origin=FACETED_SEARCH","applicationStatus":"Not applied"},{"rank":29,"id":"anthropic-public-sector-partner","title":"Public Sector Partner Program Lead","company":"Anthropic","location":"Washington, DC / NYC / SF / Seattle","state":"DC","workType":"Hybrid","workNote":"Hybrid (DC, NYC, SF, or Seattle)","family":"AI Policy & Gov","posted":"Dec 8, 2026","daysSincePosted":22,"payLabel":"$300K–$365K","payKind":"posted","payBasis":"Posted base salary range $300,000–$365,000, plus equity","payLow":300,"payHigh":365,"matchScore":78,"why":"Builds Anthropic's Claude Partner Network for federal and public-sector agencies; directly fuses your White House Fellow / DOL federal credibility with enterprise operations.","topPickReason":"","url":"https://job-boards.greenhouse.io/anthropic/jobs/5487213008","hiringManager":{"name":null,"confidence":"Not found"},"warmPaths":[],"linkedinConnectionsUrl":"https://www.linkedin.com/search/results/people/?keywords=Anthropic&network=%5B%22F%22%2C%22S%22%5D&origin=FACETED_SEARCH","applicationStatus":"Not applied"},{"rank":30,"id":"sharkninja-vp-global-ops-dtc","title":"VP Global Operations – DTC & Social Commerce","company":"SharkNinja","location":"On-site, Needham, MA","state":"MA","workType":"On-site","workNote":"In office","family":"Retail & ecommerce","posted":"Dec 17, 2026","daysSincePosted":13,"payLabel":"$249K–$325K","payKind":"posted","payBasis":"Posted range $249,376–$325,000","payLow":249,"payHigh":325,"matchScore":78,"why":"Runs global operations for direct-to-consumer and social commerce, a strong match for your ecommerce and fulfillment work.","topPickReason":"","url":"https://builtin.com/job/vp-global-dtc-social-commerce/13728063","hiringManager":{"name":"Jane Liang","title":"Global Chief Supply Chain Officer","confidence":"Likely – public org info","sourceUrl":"https://linkedin.com/in/jane-liang-a4ba0a8","sourceLabel":"LinkedIn"},"warmPaths":[{"label":"Buster Arnwine (Bentonville / Walmart)","detail":"Bentonville-based retail/eCommerce executive in SharkNinja's Walmart ecosystem.","sourceUrl":"https://linkedin.com/in/buster-arnwine"}],"linkedinConnectionsUrl":"https://www.linkedin.com/search/results/people/?keywords=SharkNinja&network=%5B%22F%22%2C%22S%22%5D&origin=FACETED_SEARCH","applicationStatus":"Not applied"},{"rank":31,"id":"nbcuniversal-vp-biz-ops","title":"Vice President, Business Operations","company":"NBCUniversal","location":"Hybrid, New York, NY","state":"NY","workType":"Hybrid","workNote":"Hybrid schedule","family":"Operations & CX","posted":"Dec 16, 2026","daysSincePosted":14,"payLabel":"$230K–$300K + bonus","payKind":"posted","payBasis":"Posted $230,000–$300,000, bonus and long-term incentive eligible","payLow":230,"payHigh":300,"matchScore":77,"why":"VP business operations at a major media company; total pay can pass $300K with bonus.","topPickReason":"","url":"https://builtin.com/job/vice-president-business-operations/13614583","hiringManager":{"name":"Adam Miller","title":"Chief Operating Officer","confidence":"Likely – public org info","sourceUrl":"https://www.nbcuniversal.com/leadership/adam-miller","sourceLabel":"NBCUniversal Leadership"},"warmPaths":[],"linkedinConnectionsUrl":"https://www.linkedin.com/search/results/people/?keywords=NBCUniversal&network=%5B%22F%22%2C%22S%22%5D&origin=FACETED_SEARCH","applicationStatus":"Not applied"},{"rank":32,"id":"edwards-sr-dir-ai-systems","title":"Senior Director, AI Systems, Platforms & Applied Science","company":"Edwards Lifesciences","location":"Remote or office, Alton area","state":"IL","workType":"Remote","workNote":"In-office or remote","family":"AI transformation","posted":"Dec 10, 2026","daysSincePosted":20,"payLabel":"$232K–$329K","payKind":"posted","payBasis":"Posted range $232,000–$329,000","payLow":232,"payHigh":329,"matchScore":76,"why":"Leads an AI center of excellence including agentic AI; the role leans technical and applied science.","topPickReason":"","url":"https://builtin.com/job/senior-director-ai-systems-platforms-applied-science/13079548","hiringManager":{"name":"Snehashish Sarkar","title":"SVP, Chief Information & Digital Officer","confidence":"Likely – public org info","sourceUrl":"https://www.edwards.com/about-us/our-leaders","sourceLabel":"Edwards Leadership"},"warmPaths":[],"linkedinConnectionsUrl":"https://www.linkedin.com/search/results/people/?keywords=Edwards%20Lifesciences&network=%5B%22F%22%2C%22S%22%5D&origin=FACETED_SEARCH","applicationStatus":"Not applied"},{"rank":33,"id":"swift-head-ai-ops-transformation","title":"Head of AI Ops Transformation","company":"SWIFT","location":"On-site, Manassas, VA","state":"VA","workType":"On-site","workNote":"In office","family":"AI transformation","posted":"Dec 23, 2026","daysSincePosted":7,"payLabel":"$175K–$325K","payKind":"posted","payBasis":"Posted range $175,053–$325,098","payLow":175,"payHigh":325,"matchScore":76,"why":"AI operations transformation near DC, where your fellowship network is strongest.","topPickReason":"","url":"https://builtin.com/job/head-ai-ops-transformation/13905380","hiringManager":{"name":"Jerome Piens","title":"Chief Operations Officer (Chief Data Officer eff. Jan 2027)","confidence":"Likely – public org info","sourceUrl":"https://www.swift.com/modal/node/308990","sourceLabel":"SWIFT Leadership"},"warmPaths":[],"linkedinConnectionsUrl":"https://www.linkedin.com/search/results/people/?keywords=SWIFT&network=%5B%22F%22%2C%22S%22%5D&origin=FACETED_SEARCH","applicationStatus":"Not applied"},{"rank":34,"id":"repairify-vp-marketplace-ops","title":"VP, Marketplace Operations","company":"Repairify (Repair OnDemand)","location":"Remote, TX","state":"TX","workType":"Remote","workNote":"Remote, ~30% travel","family":"Marketplace & last mile","posted":"Dec 7, 2026","daysSincePosted":23,"payLabel":"est. $250K–$325K","payKind":"estimated","payBasis":"Not posted. Comparable posted VP operations ranges: SharkNinja VP Global Ops $249K–$325K; Surescripts VP $257K–$315K","payLow":250,"payHigh":325,"matchScore":75,"why":"Builds and runs a two-sided marketplace and its provider network, much like Spark shopper and driver marketplace ops.","topPickReason":"","url":"https://builtin.com/job/vp-marketplace-operations/12945347","hiringManager":{"name":null,"confidence":"Not found"},"warmPaths":[],"linkedinConnectionsUrl":"https://www.linkedin.com/search/results/people/?keywords=Repairify&network=%5B%22F%22%2C%22S%22%5D&origin=FACETED_SEARCH","applicationStatus":"Not applied"},{"rank":35,"id":"vista-vp-core-biz-ops","title":"VP, Finance & Core Business Operations","company":"Vista Consulting Group","location":"Remote, USA","state":"US","workType":"Remote","workNote":"Remote","family":"Operations & CX","posted":"Dec 7, 2026","daysSincePosted":23,"payLabel":"$260K–$325K","payKind":"posted","payBasis":"Posted base salary range $260,000–$325,000","payLow":260,"payHigh":325,"matchScore":75,"why":"Remote VP operating leader across Vista Equity Partners' enterprise software portfolio; leverages your multi-unit P&L and operational transformation track record.","topPickReason":"","url":"https://builtin.com/job/vice-president-finance-core-business-operations/12941143","hiringManager":{"name":null,"confidence":"Not found"},"warmPaths":[],"linkedinConnectionsUrl":"https://www.linkedin.com/search/results/people/?keywords=Vista%20Consulting%20Group&network=%5B%22F%22%2C%22S%22%5D&origin=FACETED_SEARCH","applicationStatus":"Not applied"},{"rank":36,"id":"openai-head-workplace-ops","title":"Head of Global Workplace Operations","company":"OpenAI","location":"On-site, San Francisco","state":"CA","workType":"On-site","workNote":"On-site","family":"Operations & CX","posted":"Dec 1, 2026","daysSincePosted":29,"payLabel":"$374K–$415K + equity","payKind":"posted","payBasis":"Posted base $374K–$415K, offers equity","payLow":374,"payHigh":415,"matchScore":73,"why":"Senior operations leadership at OpenAI; asks 10+ years leading facilities and workplace operations.","topPickReason":"","url":"https://jobs.ashbyhq.com/openai/3c8466fa-116d-4b1b-b088-38e6b12aa80e","hiringManager":{"name":null,"confidence":"Not found"},"warmPaths":[{"label":"Dean Ball (Ex-White House OSTP)","detail":"Head of Strategic Futures at OpenAI; former White House OSTP Senior Policy Advisor.","sourceUrl":"https://www.thefai.org/profile/dean-ball"}],"linkedinConnectionsUrl":"https://www.linkedin.com/search/results/people/?keywords=OpenAI&network=%5B%22F%22%2C%22S%22%5D&origin=FACETED_SEARCH","applicationStatus":"Not applied"},{"rank":37,"id":"hp-vp-sc-network","title":"Vice President, SC Network, Resilience, Analytics Transformation","company":"HP","location":"Spring, TX","state":"TX","workType":"On-site","workNote":"On-site (not stated otherwise)","family":"Supply chain & logistics","posted":"Nov 9, 2026","daysSincePosted":51,"payLabel":"$266K–$318K","payKind":"posted","payBasis":"Posted range $266,000–$318,000","payLow":266,"payHigh":318,"matchScore":71,"why":"Supply chain network and analytics transformation at a global hardware company, close to your fulfillment background.","topPickReason":"","url":"https://hp.wd5.myworkdayjobs.com/ExternalCareerSite/job/Spring-Texas-United-States-of-America/Vice-President--SC-Network--Resilience--Analytics-Transformation_3170130-1","hiringManager":{"name":"Ernest Nicolas","title":"Chief Enterprise Operations Officer","confidence":"Likely – public org info","sourceUrl":"https://www.hp.com/content/dam/sites/garage-press/press/press-releases/2025/executive-bios/HP%20Executive%20Biography%20%20-%20Ernest%20Nicolas.pdf","sourceLabel":"HP Executive Bio"},"warmPaths":[{"label":"Nathan Hurst (DC / Ex-Walmart)","detail":"HP executive biography (DC-based) with prior Walmart leadership ties.","sourceUrl":"https://press.hp.com/content/dam/hpi/press/press-kits/executives/nate-hurst/Nate_Hurst_Bio.pdf"}],"linkedinConnectionsUrl":"https://www.linkedin.com/search/results/people/?keywords=HP&network=%5B%22F%22%2C%22S%22%5D&origin=FACETED_SEARCH","applicationStatus":"Not applied"},{"rank":38,"id":"surescripts-vp-biz-tech-ops","title":"VP Business Technology Solutions and Customer Operations","company":"Surescripts","location":"Remote / flexible hybrid, US","state":"US","workType":"Hybrid","workNote":"Flexible hybrid","family":"Operations & CX","posted":"Dec 10, 2026","daysSincePosted":20,"payLabel":"$257K–$315K","payKind":"posted","payBasis":"Posted base $257,300–$314,500, bonus possible","payLow":257,"payHigh":315,"matchScore":69,"why":"Leads internal technology platforms and customer operations teams.","topPickReason":"","url":"https://builtin.com/job/vp-business-technology-solutions-and-customer-operations/13088614","hiringManager":{"name":null,"confidence":"Not found"},"warmPaths":[],"linkedinConnectionsUrl":"https://www.linkedin.com/search/results/people/?keywords=Surescripts&network=%5B%22F%22%2C%22S%22%5D&origin=FACETED_SEARCH","applicationStatus":"Not applied"},{"rank":39,"id":"newrelic-cos-ceo","title":"Chief of Staff to CEO","company":"New Relic","location":"San Francisco, CA","state":"CA","workType":"On-site","workNote":"In-Office (SF)","family":"Chief of Staff & Strategy","posted":"Dec 15, 2026","daysSincePosted":15,"payLabel":"$230K–$300K","payKind":"posted","payBasis":"Posted base salary range $230,000–$300,000, plus bonus","payLow":230,"payHigh":300,"matchScore":66,"why":"Executive operating rhythm, QBRs, board prep, and strategic initiatives directly for CEO Nandini Ramani (appointed Oct 2026).","topPickReason":"","url":"https://builtin.com/job/chief-staff-ceo/13169403","hiringManager":{"name":"Nandini Ramani","title":"Chief Executive Officer","confidence":"Named in posting","sourceUrl":"https://newrelic.com/press-release/20261001","sourceLabel":"New Relic Press Release"},"warmPaths":[],"linkedinConnectionsUrl":"https://www.linkedin.com/search/results/people/?keywords=New%20Relic&network=%5B%22F%22%2C%22S%22%5D&origin=FACETED_SEARCH","applicationStatus":"Not applied"},{"rank":40,"id":"toast-cos-coo","title":"Chief of Staff to the Chief Operating Officer","company":"Toast","location":"Boston, MA","state":"MA","workType":"On-site","workNote":"Not stated","family":"Strategy & chief of staff","posted":"Nov 20, 2026","daysSincePosted":40,"payLabel":"$192K–$307K","payKind":"posted","payBasis":"Posted range $192,000–$307,000","payLow":192,"payHigh":307,"matchScore":64,"why":"Chief of staff to the COO of a restaurant commerce platform; operator background helps.","topPickReason":"","url":"https://careers.toasttab.com/jobs?gh_jid=8392824","hiringManager":{"name":"Kelly Esten","title":"Chief Marketing Officer & Chief Operating Officer","confidence":"Named in posting","sourceUrl":"https://pos.toasttab.com/leadership","sourceLabel":"Toast Leadership"},"warmPaths":[],"linkedinConnectionsUrl":"https://www.linkedin.com/search/results/people/?keywords=Toast&network=%5B%22F%22%2C%22S%22%5D&origin=FACETED_SEARCH","applicationStatus":"Not applied"}]}</script>
+  <!-- JOBS DATA END -->
 
-<footer>
-<details>
-<summary>How to read this list</summary>
-<p>Posted means the employer published the range. Where a range is wide, the top of the range is what clears $300K. Estimates are labeled est. and show their source on the card.</p>
-</details>
-</footer>
-</main>
+  <script>
+    const DATA = JSON.parse(document.getElementById("jobs-data").textContent);
+    const JOBS = DATA.jobs || [];
+    let workFilter = "All";
 
-<!-- ===== JOBS DATA START: replace only this JSON block for a weekly refresh ===== -->
-<script type="application/json" id="jobs-data">
-{
- "lastUpdated": "Dec 30, 2026",
- "jobs": [
-  {
-   "id": "caresource-svp-cx",
-   "title": "SVP, Customer Experience & Service Operations",
-   "company": "CareSource",
-   "location": "Remote, USA",
-   "state": "US",
-   "workType": "Remote",
-   "workNote": "Remote",
-   "family": "Operations & CX",
-   "posted": "Dec 14, 2026",
-   "payLabel": "$300K–$500K",
-   "payKind": "posted",
-   "payBasis": "Posted base range $300,000–$500,000, plus bonus",
-   "payLow": 300,
-   "payHigh": 500,
-   "fit": "Strong",
-   "why": "Enterprise service-operations leadership with AI transformation listed as preferred experience; your multi-state ops leadership fits.",
-   "url": "https://builtin.com/job/svp-customer-experience-and-service-operations-preferred-experience-ai-transformation-member-experience-managed-care/13294958",
-   "verified": "Built In page live Dec 30, 2026"
-  },
-  {
-   "id": "nationwide-vp-ai-enablement",
-   "title": "VP, AI Enablement – AI-Native Transformation",
-   "company": "Nationwide",
-   "location": "Remote or Columbus, OH",
-   "state": "OH",
-   "workType": "Remote",
-   "workNote": "In-office or remote",
-   "family": "AI transformation",
-   "posted": "Dec 21, 2026",
-   "payLabel": "$271K–$451K",
-   "payKind": "posted",
-   "payBasis": "Posted base range $270,750–$451,250",
-   "payLow": 271,
-   "payHigh": 451,
-   "fit": "Strong",
-   "why": "Leads AI-native process transformation across a large enterprise, matching your DOL AI-in-the-workplace work and Walmart-scale change leadership.",
-   "url": "https://builtin.com/job/vp-ai-enablement-ai-native-transformation/13818408",
-   "verified": "Built In page live Dec 30, 2026"
-  },
-  {
-   "id": "beigene-vp-ai-strategy",
-   "title": "VP, AI Strategy, Partnerships & Value",
-   "company": "BeOne Medicines (BeiGene)",
-   "location": "Remote, US",
-   "state": "US",
-   "workType": "Remote",
-   "workNote": "Remote",
-   "family": "AI transformation",
-   "posted": "Dec 19, 2026",
-   "payLabel": "$345K–$431K",
-   "payKind": "posted",
-   "payBasis": "Posted base range $345,000–$431,200, bonus and equity eligible",
-   "payLow": 345,
-   "payHigh": 431,
-   "fit": "Stretch",
-   "why": "Owns enterprise AI strategy and value; strong pay, but the partnerships side leans business development in pharma.",
-   "url": "https://builtin.com/job/vice-president-strategy-partnerships-value/12881354",
-   "verified": "Built In page live Dec 30, 2026"
-  },
-  {
-   "id": "servicenow-vp-ai-transformation",
-   "title": "VP, AI Transformation & Change",
-   "company": "ServiceNow",
-   "location": "Remote or hybrid, Austin, TX",
-   "state": "TX",
-   "workType": "Remote",
-   "workNote": "Remote or hybrid",
-   "family": "AI transformation",
-   "posted": "Dec 30, 2026",
-   "payLabel": "est. $516K–$860K total",
-   "payKind": "estimated",
-   "payBasis": "Not posted. Glassdoor ServiceNow Vice President total pay $516K–$860K (median $656K); base $250K–$364K",
-   "payLow": 516,
-   "payHigh": 860,
-   "fit": "Strong",
-   "why": "Owns the agentic AI roadmap and the change and skilling plan for the global Field org, a direct match for AI adoption in the workplace.",
-   "url": "https://builtin.com/job/vice-president-ai-transformation-change/14027763",
-   "verified": "Built In page live Dec 30, 2026"
-  },
-  {
-   "id": "life360-vp-ai-transformation",
-   "title": "VP, AI Transformation",
-   "company": "Life360",
-   "location": "Remote, USA",
-   "state": "US",
-   "workType": "Remote",
-   "workNote": "Remote-first",
-   "family": "AI transformation",
-   "posted": "Dec 11, 2026",
-   "payLabel": "est. ~$310K",
-   "payKind": "estimated",
-   "payBasis": "Not posted. Indeed average for Life360 VP of Product ~$310K; a Ladders listing shows $180K–$220K. Confirm early.",
-   "payLow": 250,
-   "payHigh": 310,
-   "fit": "Strong",
-   "why": "Owns company AI strategy and reports to the Chief People Officer, so it centers on how the whole workforce adopts AI.",
-   "url": "https://job-boards.greenhouse.io/life360/jobs/8983956002",
-   "verified": "Greenhouse API live Dec 30, 2026"
-  },
-  {
-   "id": "asurion-sr-dir-supply-chain",
-   "title": "Senior Director, Supply Chain Operations, Transportation & Global Logistics",
-   "company": "Asurion",
-   "location": "Remote, USA",
-   "state": "US",
-   "workType": "Remote",
-   "workNote": "Remote",
-   "family": "Supply chain & logistics",
-   "posted": "Dec 29, 2026",
-   "payLabel": "est. $312K–$470K total",
-   "payKind": "estimated",
-   "payBasis": "Not posted. Glassdoor Asurion Senior Director total pay $312K–$470K (median $378K)",
-   "payLow": 312,
-   "payHigh": 470,
-   "fit": "Strong",
-   "why": "Runs forward and reverse logistics and fulfillment for a 500–800 person org, close to your last-mile and fulfillment background.",
-   "url": "https://builtin.com/job/senior-director-supply-chain-operations-transportation-global-logistics/14000550",
-   "verified": "Built In page live Dec 30, 2026"
-  },
-  {
-   "id": "repairify-vp-marketplace-ops",
-   "title": "VP, Marketplace Operations",
-   "company": "Repairify (Repair OnDemand)",
-   "location": "Remote, TX",
-   "state": "TX",
-   "workType": "Remote",
-   "workNote": "Remote, ~30% travel",
-   "family": "Marketplace & last mile",
-   "posted": "Dec 7, 2026",
-   "payLabel": "est. $250K–$325K",
-   "payKind": "estimated",
-   "payBasis": "Not posted. Comparable posted VP operations ranges: SharkNinja VP Global Ops $249K–$325K; Surescripts VP $257K–$315K",
-   "payLow": 250,
-   "payHigh": 325,
-   "fit": "Strong",
-   "why": "Builds and runs a two-sided marketplace and its provider network, much like Spark shopper and driver marketplace ops.",
-   "url": "https://builtin.com/job/vp-marketplace-operations/12945347",
-   "verified": "Built In page live Dec 30, 2026"
-  },
-  {
-   "id": "fullsteam-vp-ops-retail",
-   "title": "VP of Operations, Retail",
-   "company": "Fullsteam",
-   "location": "Remote, US",
-   "state": "US",
-   "workType": "Remote",
-   "workNote": "Remote",
-   "family": "Retail & ecommerce",
-   "posted": "Dec 29, 2026",
-   "payLabel": "est. $250K–$325K",
-   "payKind": "estimated",
-   "payBasis": "Not posted. Comparable posted VP operations ranges: SharkNinja VP Global Ops $249K–$325K; Surescripts VP $257K–$315K",
-   "payLow": 250,
-   "payHigh": 325,
-   "fit": "Strong",
-   "why": "P&L owner for a retail vertical software business, working across product, operations, support and sales.",
-   "url": "https://builtin.com/job/vp-operations-retail/14016354",
-   "verified": "Built In page live Dec 30, 2026"
-  },
-  {
-   "id": "yahoo-sr-dir-biz-product-ops",
-   "title": "Sr. Director, Business & Product Operations",
-   "company": "Yahoo",
-   "location": "Remote, US",
-   "state": "US",
-   "workType": "Remote",
-   "workNote": "Remote; flexible hybrid options",
-   "family": "Strategy & chief of staff",
-   "posted": "Dec 2, 2026",
-   "payLabel": "$150K–$326K",
-   "payKind": "posted",
-   "payBasis": "Posted range $150,015–$326,390; top of range clears $300K",
-   "payLow": 150,
-   "payHigh": 326,
-   "fit": "Stretch",
-   "why": "Senior business and product operations seat at a well-known consumer tech company; pay depends on level and location.",
-   "url": "https://builtin.com/job/sr-director-business-product-operations/12730657",
-   "verified": "Built In page live Dec 30, 2026"
-  },
-  {
-   "id": "motive-sr-dir-gtm-so",
-   "title": "Senior Director, GTM Strategy & Operations",
-   "company": "Motive",
-   "location": "Remote, US",
-   "state": "US",
-   "workType": "Remote",
-   "workNote": "Remote",
-   "family": "Strategy & chief of staff",
-   "posted": "Dec 11, 2026",
-   "payLabel": "$322K–$403K",
-   "payKind": "posted",
-   "payBasis": "Posted for San Francisco $322,000–$403,000; NYC/Seattle $309,000–$386,000; plus equity",
-   "payLow": 322,
-   "payHigh": 403,
-   "fit": "Stretch",
-   "why": "Strategy and operations leadership at a fleet and logistics tech company; the go-to-market focus is the stretch.",
-   "url": "https://builtin.com/job/senior-director-gtm-strategy-operations/13169469",
-   "verified": "Built In page live Dec 30, 2026"
-  },
-  {
-   "id": "crowdstrike-vp-ai-safety",
-   "title": "Vice President, AI Safety",
-   "company": "CrowdStrike",
-   "location": "Remote or hybrid, USA",
-   "state": "US",
-   "workType": "Remote",
-   "workNote": "Remote or hybrid",
-   "family": "AI transformation",
-   "posted": "Dec 22, 2026",
-   "payLabel": "$350K–$375K + bonus + equity",
-   "payKind": "posted",
-   "payBasis": "Posted base $350,000–$375,000 + variable + equity",
-   "payLow": 350,
-   "payHigh": 375,
-   "fit": "Stretch",
-   "why": "Senior AI governance role at a top security company; likely wants a deeper AI safety or policy background.",
-   "url": "https://builtin.com/job/vp-ai-safety/13844236",
-   "verified": "Built In page live Dec 30, 2026"
-  },
-  {
-   "id": "centene-vp-operations",
-   "title": "Vice President, Operations (Health Plan)",
-   "company": "Centene",
-   "location": "Remote, KY",
-   "state": "KY",
-   "workType": "Remote",
-   "workNote": "Remote",
-   "family": "Operations & CX",
-   "posted": "Dec 15, 2026",
-   "payLabel": "$172K–$327K",
-   "payKind": "posted",
-   "payBasis": "Posted range $171,900–$326,900; top of range clears $300K",
-   "payLow": 172,
-   "payHigh": 327,
-   "fit": "Stretch",
-   "why": "Remote VP operations role at a large health insurer; healthcare operations experience may be preferred.",
-   "url": "https://centene.wd5.myworkdayjobs.com/Centene_External/job/Remote-KY/Vice-President--Operations--Health-Plan-_1680063",
-   "verified": "Workday API: canApply true, Dec 30, 2026"
-  },
-  {
-   "id": "cvs-ed-enterprise-strategy",
-   "title": "Executive Director, Enterprise Strategy",
-   "company": "CVS Health",
-   "location": "Remote (work from home), CT",
-   "state": "CT",
-   "workType": "Remote",
-   "workNote": "Work from home",
-   "family": "Strategy & chief of staff",
-   "posted": "Dec 18, 2026",
-   "payLabel": "$175K–$335K",
-   "payKind": "posted",
-   "payBasis": "Posted range $175,100–$334,750; top of range clears $300K",
-   "payLow": 175,
-   "payHigh": 335,
-   "fit": "Stretch",
-   "why": "Remote enterprise strategy role at a major retailer and health company; strategy consulting background may be preferred.",
-   "url": "https://cvshealth.wd1.myworkdayjobs.com/CVS_Health_Careers/job/CT---Work-from-home/Executive-Director--Enterprise-Strategy_R1066551",
-   "verified": "Workday API: canApply true, Dec 30, 2026"
-  },
-  {
-   "id": "edwards-sr-dir-ai-systems",
-   "title": "Senior Director, AI Systems, Platforms & Applied Science",
-   "company": "Edwards Lifesciences",
-   "location": "Remote or office, Alton area",
-   "state": "IL",
-   "workType": "Remote",
-   "workNote": "In-office or remote",
-   "family": "AI transformation",
-   "posted": "Dec 10, 2026",
-   "payLabel": "$232K–$329K",
-   "payKind": "posted",
-   "payBasis": "Posted range $232,000–$329,000",
-   "payLow": 232,
-   "payHigh": 329,
-   "fit": "Stretch",
-   "why": "Leads an AI center of excellence including agentic AI; the role leans technical and applied science.",
-   "url": "https://builtin.com/job/senior-director-ai-systems-platforms-applied-science/13079548",
-   "verified": "Built In page live Dec 30, 2026"
-  },
-  {
-   "id": "optum-vp-product-agentic",
-   "title": "VP of Product, Agentic Platform – AI and Product Office",
-   "company": "Optum",
-   "location": "Remote, Boston area",
-   "state": "MA",
-   "workType": "Remote",
-   "workNote": "In-office or remote",
-   "family": "AI transformation",
-   "posted": "Dec 15, 2026",
-   "payLabel": "$200K–$344K",
-   "payKind": "posted",
-   "payBasis": "Posted range $200,400–$343,500",
-   "payLow": 200,
-   "payHigh": 344,
-   "fit": "Stretch",
-   "why": "VP over an agentic AI platform at UnitedHealth Group; product management background likely expected.",
-   "url": "https://builtin.com/job/vp-product-agentic-platform-ai-and-product-office-remote/13522503",
-   "verified": "Built In page live Dec 30, 2026"
-  },
-  {
-   "id": "block-head-onboarding-ops",
-   "title": "Head of US Onboarding Operations",
-   "company": "Block",
-   "location": "Remote or office, US",
-   "state": "US",
-   "workType": "Remote",
-   "workNote": "In-office or remote",
-   "family": "Operations & CX",
-   "posted": "Dec 19, 2026",
-   "payLabel": "$207K–$311K",
-   "payKind": "posted",
-   "payBasis": "Posted range $207,400–$311,200 across zones",
-   "payLow": 207,
-   "payHigh": 311,
-   "fit": "Stretch",
-   "why": "Leads distributed operations teams; asks for 12+ years of ops leadership, ideally in commerce or field operations.",
-   "url": "https://builtin.com/job/head-us-onboarding-operations/13077076",
-   "verified": "Built In page live Dec 30, 2026"
-  },
-  {
-   "id": "replit-vp-federal-strategy",
-   "title": "VP Federal Strategy & Partnership",
-   "company": "Replit",
-   "location": "Remote",
-   "state": "US",
-   "workType": "Remote",
-   "workNote": "Remote",
-   "family": "Strategy & chief of staff",
-   "posted": "Dec 7, 2026",
-   "payLabel": "$320K–$380K + equity",
-   "payKind": "posted",
-   "payBasis": "Posted base $320K–$380K, offers equity",
-   "payLow": 320,
-   "payHigh": 380,
-   "fit": "Stretch",
-   "why": "Remote VP at an AI coding company where your federal network helps; the role is partnership and sales oriented.",
-   "url": "https://jobs.ashbyhq.com/replit/b29a67f9-3c02-4bea-9658-4cd429715e08",
-   "verified": "Ashby board API listed Dec 30, 2026"
-  },
-  {
-   "id": "sis-vp-ai-transformation",
-   "title": "VP AI Transformation",
-   "company": "Surgical Information Systems",
-   "location": "Remote or office, Naples, FL",
-   "state": "FL",
-   "workType": "Remote",
-   "workNote": "In-office or remote",
-   "family": "AI transformation",
-   "posted": "Dec 10, 2026",
-   "payLabel": "est. $271K–$451K",
-   "payKind": "estimated",
-   "payBasis": "Not posted. Comparable posted VP AI transformation range: Nationwide VP AI Enablement $271K–$451K; SIS is smaller, so confirm.",
-   "payLow": 271,
-   "payHigh": 451,
-   "fit": "Stretch",
-   "why": "Runs the operating model for a product and tech org moving to AI-first ways of working; asks 12+ years in tech companies.",
-   "url": "https://builtin.com/job/vp-ai-transformation/13150566",
-   "verified": "Built In page live Dec 30, 2026"
-  },
-  {
-   "id": "nbcuniversal-vp-biz-ops",
-   "title": "Vice President, Business Operations",
-   "company": "NBCUniversal",
-   "location": "Hybrid, New York, NY",
-   "state": "NY",
-   "workType": "Hybrid",
-   "workNote": "Hybrid schedule",
-   "family": "Operations & CX",
-   "posted": "Dec 16, 2026",
-   "payLabel": "$230K–$300K + bonus",
-   "payKind": "posted",
-   "payBasis": "Posted $230,000–$300,000, bonus and long-term incentive eligible",
-   "payLow": 230,
-   "payHigh": 300,
-   "fit": "Stretch",
-   "why": "VP business operations at a major media company; total pay can pass $300K with bonus.",
-   "url": "https://builtin.com/job/vice-president-business-operations/13614583",
-   "verified": "Built In page live Dec 30, 2026"
-  },
-  {
-   "id": "surescripts-vp-biz-tech-ops",
-   "title": "VP Business Technology Solutions and Customer Operations",
-   "company": "Surescripts",
-   "location": "Remote / flexible hybrid, US",
-   "state": "US",
-   "workType": "Hybrid",
-   "workNote": "Flexible hybrid",
-   "family": "Operations & CX",
-   "posted": "Dec 10, 2026",
-   "payLabel": "$257K–$315K",
-   "payKind": "posted",
-   "payBasis": "Posted base $257,300–$314,500, bonus possible",
-   "payLow": 257,
-   "payHigh": 315,
-   "fit": "Stretch",
-   "why": "Leads internal technology platforms and customer operations teams.",
-   "url": "https://builtin.com/job/vp-business-technology-solutions-and-customer-operations/13088614",
-   "verified": "Built In page live Dec 30, 2026"
-  },
-  {
-   "id": "openai-head-ai-transformation-east",
-   "title": "Head of AI Transformation, US East",
-   "company": "OpenAI",
-   "location": "Hybrid, New York City",
-   "state": "NY",
-   "workType": "Hybrid",
-   "workNote": "Hybrid",
-   "family": "AI transformation",
-   "posted": "Nov 24, 2026",
-   "payLabel": "$347K–$405K + equity",
-   "payKind": "posted",
-   "payBasis": "Posted base $347K–$405K, offers equity",
-   "payLow": 347,
-   "payHigh": 405,
-   "fit": "Stretch",
-   "why": "Helps large enterprises adopt AI, where your operator credibility and DOL AI-workplace work stand out; asks 15+ years advising CEOs.",
-   "url": "https://jobs.ashbyhq.com/openai/69da58b8-4d52-4e67-b1a7-d12326910c68",
-   "verified": "Ashby board API listed Dec 30, 2026"
-  },
-  {
-   "id": "openai-global-head-ai-academy",
-   "title": "Global Head of AI Transformation Academy",
-   "company": "OpenAI",
-   "location": "Hybrid, San Francisco",
-   "state": "CA",
-   "workType": "Hybrid",
-   "workNote": "Hybrid",
-   "family": "AI transformation",
-   "posted": "Dec 24, 2026",
-   "payLabel": "$347K–$405K + equity",
-   "payKind": "posted",
-   "payBasis": "Posted base $347K–$405K, offers equity",
-   "payLow": 347,
-   "payHigh": 405,
-   "fit": "Stretch",
-   "why": "Builds programs that help organizations and their workforces adopt AI, close to your AI-in-the-workplace focus.",
-   "url": "https://jobs.ashbyhq.com/openai/046e0795-a31d-4436-8cd2-e02b764e36b1",
-   "verified": "Ashby board API listed Dec 30, 2026"
-  },
-  {
-   "id": "openai-head-ai-transformation-west",
-   "title": "Head of AI Transformation, US West",
-   "company": "OpenAI",
-   "location": "Hybrid, San Francisco",
-   "state": "CA",
-   "workType": "Hybrid",
-   "workNote": "Hybrid",
-   "family": "AI transformation",
-   "posted": "Nov 3, 2026",
-   "payLabel": "$347K–$405K + equity",
-   "payKind": "posted",
-   "payBasis": "Posted base $347K–$405K, offers equity",
-   "payLow": 347,
-   "payHigh": 405,
-   "fit": "Stretch",
-   "why": "West Coast twin of the US East AI transformation role, working with enterprise leaders on AI adoption.",
-   "url": "https://jobs.ashbyhq.com/openai/8d332d03-1f38-40e3-85be-b4c99231a896",
-   "verified": "Ashby board API listed Dec 30, 2026"
-  },
-  {
-   "id": "hpe-vp-hr-tech-ai",
-   "title": "Vice President, HR Technology & AI Enablement",
-   "company": "Hewlett Packard Enterprise",
-   "location": "Hybrid, Spring, TX",
-   "state": "TX",
-   "workType": "Hybrid",
-   "workNote": "Hybrid, ~2 office days a week",
-   "family": "AI transformation",
-   "posted": "Dec 11, 2026",
-   "payLabel": "$230K–$507K",
-   "payKind": "posted",
-   "payBasis": "Posted base $230,000–$507,000 (Texas), variable incentives may apply",
-   "payLow": 230,
-   "payHigh": 507,
-   "fit": "Strong",
-   "why": "AI enablement for the workforce from the HR technology side, directly tied to your DOL AI-in-the-workplace work.",
-   "url": "https://builtin.com/job/vice-president-hr-technology-ai-enablement/13202087",
-   "verified": "Built In page live Dec 30, 2026"
-  },
-  {
-   "id": "sap-head-gtm-so",
-   "title": "Head of GTM Strategy and Operations, Americas",
-   "company": "SAP",
-   "location": "Hybrid, Newtown Square, PA",
-   "state": "PA",
-   "workType": "Hybrid",
-   "workNote": "Hybrid",
-   "family": "Strategy & chief of staff",
-   "posted": "Dec 9, 2026",
-   "payLabel": "$370K–$630K",
-   "payKind": "posted",
-   "payBasis": "Posted range $370,400–$629,600",
-   "payLow": 370,
-   "payHigh": 630,
-   "fit": "Stretch",
-   "why": "Top-paying strategy and operations seat at a global software company; go-to-market focus is the stretch.",
-   "url": "https://builtin.com/job/head-gtm-strategy-and-operations-americas/13038281",
-   "verified": "Built In page live Dec 30, 2026"
-  },
-  {
-   "id": "capitalone-sr-dir-cos-cdo",
-   "title": "Sr. Director, Chief of Staff for Chief Data Officer",
-   "company": "Capital One",
-   "location": "Hybrid, McLean, VA / New York, NY",
-   "state": "VA",
-   "workType": "Hybrid",
-   "workNote": "Hybrid",
-   "family": "Strategy & chief of staff",
-   "posted": "Dec 2, 2026",
-   "payLabel": "$245K–$336K",
-   "payKind": "posted",
-   "payBasis": "Posted: McLean $269,600–$307,700; New York $294,100–$335,700",
-   "payLow": 245,
-   "payHigh": 336,
-   "fit": "Stretch",
-   "why": "Chief of staff to a chief data officer in the DC area, where your fellowship and data and AI exposure help.",
-   "url": "https://builtin.com/job/sr-director-chief-staff-chief-data-officer/12749678",
-   "verified": "Built In page live Dec 30, 2026"
-  },
-  {
-   "id": "jpmc-agentic-ai-transformation",
-   "title": "Agentic AI Transformation Lead – Executive Director",
-   "company": "JPMorganChase",
-   "location": "Hybrid, New York, NY",
-   "state": "NY",
-   "workType": "Hybrid",
-   "workNote": "Hybrid",
-   "family": "AI transformation",
-   "posted": "Dec 29, 2026",
-   "payLabel": "est. $252K–$373K total",
-   "payKind": "estimated",
-   "payBasis": "Not posted. Glassdoor JPMorganChase Executive Director total pay $252K–$373K (median $304K)",
-   "payLow": 252,
-   "payHigh": 373,
-   "fit": "Stretch",
-   "why": "Sets the agentic AI roadmap for Wealth Management data and analytics; data-heavy, but a real AI transformation seat.",
-   "url": "https://builtin.com/job/ccb-data-and-analytics-generic-us-chase/13902470",
-   "verified": "Built In page live Dec 30, 2026"
-  },
-  {
-   "id": "anthropic-head-so-hiring",
-   "title": "Head of Strategy & Operations, Hiring Programs",
-   "company": "Anthropic",
-   "location": "Hybrid, New York City / SF / Seattle",
-   "state": "NY",
-   "workType": "Hybrid",
-   "workNote": "Hybrid, office 25%+ of time",
-   "family": "Strategy & chief of staff",
-   "posted": "Dec 22, 2026",
-   "payLabel": "$300K–$390K",
-   "payKind": "posted",
-   "payBasis": "Posted annual salary $300,000–$390,000",
-   "payLow": 300,
-   "payHigh": 390,
-   "fit": "Stretch",
-   "why": "Strategy and operations at a leading AI lab; the hiring-programs focus is narrower than your background.",
-   "url": "https://job-boards.greenhouse.io/anthropic/jobs/5518785008",
-   "verified": "Greenhouse API live Dec 30, 2026"
-  },
-  {
-   "id": "sharkninja-vp-global-ops-dtc",
-   "title": "VP Global Operations – DTC & Social Commerce",
-   "company": "SharkNinja",
-   "location": "On-site, Needham, MA",
-   "state": "MA",
-   "workType": "On-site",
-   "workNote": "In office",
-   "family": "Retail & ecommerce",
-   "posted": "Dec 17, 2026",
-   "payLabel": "$249K–$325K",
-   "payKind": "posted",
-   "payBasis": "Posted range $249,376–$325,000",
-   "payLow": 249,
-   "payHigh": 325,
-   "fit": "Strong",
-   "why": "Runs global operations for direct-to-consumer and social commerce, a strong match for your ecommerce and fulfillment work.",
-   "url": "https://builtin.com/job/vp-global-dtc-social-commerce/13728063",
-   "verified": "Built In page live Dec 30, 2026"
-  },
-  {
-   "id": "nike-sr-dir-enterprise-ai",
-   "title": "Senior Director, Enterprise AI & Strategy",
-   "company": "Nike",
-   "location": "Beaverton, OR",
-   "state": "OR",
-   "workType": "On-site",
-   "workNote": "In office (Built In listing)",
-   "family": "AI transformation",
-   "posted": "Dec 22, 2026",
-   "payLabel": "est. $351K–$518K total",
-   "payKind": "estimated",
-   "payBasis": "Not posted. Glassdoor Nike Senior Director, Beaverton total pay $351K–$518K (median $420K)",
-   "payLow": 351,
-   "payHigh": 518,
-   "fit": "Strong",
-   "why": "Sets Nike's enterprise AI strategy and workforce readiness, combining retail, strategy and AI adoption.",
-   "url": "https://nike.wd1.myworkdayjobs.com/nke/job/Beaverton-Oregon/Senior-Director--Enterprise-AI---Strategy_R-99227",
-   "verified": "Built In listing live Dec 30, 2026; Nike Workday rate-limited"
-  },
-  {
-   "id": "scaleai-vp-cos-ceo",
-   "title": "Vice President, Chief of Staff to the CEO",
-   "company": "Scale AI",
-   "location": "San Francisco, CA",
-   "state": "CA",
-   "workType": "On-site",
-   "workNote": "On-site",
-   "family": "Strategy & chief of staff",
-   "posted": "Dec 1, 2026",
-   "payLabel": "$342K–$428K",
-   "payKind": "posted",
-   "payBasis": "Posted range $342,400–$428,000",
-   "payLow": 342,
-   "payHigh": 428,
-   "fit": "Stretch",
-   "why": "Chief of staff to the CEO of a major AI company; execution plus policy literacy is your edge.",
-   "url": "https://job-boards.greenhouse.io/scaleai/jobs/4759798005",
-   "verified": "Greenhouse API live Dec 30, 2026"
-  },
-  {
-   "id": "hp-vp-sc-network",
-   "title": "Vice President, SC Network, Resilience, Analytics Transformation",
-   "company": "HP",
-   "location": "Spring, TX",
-   "state": "TX",
-   "workType": "On-site",
-   "workNote": "On-site (not stated otherwise)",
-   "family": "Supply chain & logistics",
-   "posted": "Nov 9, 2026",
-   "payLabel": "$266K–$318K",
-   "payKind": "posted",
-   "payBasis": "Posted range $266,000–$318,000",
-   "payLow": 266,
-   "payHigh": 318,
-   "fit": "Strong",
-   "why": "Supply chain network and analytics transformation at a global hardware company, close to your fulfillment background.",
-   "url": "https://hp.wd5.myworkdayjobs.com/ExternalCareerSite/job/Spring-Texas-United-States-of-America/Vice-President--SC-Network--Resilience--Analytics-Transformation_3170130-1",
-   "verified": "Workday API: canApply true, Dec 30, 2026"
-  },
-  {
-   "id": "swift-head-ai-ops-transformation",
-   "title": "Head of AI Ops Transformation",
-   "company": "SWIFT",
-   "location": "On-site, Manassas, VA",
-   "state": "VA",
-   "workType": "On-site",
-   "workNote": "In office",
-   "family": "AI transformation",
-   "posted": "Dec 23, 2026",
-   "payLabel": "$175K–$325K",
-   "payKind": "posted",
-   "payBasis": "Posted range $175,053–$325,098",
-   "payLow": 175,
-   "payHigh": 325,
-   "fit": "Stretch",
-   "why": "AI operations transformation near DC, where your fellowship network is strongest.",
-   "url": "https://builtin.com/job/head-ai-ops-transformation/13905380",
-   "verified": "Built In page live Dec 30, 2026"
-  },
-  {
-   "id": "openai-head-workplace-ops",
-   "title": "Head of Global Workplace Operations",
-   "company": "OpenAI",
-   "location": "On-site, San Francisco",
-   "state": "CA",
-   "workType": "On-site",
-   "workNote": "On-site",
-   "family": "Operations & CX",
-   "posted": "Dec 1, 2026",
-   "payLabel": "$374K–$415K + equity",
-   "payKind": "posted",
-   "payBasis": "Posted base $374K–$415K, offers equity",
-   "payLow": 374,
-   "payHigh": 415,
-   "fit": "Stretch",
-   "why": "Senior operations leadership at OpenAI; asks 10+ years leading facilities and workplace operations.",
-   "url": "https://jobs.ashbyhq.com/openai/3c8466fa-116d-4b1b-b088-38e6b12aa80e",
-   "verified": "Ashby board API listed Dec 30, 2026"
-  },
-  {
-   "id": "toast-cos-coo",
-   "title": "Chief of Staff to the Chief Operating Officer",
-   "company": "Toast",
-   "location": "Boston, MA",
-   "state": "MA",
-   "workType": "On-site",
-   "workNote": "Not stated",
-   "family": "Strategy & chief of staff",
-   "posted": "Nov 20, 2026",
-   "payLabel": "$192K–$307K",
-   "payKind": "posted",
-   "payBasis": "Posted range $192,000–$307,000",
-   "payLow": 192,
-   "payHigh": 307,
-   "fit": "Stretch",
-   "why": "Chief of staff to the COO of a restaurant commerce platform; operator background helps.",
-   "url": "https://careers.toasttab.com/jobs?gh_jid=8392824",
-   "verified": "Careers page live Dec 30, 2026"
-  }
- ]
-}
-</script>
-<!-- ===== JOBS DATA END ===== -->
+    function esc(s) {
+      return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+    function fmtDays(d, posted) {
+      if (d === null || d === undefined) return "Posted date unknown";
+      if (d === 0) return "Posted today (" + posted + ")";
+      if (d === 1) return "1 day ago (" + posted + ")";
+      return d + " days ago (" + posted + ")";
+    }
+    function renderCard(j, isTop) {
+      const matchCls = j.matchScore >= 88 ? "match-hi" : (j.matchScore >= 80 ? "match-mid" : "");
+      const hm = j.hiringManager || {};
+      const hmHtml = hm.name
+        ? esc(hm.name) + (hm.title ? ", " + esc(hm.title) : "") + " (" + esc(hm.confidence) + ")" + (hm.sourceUrl ? ' · <a href="' + esc(hm.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(hm.sourceLabel || "Source") + "</a>" : "")
+        : "Not found in public org listings";
+      const warms = j.warmPaths || [];
+      const warmHtml = warms.length
+        ? warms.map(w => '<a href="' + esc(w.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(w.label) + "</a> — " + esc(w.detail)).join(" · ")
+        : "No public ex-Walmart/WHF exec verified yet";
+      return `
+        <article class="card">
+          <div class="top-row">
+            <div class="badges">
+              <span class="rank">#${j.rank}</span>
+              <span class="pill ${matchCls}">${j.matchScore}% match</span>
+              <span class="pill">${esc(j.workType)}</span>
+              <span class="pill">${esc(j.applicationStatus || "Not applied")}</span>
+            </div>
+            <span class="days">${esc(fmtDays(j.daysSincePosted, j.posted))}</span>
+          </div>
+          <div>
+            <div class="co">${esc(j.company)} · ${esc(j.family)}</div>
+            <div class="title">${esc(j.title)}</div>
+            <div class="loc">${esc(j.location)} (${esc(j.workNote)})</div>
+          </div>
+          <div class="pay-box">
+            <div class="pay-val">${esc(j.payLabel)}</div>
+            <div class="pay-meta">${j.payKind === "posted" ? "Posted range" : "Estimated pay"} · ${esc(j.payBasis)}</div>
+          </div>
+          <div class="why">${esc(isTop && j.topPickReason ? j.topPickReason : j.why)}</div>
+          <div class="meta">
+            <div><strong>Hiring lead:</strong> ${hmHtml}</div>
+            <div><strong>Warm paths:</strong> ${warmHtml}</div>
+            <div class="links">
+              <a href="${esc(j.url)}" target="_blank" rel="noopener noreferrer">Open job posting</a>
+              <a href="${esc(j.linkedinConnectionsUrl)}" target="_blank" rel="noopener noreferrer">LinkedIn: find your connections</a>
+            </div>
+          </div>
+          <div class="apply-row">
+            <span>Say <strong>"apply #${j.rank}"</strong> to Job Scout</span>
+            <a href="${esc(DATA.canvasUrl)}" target="_blank" rel="noopener noreferrer">Apply on Canvas →</a>
+          </div>
+        </article>
+      `;
+    }
 
-<script>
-(function(){
-"use strict";
-const DATA=JSON.parse(document.getElementById("jobs-data").textContent);
-const JOBS=DATA.jobs;
-const TYPE_ORDER={Remote:0,NWA:1,Hybrid:2,"On-site":3};
-const $=function(id){return document.getElementById(id)};
-const defaults=function(){return {work:"All",state:"All",family:"All",fit:"All",minPay:0,query:"",sort:"Best match"}};
-let f=defaults();
+    document.getElementById("subtitle").textContent =
+      JOBS.length + " verified live $300K+ roles · Updated " + DATA.lastUpdated + " · Next refresh " + DATA.nextRefresh;
+    document.getElementById("formula-note").textContent = DATA.scoringFormulaNote;
+    document.getElementById("canvas-link").href = DATA.canvasUrl;
 
-function el(tag,cls,text){
- const n=document.createElement(tag);
- if(cls)n.className=cls;
- if(text!==undefined&&text!==null)n.textContent=String(text);
- return n;
-}
-function countOf(t){return JOBS.filter(function(j){return j.workType===t}).length}
-function kfmt(n){return "$"+Math.round(n)+"K"}
-function unique(a){return Array.from(new Set(a)).sort()}
+    const remoteN = JOBS.filter(j => j.workType === "Remote").length;
+    const hybridN = JOBS.filter(j => j.workType === "Hybrid").length;
+    const onsiteN = JOBS.filter(j => j.workType === "On-site").length;
+    const hmN = JOBS.filter(j => j.hiringManager && j.hiringManager.name).length;
+    const warmN = JOBS.filter(j => j.warmPaths && j.warmPaths.length > 0).length;
 
-function options(id,first,values){
- const s=$(id);
- [first].concat(values.map(function(v){return [v,v]})).forEach(function(v){
-   const o=el("option","",v[1]);o.value=v[0];s.appendChild(o);
- });
-}
-options("family",["All","All families"],unique(JOBS.map(function(j){return j.family})));
-options("state",["All","All states"],unique(JOBS.map(function(j){return j.state}).filter(function(s){return s!=="US"})));
-options("fit",["All","All fits"],["Strong","Stretch"]);
+    document.getElementById("metrics").innerHTML = [
+      { val: JOBS.length, lbl: "Live $300K+ roles", det: "Verified open " + DATA.lastUpdated },
+      { val: remoteN, lbl: "Remote roles", det: hybridN + " hybrid · " + onsiteN + " on-site" },
+      { val: (JOBS[0]?.matchScore ?? 0) + "%", lbl: "Top match", det: (JOBS[0]?.company ?? "") + " (#1)" },
+      { val: hmN + " / " + warmN, lbl: "Hiring leads / warm paths", det: "Named org leads / verified intros" },
+    ].map(m => '<div class="metric"><div class="val">' + esc(m.val) + '</div><div class="lbl">' + esc(m.lbl) + '</div><div class="det">' + esc(m.det) + "</div></div>").join("");
 
-const posted=JOBS.filter(function(j){return j.payKind==="posted"});
-const top=posted.reduce(function(a,j){return !a||j.payHigh>a.payHigh?j:a},null);
-[
- [JOBS.length,"Live roles","Checked "+DATA.lastUpdated],
- [countOf("Remote"),"Remote","Remote or remote optional"],
- [countOf("NWA"),"NW Arkansas",countOf("NWA")?"Bentonville area":"None at $300K+ this week"],
- [countOf("Hybrid"),"Hybrid",countOf("On-site")+" on-site in other states"],
- [top?kfmt(top.payHigh):"—","Highest posted pay",top?top.company+" top of range":""]
-].forEach(function(s){
- const d=el("div","stat");
- d.appendChild(el("b","",s[0]));d.appendChild(el("div","name",s[1]));d.appendChild(el("div","detail",s[2]));
- $("stats").appendChild(d);
-});
-$("updated").textContent="Last updated "+DATA.lastUpdated;
+    document.getElementById("top8-grid").innerHTML = JOBS.slice(0, 8).map(j => renderCard(j, true)).join("");
 
-function filtered(){
- const q=f.query.trim().toLowerCase();
- const list=JOBS.filter(function(j){
-   if(f.work!=="All"&&j.workType!==f.work)return false;
-   if(f.state!=="All"&&j.state!==f.state)return false;
-   if(f.family!=="All"&&j.family!==f.family)return false;
-   if(f.fit!=="All"&&j.fit!==f.fit)return false;
-   if(f.minPay>0&&j.payHigh<f.minPay)return false;
-   if(q&&[j.title,j.company,j.location,j.family,j.why].join(" ").toLowerCase().indexOf(q)<0)return false;
-   return true;
- });
- const byPay=function(a,b){return b.payHigh-a.payHigh||b.payLow-a.payLow};
- const byFit=function(a,b){return a.fit===b.fit?0:a.fit==="Strong"?-1:1};
- return list.sort(function(a,b){
-   if(f.sort==="Highest pay")return byPay(a,b);
-   if(f.sort==="Newest")return Date.parse(b.posted)-Date.parse(a.posted);
-   return (TYPE_ORDER[a.workType]-TYPE_ORDER[b.workType])||byFit(a,b)||byPay(a,b);
- });
-}
+    const families = ["All", ...Array.from(new Set(JOBS.map(j => j.family))).sort()];
+    document.getElementById("family-filter").innerHTML = families.map(f => '<option value="' + esc(f) + '">' + esc(f === "All" ? "All families" : f) + "</option>").join("");
+    const states = ["All", ...Array.from(new Set(JOBS.map(j => j.state))).sort()];
+    document.getElementById("state-filter").innerHTML = states.map(s => '<option value="' + esc(s) + '">' + esc(s === "All" ? "All states" : s) + "</option>").join("");
 
-function card(j){
- const c=el("article","card");c.dataset.id=j.id;
- const row=el("div","payrow");
- row.appendChild(el("span","pay",j.payLabel));
- row.appendChild(el("span","kind",j.payKind==="posted"?"posted":"est."));
- c.appendChild(row);
- c.appendChild(el("div","basis",j.payBasis));
- c.appendChild(el("h3","",j.title));
- c.appendChild(el("p","company",j.company));
- const b=el("div","badges");
- b.appendChild(el("span","badge"+(j.workType==="Remote"?" remote":""),j.workType==="NWA"?"NW Arkansas":j.workType));
- b.appendChild(el("span","badge",j.location));
- b.appendChild(el("span","badge"+(j.fit==="Strong"?" strong":""),j.fit+" fit"));
- c.appendChild(b);
- c.appendChild(el("p","meta","Posted "+j.posted+" · "+j.family+" · "+j.workNote));
- c.appendChild(el("p","why",j.why));
- if(/^https?:\/\//i.test(j.url)){
-   const a=el("a","apply");a.href=j.url;a.target="_blank";a.rel="noopener noreferrer";
-   const left=el("span","","Apply → "+j.company);
-   a.appendChild(left);
-   a.appendChild(el("small","",new URL(j.url).hostname));
-   c.appendChild(a);
- }
- return c;
-}
+    const workTypes = ["All", "Remote", "NWA", "Hybrid", "On-site"];
+    function renderSeg() {
+      document.getElementById("work-seg").innerHTML = workTypes.map(w => {
+        const cnt = w === "All" ? JOBS.length : JOBS.filter(j => j.workType === w).length;
+        return '<button type="button" class="' + (workFilter === w ? "active" : "") + '" data-w="' + esc(w) + '">' + esc(w) + " (" + cnt + ")</button>";
+      }).join("");
+      document.querySelectorAll("#work-seg button").forEach(btn => {
+        btn.addEventListener("click", () => { workFilter = btn.dataset.w; renderSeg(); renderAll(); });
+      });
+    }
 
-function button(label,active,fn){
- const b=el("button","",label);b.type="button";b.setAttribute("aria-pressed",active?"true":"false");b.addEventListener("click",fn);return b;
-}
+    function renderAll() {
+      const minMatch = Number(document.getElementById("min-match").value);
+      const minPay = Number(document.getElementById("min-pay").value);
+      const fam = document.getElementById("family-filter").value;
+      const st = document.getElementById("state-filter").value;
+      const status = document.getElementById("status-filter").value;
+      const sortBy = document.getElementById("sort-by").value;
+      const q = document.getElementById("search-input").value.trim().toLowerCase();
 
-function render(){
- const chips=$("chips");chips.replaceChildren();
- [["All","All",JOBS.length],["Remote","Remote",countOf("Remote")],["NWA","NW Arkansas",countOf("NWA")],["Hybrid","Hybrid",countOf("Hybrid")],["On-site","On-site",countOf("On-site")]].forEach(function(o){
-   const b=button(o[1]+" ("+o[2]+")",f.work===o[0],function(){f.work=o[0];render();focusAttr("chips",o[0])});
-   b.className="chip";b.dataset.value=o[0];chips.appendChild(b);
- });
- const sorts=$("sort");sorts.replaceChildren();
- ["Best match","Highest pay","Newest"].forEach(function(s){
-   const b=button(s,f.sort===s,function(){f.sort=s;render();focusAttr("sort",s)});
-   b.dataset.value=s;sorts.appendChild(b);
- });
- $("payValue").textContent=f.minPay===0?"Any":kfmt(f.minPay)+"+";
- $("minPay").setAttribute("aria-valuetext",f.minPay===0?"Any":kfmt(f.minPay)+" or more");
- const list=filtered();
- const box=$("cards");box.replaceChildren();
- if(list.length)list.forEach(function(j){box.appendChild(card(j))});
- else box.appendChild(el("div","empty","No roles match these filters. Loosen a filter or press Reset filters."));
- $("count").textContent="Showing "+list.length+" of "+JOBS.length;
-}
-function focusAttr(parent,value){
- Array.from($(parent).children).forEach(function(b){if(b.dataset.value===value)b.focus({preventScroll:true})});
-}
+      let list = JOBS.filter(j => {
+        if (workFilter !== "All" && j.workType !== workFilter) return false;
+        if (j.matchScore < minMatch) return false;
+        if (j.payHigh < minPay) return false;
+        if (fam !== "All" && j.family !== fam) return false;
+        if (st !== "All" && j.state !== st) return false;
+        if (status !== "All" && (j.applicationStatus || "Not applied") !== status) return false;
+        if (q) {
+          const hay = (j.title + " " + j.company + " " + j.location + " " + j.family + " " + j.why + " " + (j.hiringManager?.name || "") + " " + (j.warmPaths || []).map(w => w.label + " " + w.detail).join(" ")).toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
 
-$("minPay").addEventListener("input",function(e){f.minPay=Number(e.target.value);render()});
-$("search").addEventListener("input",function(e){f.query=e.target.value;render()});
-["family","state","fit"].forEach(function(id){$(id).addEventListener("change",function(e){f[id]=e.target.value;render()})});
-$("reset").addEventListener("click",function(){
- f=defaults();$("minPay").value="0";$("search").value="";
- ["family","state","fit"].forEach(function(id){$(id).value="All"});
- render();
-});
-render();
-})();
-</script>
+      if (sortBy === "rank") list.sort((a, b) => a.rank - b.rank);
+      else if (sortBy === "match") list.sort((a, b) => b.matchScore - a.matchScore || a.rank - b.rank);
+      else if (sortBy === "pay") list.sort((a, b) => b.payHigh - a.payHigh || b.payLow - a.payLow || a.rank - b.rank);
+      else if (sortBy === "fresh") list.sort((a, b) => (a.daysSincePosted ?? 999) - (b.daysSincePosted ?? 999) || a.rank - b.rank);
+
+      document.getElementById("all-heading").textContent = "All " + JOBS.length + " ranked roles";
+      document.getElementById("count-cap").textContent = "Showing " + list.length + " of " + JOBS.length + " roles · Default sort is Recommended rank";
+      document.getElementById("all-grid").innerHTML = list.length
+        ? list.map(j => renderCard(j, false)).join("")
+        : '<div class="empty">No roles match your current filters. Click Reset to view all ' + JOBS.length + ' roles.</div>';
+    }
+
+    ["min-match", "min-pay", "family-filter", "state-filter", "status-filter", "sort-by"].forEach(id => {
+      document.getElementById(id).addEventListener("change", renderAll);
+    });
+    document.getElementById("search-input").addEventListener("input", renderAll);
+    document.getElementById("reset-btn").addEventListener("click", () => {
+      workFilter = "All";
+      document.getElementById("min-match").value = "0";
+      document.getElementById("min-pay").value = "0";
+      document.getElementById("family-filter").value = "All";
+      document.getElementById("state-filter").value = "All";
+      document.getElementById("status-filter").value = "All";
+      document.getElementById("sort-by").value = "rank";
+      document.getElementById("search-input").value = "";
+      renderSeg();
+      renderAll();
+    });
+
+    renderSeg();
+    renderAll();
+  </script>
 </body>
 </html>
