@@ -4,6 +4,7 @@ let workFilter = "All";
 let familyFilter = "All";
 let wmCompOnly = false;
 let krogerOnly = false;
+let noMoveOnly = false;
 
 let starredOnly = false;
 let newOnly = false;
@@ -95,11 +96,15 @@ function fmtDays(d, posted) {
   return d + " days ago (" + posted + ")";
 }
 
+function noMoveNeeded(j) {
+  return j.workType === "Remote" || j.workType === "NWA" ||
+    /\b(bentonville|rogers|springdale|fayetteville)\b.{0,20}\b(ar|arkansas)\b/i.test(j.location || "");
+}
+
 function shortLoc(j) {
   if (j.workType === "Remote") return "Remote";
   if (j.workType === "NWA") return j.location || "Bentonville, AR";
   const loc = (j.location || "").split(";")[0].replace(/,\s*USA$/i, "").trim();
-  if (j.workType === "Hybrid") return loc ? loc + " · Hybrid" : "Hybrid";
   return loc || j.workType || "";
 }
 
@@ -118,6 +123,7 @@ function renderCard(j, isTop8) {
   return `<div class="card-wrap"><button type="button" class="job-card${isTop8 ? " is-top8" : ""}${isStarred(j) ? " starred-card" : ""}" data-rank="${j.rank}" aria-label="${esc(j.company)} — ${esc(j.title)}">
   <div class="card-top">
     <span class="card-rank">#${j.rank}</span>
+    <span class="card-match" title="Match score">${esc(j.matchScore)}%</span>
     ${fortune ? '<span class="card-fortune">· ' + esc(fortune) + "</span>" : ""}
     ${internalHtml}
     ${isNew(j) ? '<span class="card-new">NEW</span>' : ""}
@@ -125,7 +131,10 @@ function renderCard(j, isTop8) {
   <div class="card-co" title="${esc(j.company)}">${esc(j.company)}</div>
   <div class="card-title" title="${esc(j.title)}">${esc(j.title)}</div>
   <div class="card-pay">${esc(shortPay(j))}</div>
+  <div class="card-place">
   <div class="card-loc" title="${esc(j.location)}">${esc(shortLoc(j))}</div>
+    ${j.officeCard ? '<div class="card-office">' + esc(j.officeCard) + "</div>" : ""}
+  </div>
 </button>${starButton(j, false)}</div>`;
 }
 
@@ -157,10 +166,12 @@ function openModal(j) {
     </div>
     ${j.rank <= 8 && j.topPickReason ? '<div class="m-block"><strong>Top pick reason</strong>' + esc(j.topPickReason) + "</div>" : ""}
     <div class="m-block"><strong>Why it fits</strong>${esc(j.why)}</div>
-    <div class="m-block"><strong>Pay source</strong>${j.payKind === "posted" ? "Posted range" : (j.basePayLabel ? "Posted base · Est. total" : "Estimated total")} — ${esc(j.payBasis)}</div>
+    <div class="m-block"><strong>Pay source</strong>${j.payKind === "posted" ? "Posted range" : (j.basePayLabel && j.basePayLabel.includes("equity (not disclosed)") ? "Posted base" : j.basePayLabel ? "Posted base · Est. total" : "Estimated total")} — ${esc(j.payBasis)}</div>
     <div class="m-block"><strong>Listing source</strong>${esc(j.source || "Company careers")}</div>
     <div class="m-block"><strong>Likely hiring manager</strong>${hmHtml}</div>
     <div class="m-block"><strong>Warm paths</strong>${warmHtml}</div>
+    <div class="m-block"><strong>Office days</strong>${esc(j.officeDays || "Not stated")}</div>
+    ${j.travel ? '<div class="m-block"><strong>Travel</strong>' + esc(j.travel) + "</div>" : ""}
     <div class="m-actions">
       <a class="m-btn-primary" href="${esc(j.url)}" target="_blank" rel="noopener noreferrer">Open job posting &nearr;</a>
       <a class="m-btn-secondary" href="${esc(j.linkedinConnectionsUrl)}" target="_blank" rel="noopener noreferrer">LinkedIn: 1st/2nd connections &nearr;</a>
@@ -240,6 +251,10 @@ function updateChipButtons() {
   newBtn.textContent = "New this week (" + JOBS.filter(isNew).length + ")";
   newBtn.classList.toggle("active", newOnly);
   newBtn.setAttribute("aria-pressed", String(newOnly));
+  const nmBtn = document.getElementById("no-move-btn");
+  nmBtn.textContent = "No move needed (" + JOBS.filter(noMoveNeeded).length + ")";
+  nmBtn.classList.toggle("active", noMoveOnly);
+  nmBtn.setAttribute("aria-pressed", String(noMoveOnly));
   const kBtn = document.getElementById("kroger-btn");
   kBtn.classList.toggle("active", krogerOnly);
   kBtn.setAttribute("aria-pressed", String(krogerOnly));
@@ -267,6 +282,11 @@ document.getElementById("new-btn").addEventListener("click", () => {
   renderAll();
 });
 
+document.getElementById("no-move-btn").addEventListener("click", () => {
+  noMoveOnly = !noMoveOnly;
+  renderAll();
+});
+
 function getFiltered() {
   const minMatch = Number(document.getElementById("min-match").value);
   const minPay = Number(document.getElementById("min-pay").value);
@@ -278,6 +298,7 @@ function getFiltered() {
   const sortBy = document.getElementById("sort-by").value;
 
   let list = JOBS.filter(j => {
+    if (noMoveOnly && !noMoveNeeded(j)) return false;
     if (starredOnly && !isStarred(j)) return false;
     if (newOnly && !isNew(j)) return false;
     if (wmCompOnly && !j.walmartCompetitor) return false;
@@ -301,7 +322,7 @@ function getFiltered() {
   else if (sortBy === "match") list.sort((a, b) => b.matchScore - a.matchScore || a.rank - b.rank);
   else if (sortBy === "pay") list.sort((a, b) => (b.payHigh || 0) - (a.payHigh || 0) || a.rank - b.rank);
   else if (sortBy === "fresh") list.sort((a, b) => (a.daysSincePosted ?? 999) - (b.daysSincePosted ?? 999) || a.rank - b.rank);
-  else list.sort((a, b) => a.rank - b.rank);
+  else list.sort((a, b) => b.matchScore - a.matchScore || a.rank - b.rank);
 
   return list;
 }
@@ -310,7 +331,7 @@ function renderAll() {
   updateChipButtons();
   const list = getFiltered();
   const sortBy = document.getElementById("sort-by").value;
-  const isDefault = !starredOnly && !newOnly && !wmCompOnly && !krogerOnly && workFilter === "All" && familyFilter === "All" &&
+  const isDefault = !noMoveOnly && !starredOnly && !newOnly && !wmCompOnly && !krogerOnly && workFilter === "All" && familyFilter === "All" &&
     document.getElementById("min-match").value === "0" &&
     document.getElementById("min-pay").value === "0" &&
     document.getElementById("state-filter").value === "All" &&
@@ -338,7 +359,7 @@ function renderAll() {
     allGrid.innerHTML = rest.map(j => renderCard(j, false)).join("");
   } else {
     top8Wrap.hidden = true;
-    allHeading.textContent = starredOnly ? "Starred Roles" : newOnly ? "New This Week" : krogerOnly ? "Kroger Roles" : (wmCompOnly ? "Walmart Competitors" : (familyFilter === "All" ? "Matching Roles" : familyFilter));
+    allHeading.textContent = noMoveOnly ? "No Move Needed" : starredOnly ? "Starred Roles" : newOnly ? "New This Week" : krogerOnly ? "Kroger Roles" : (wmCompOnly ? "Walmart Competitors" : (familyFilter === "All" ? "Matching Roles" : familyFilter));
     allCount.textContent = list.length + " role" + (list.length === 1 ? "" : "s");
     allGrid.innerHTML = list.length
       ? list.map(j => renderCard(j, j.rank <= 8)).join("")
@@ -378,6 +399,7 @@ document.getElementById("reset-btn").addEventListener("click", () => {
   krogerOnly = false;
   starredOnly = false;
   newOnly = false;
+  noMoveOnly = false;
   updateChipButtons();
   document.getElementById("min-match").value = "0";
   document.getElementById("min-pay").value = "0";
