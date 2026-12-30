@@ -5,6 +5,85 @@ let familyFilter = "All";
 let wmCompOnly = false;
 let krogerOnly = false;
 
+let starredOnly = false;
+let newOnly = false;
+const STAR_STORAGE_KEY = "jobs300k-starred-v1";
+let starOverrides = Object.create(null);
+let starStorageFailed = false;
+
+function saveStars() {
+  try {
+    localStorage.setItem(STAR_STORAGE_KEY, JSON.stringify(starOverrides));
+    starStorageFailed = false;
+  } catch (e) {
+    starStorageFailed = true;
+  }
+}
+function loadStars() {
+  if (starStorageFailed) return;
+  try {
+    const saved = JSON.parse(localStorage.getItem(STAR_STORAGE_KEY) || "{}");
+    const out = Object.create(null);
+    if (saved && typeof saved === "object" && !Array.isArray(saved)) {
+      Object.keys(saved).forEach(id => {
+        const v = saved[id];
+        if (v && typeof v.starred === "boolean") out[id] = { starred: v.starred, published: v.published === true };
+      });
+    }
+    starOverrides = out;
+  } catch (e) {
+    return;
+  }
+  // If Job Scout changes a published star, that new published value takes effect.
+  let changed = false;
+  JOBS.forEach(j => {
+    const id = String(j.id);
+    const entry = starOverrides[id];
+    if (entry && entry.published !== (j.starred === true)) {
+      delete starOverrides[id];
+      changed = true;
+    }
+  });
+  if (changed) saveStars();
+}
+function isStarred(j) {
+  const entry = starOverrides[String(j.id)];
+  return entry ? entry.starred : j.starred === true;
+}
+function isNew(j) {
+  return typeof j.daysSincePosted === "number" && j.daysSincePosted >= 0 && j.daysSincePosted <= 7;
+}
+function starButton(j, inModal) {
+  const on = isStarred(j);
+  return '<button type="button" class="star-toggle ' + (inModal ? "modal-star" : "card-star") + (on ? " is-starred" : "") +
+    '" data-star-id="' + esc(j.id) + '" aria-pressed="' + on + '" aria-label="' +
+    esc((on ? "Unstar " : "Star ") + j.company + " — " + j.title) + '" title="' +
+    (on ? "Remove star" : "Star for later") + '"><span aria-hidden="true">' + (on ? "★" : "☆") + "</span></button>";
+}
+function syncModalStar() {
+  const slot = document.getElementById("modal-star-slot");
+  if (!slot) return;
+  const j = JOBS.find(x => String(x.id) === slot.dataset.jobId);
+  if (j) slot.innerHTML = starButton(j, true);
+}
+function toggleStar(id, inModal) {
+  const j = JOBS.find(x => String(x.id) === String(id));
+  if (!j) return;
+  loadStars();
+  const key = String(j.id);
+  const next = !isStarred(j);
+  const published = j.starred === true;
+  if (next === published) delete starOverrides[key];
+  else starOverrides[key] = { starred: next, published: published };
+  saveStars();
+  syncModalStar();
+  renderAll();
+  const scope = inModal ? document.getElementById("modal-star-slot") : document;
+  const target = Array.from(scope.querySelectorAll(inModal ? ".modal-star" : ".card-star")).find(b => b.dataset.starId === key);
+  (target || document.getElementById("starred-btn")).focus({ preventScroll: true });
+}
+loadStars();
+
 function esc(s) {
   return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 }
@@ -36,17 +115,18 @@ function renderCard(j, isTop8) {
     ? (j.fortuneList === "Fortune 500" ? "F500" : "F1000") + " #" + j.fortuneRank
     : "";
   const internalHtml = j.internalTag ? '<span class="card-internal">' + esc(j.internalTag) + "</span>" : "";
-  return `<button type="button" class="job-card${isTop8 ? " is-top8" : ""}" data-rank="${j.rank}" aria-label="${esc(j.company)} — ${esc(j.title)}">
+  return `<div class="card-wrap"><button type="button" class="job-card${isTop8 ? " is-top8" : ""}${isStarred(j) ? " starred-card" : ""}" data-rank="${j.rank}" aria-label="${esc(j.company)} — ${esc(j.title)}">
   <div class="card-top">
     <span class="card-rank">#${j.rank}</span>
     ${fortune ? '<span class="card-fortune">· ' + esc(fortune) + "</span>" : ""}
     ${internalHtml}
+    ${isNew(j) ? '<span class="card-new">NEW</span>' : ""}
   </div>
   <div class="card-co" title="${esc(j.company)}">${esc(j.company)}</div>
   <div class="card-title" title="${esc(j.title)}">${esc(j.title)}</div>
   <div class="card-pay">${esc(shortPay(j))}</div>
   <div class="card-loc" title="${esc(j.location)}">${esc(shortLoc(j))}</div>
-</button>`;
+</button>${starButton(j, false)}</div>`;
 }
 
 function openModal(j) {
@@ -64,6 +144,7 @@ function openModal(j) {
     : esc(j.fortuneList || "Not ranked");
 
   document.getElementById("modal-body").innerHTML = `
+    <div id="modal-star-slot" data-job-id="${esc(j.id)}">${starButton(j, true)}</div>
     <div class="m-kicker">#${j.rank} · ${esc(j.family)} · ${fortuneLine}${j.internalTag ? " · " + esc(j.internalTag) : ""}</div>
     <h2 class="m-co" id="modal-title">${esc(j.company)}</h2>
     <div class="m-title">${esc(j.title)}</div>
@@ -151,6 +232,14 @@ function updateChipButtons() {
   const wmBtn = document.getElementById("wm-comp-btn");
   wmBtn.classList.toggle("active", wmCompOnly);
   wmBtn.setAttribute("aria-pressed", String(wmCompOnly));
+  const starBtn = document.getElementById("starred-btn");
+  starBtn.textContent = "★ Starred (" + JOBS.filter(isStarred).length + ")";
+  starBtn.classList.toggle("active", starredOnly);
+  starBtn.setAttribute("aria-pressed", String(starredOnly));
+  const newBtn = document.getElementById("new-btn");
+  newBtn.textContent = "New this week (" + JOBS.filter(isNew).length + ")";
+  newBtn.classList.toggle("active", newOnly);
+  newBtn.setAttribute("aria-pressed", String(newOnly));
   const kBtn = document.getElementById("kroger-btn");
   kBtn.classList.toggle("active", krogerOnly);
   kBtn.setAttribute("aria-pressed", String(krogerOnly));
@@ -169,6 +258,15 @@ document.getElementById("kroger-btn").addEventListener("click", () => {
   renderAll();
 });
 
+document.getElementById("starred-btn").addEventListener("click", () => {
+  starredOnly = !starredOnly;
+  renderAll();
+});
+document.getElementById("new-btn").addEventListener("click", () => {
+  newOnly = !newOnly;
+  renderAll();
+});
+
 function getFiltered() {
   const minMatch = Number(document.getElementById("min-match").value);
   const minPay = Number(document.getElementById("min-pay").value);
@@ -180,6 +278,8 @@ function getFiltered() {
   const sortBy = document.getElementById("sort-by").value;
 
   let list = JOBS.filter(j => {
+    if (starredOnly && !isStarred(j)) return false;
+    if (newOnly && !isNew(j)) return false;
     if (wmCompOnly && !j.walmartCompetitor) return false;
     if (krogerOnly && !/kroger|84\.51/i.test(j.company)) return false;
     if (workFilter !== "All" && j.workType !== workFilter) return false;
@@ -197,7 +297,8 @@ function getFiltered() {
     return true;
   });
 
-  if (sortBy === "match") list.sort((a, b) => b.matchScore - a.matchScore || a.rank - b.rank);
+  if (sortBy === "starred") list.sort((a, b) => Number(isStarred(b)) - Number(isStarred(a)) || a.rank - b.rank);
+  else if (sortBy === "match") list.sort((a, b) => b.matchScore - a.matchScore || a.rank - b.rank);
   else if (sortBy === "pay") list.sort((a, b) => (b.payHigh || 0) - (a.payHigh || 0) || a.rank - b.rank);
   else if (sortBy === "fresh") list.sort((a, b) => (a.daysSincePosted ?? 999) - (b.daysSincePosted ?? 999) || a.rank - b.rank);
   else list.sort((a, b) => a.rank - b.rank);
@@ -206,9 +307,10 @@ function getFiltered() {
 }
 
 function renderAll() {
+  updateChipButtons();
   const list = getFiltered();
   const sortBy = document.getElementById("sort-by").value;
-  const isDefault = !wmCompOnly && !krogerOnly && workFilter === "All" && familyFilter === "All" &&
+  const isDefault = !starredOnly && !newOnly && !wmCompOnly && !krogerOnly && workFilter === "All" && familyFilter === "All" &&
     document.getElementById("min-match").value === "0" &&
     document.getElementById("min-pay").value === "0" &&
     document.getElementById("state-filter").value === "All" &&
@@ -236,7 +338,7 @@ function renderAll() {
     allGrid.innerHTML = rest.map(j => renderCard(j, false)).join("");
   } else {
     top8Wrap.hidden = true;
-    allHeading.textContent = krogerOnly ? "Kroger Roles" : (wmCompOnly ? "Walmart Competitors" : (familyFilter === "All" ? "Matching Roles" : familyFilter));
+    allHeading.textContent = starredOnly ? "Starred Roles" : newOnly ? "New This Week" : krogerOnly ? "Kroger Roles" : (wmCompOnly ? "Walmart Competitors" : (familyFilter === "All" ? "Matching Roles" : familyFilter));
     allCount.textContent = list.length + " role" + (list.length === 1 ? "" : "s");
     allGrid.innerHTML = list.length
       ? list.map(j => renderCard(j, j.rank <= 8)).join("")
@@ -245,6 +347,13 @@ function renderAll() {
 }
 
 document.addEventListener("click", e => {
+  const star = e.target.closest(".star-toggle");
+  if (star) {
+    e.preventDefault();
+    e.stopPropagation();
+    toggleStar(star.dataset.starId, star.classList.contains("modal-star"));
+    return;
+  }
   const card = e.target.closest(".job-card");
   if (!card) return;
   const rank = Number(card.dataset.rank);
@@ -267,6 +376,8 @@ document.getElementById("reset-btn").addEventListener("click", () => {
   familyFilter = "All";
   wmCompOnly = false;
   krogerOnly = false;
+  starredOnly = false;
+  newOnly = false;
   updateChipButtons();
   document.getElementById("min-match").value = "0";
   document.getElementById("min-pay").value = "0";
@@ -282,7 +393,15 @@ document.getElementById("reset-btn").addEventListener("click", () => {
 });
 
 document.getElementById("sort-by").value = "rank";
+window.addEventListener("storage", e => {
+  if (e.key === STAR_STORAGE_KEY || e.key === null) {
+    loadStars();
+    syncModalStar();
+    renderAll();
+  }
+});
 window.addEventListener("pageshow", () => {
+  loadStars();
   document.getElementById("sort-by").value = "rank";
   renderAll();
 });
