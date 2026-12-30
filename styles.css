@@ -275,3 +275,47 @@ h1 { margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
  .card-fit-yes { background: #183c2c; color: #86dfb0; }
  .card-fit-more { background: #432d1d; color: #ffc18f; }
 }
+
+/* Hide and restore jobs */
+.card-top, .job-card .card-top { padding-right: 60px; }
+.hide-toggle {
+  appearance: none; display: inline-flex; align-items: center; justify-content: center; gap: 3px;
+  border: 0; border-radius: 8px; background: transparent; color: var(--muted);
+  font-family: inherit; font-size: 13px; line-height: 1; padding: 0; cursor: pointer; touch-action: manipulation;
+}
+.card-hide { position: absolute; top: 3px; right: 37px; width: 32px; height: 34px; z-index: 1; }
+.hide-toggle:hover { background: var(--tag-bg); color: var(--text); }
+.hide-toggle:focus-visible, .restore-btn:focus-visible { outline: 2px solid var(--top8-accent); outline-offset: 1px; }
+#modal-star-slot { display: flex; align-items: center; gap: 6px; }
+.modal-hide { height: 32px; padding: 0 10px; border: 1px solid var(--border); border-radius: 999px; background: var(--bg); }
+.m-kicker, .m-co, .m-title { padding-right: 150px; }
+.restore-btn {
+  appearance: none; border: 1px solid var(--border-strong); border-radius: 8px;
+  background: var(--surface); color: var(--text); font-family: inherit;
+  font-size: 12px; font-weight: 600; padding: 6px 12px; cursor: pointer;
+}
+.restore-btn:hover { background: var(--tag-bg); }
+.card-wrap:has(.hidden-card) { flex-direction: column; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+.card-wrap > .job-card.hidden-card { border-color: transparent; }
+.job-card.hidden-card .card-top { padding-right: 0; }
+.card-restore { display: flex; justify-content: flex-end; padding: 0 12px 12px; }
+.modal-restore { padding: 5px 10px; }
+.hidden-toast {
+  position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%); z-index: 1100;
+  display: flex; align-items: center; gap: 3px; max-width: calc(100vw - 28px);
+  padding: 9px 12px 9px 16px; border-radius: 10px; background: var(--accent); color: var(--accent-ink);
+  box-shadow: 0 6px 22px rgba(0,0,0,.22); font-size: 14px;
+}
+.hidden-toast[hidden] { display: none; }
+#hidden-undo {
+  appearance: none; border: 0; background: transparent; color: inherit; font: inherit;
+  font-weight: 700; text-decoration: underline; cursor: pointer; padding: 3px 5px;
+}
+@media (max-width: 480px) {
+  .modal-card { padding-top: 62px; }
+  .m-kicker, .m-co, .m-title { padding-right: 0; }
+  .card-top, .job-card .card-top { padding-right: 48px; gap: 3px; }
+  .card-star { width: 26px; right: 0; }
+  .card-hide { width: 26px; right: 26px; }
+  .job-card.hidden-card .card-top { padding-right: 0; }
+}

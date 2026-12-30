@@ -52,6 +52,70 @@ function isStarred(j) {
   const entry = starOverrides[String(j.id)];
   return entry ? entry.starred : j.starred === true;
 }
+const HIDDEN_STORAGE_KEY = "jobs300k-hidden-v1";
+let hiddenOverrides = Object.create(null);
+let hiddenStorageFailed = false;
+let hiddenOnly = false;
+let hiddenToastTimer = null;
+let undoHidden = null;
+
+function loadHidden() {
+  if (hiddenStorageFailed) return;
+  try {
+    const saved = JSON.parse(localStorage.getItem(HIDDEN_STORAGE_KEY) || "{}");
+    const out = Object.create(null);
+    if (Array.isArray(saved)) {
+      saved.forEach(id => { if (typeof id === "string") out[id] = { hidden: true }; });
+    } else if (saved && typeof saved === "object") {
+      Object.keys(saved).forEach(id => {
+        const v = saved[id];
+        if (v === true) out[id] = { hidden: true };
+        else if (v && typeof v.hidden === "boolean") out[id] = v;
+      });
+    }
+    hiddenOverrides = out;
+  } catch (e) {
+    return;
+  }
+  // Retain local dismissals even when a weekly refresh temporarily omits a role.
+  let changed = false;
+  JOBS.forEach(j => {
+    const id = String(j.id);
+    const v = hiddenOverrides[id];
+    if (v && v.hidden === false && j.hidden !== true) {
+      delete hiddenOverrides[id];
+      changed = true;
+    }
+  });
+  if (changed) saveHidden();
+}
+function saveHidden() {
+  try {
+    localStorage.setItem(HIDDEN_STORAGE_KEY, JSON.stringify(hiddenOverrides));
+    hiddenStorageFailed = false;
+  } catch (e) {
+    hiddenStorageFailed = true;
+  }
+}
+function isHidden(j) {
+  const v = hiddenOverrides[String(j.id)];
+  if (v && v.hidden === true) return true;
+  if (v && v.hidden === false && j.hidden === true) return false;
+  return j.hidden === true;
+}
+function visibleJobs() { return JOBS.filter(j => !isHidden(j)); }
+loadHidden();
+
+function hideButton(j, inModal) {
+  if (isHidden(j)) {
+    return '<button type="button" class="restore-btn' + (inModal ? " modal-restore" : "") + '" data-restore-id="' + esc(j.id) +
+      '" aria-label="' + esc("Restore " + j.company + " — " + j.title) + '">Restore</button>';
+  }
+  return '<button type="button" class="hide-toggle ' + (inModal ? "modal-hide" : "card-hide") + '" data-hide-id="' + esc(j.id) +
+    '" aria-label="' + esc("Hide " + j.company + " — " + j.title) + '" title="Hide this job"><span aria-hidden="true">✕</span>' +
+    (inModal ? " Hide" : "") + "</button>";
+}
+
 function isNew(j) {
   return typeof j.daysSincePosted === "number" && j.daysSincePosted >= 0 && j.daysSincePosted <= 7;
 }
@@ -66,7 +130,7 @@ function syncModalStar() {
   const slot = document.getElementById("modal-star-slot");
   if (!slot) return;
   const j = JOBS.find(x => String(x.id) === slot.dataset.jobId);
-  if (j) slot.innerHTML = starButton(j, true);
+  if (j) slot.innerHTML = hideButton(j, true) + starButton(j, true);
 }
 function toggleStar(id, inModal) {
   const j = JOBS.find(x => String(x.id) === String(id));
@@ -127,7 +191,7 @@ function renderCard(j, isTop8) {
     ? (j.fortuneList === "Fortune 500" ? "F500" : "F1000") + " #" + j.fortuneRank
     : "";
   const internalHtml = j.internalTag ? '<span class="card-internal">' + esc(j.internalTag) + "</span>" : "";
-  return `<div class="card-wrap"><button type="button" class="job-card${isTop8 ? " is-top8" : ""}${isStarred(j) ? " starred-card" : ""}" data-rank="${j.rank}" aria-label="${esc(j.company)} — ${esc(j.title)}">
+  return `<div class="card-wrap"><button type="button" class="job-card${isTop8 ? " is-top8" : ""}${isStarred(j) ? " starred-card" : ""}${isHidden(j) ? " hidden-card" : ""}" data-rank="${j.rank}" data-job-id="${esc(j.id)}" aria-label="${esc(j.company)} — ${esc(j.title)}">
   <div class="card-top">
     <span class="card-rank">#${j.rank}</span>
     <span class="card-match" title="Match score">${esc(j.matchScore)}%</span>
@@ -143,7 +207,7 @@ function renderCard(j, isTop8) {
     ${j.officeCard ? '<div class="card-office">' + esc(j.officeCard) + "</div>" : ""}
     ${officeFitHtml(j)}
   </div>
-</button>${starButton(j, false)}</div>`;
+</button>${isHidden(j) ? '<div class="card-restore">' + hideButton(j, false) + '</div>' : starButton(j, false) + hideButton(j, false)}</div>`;
 }
 
 function openModal(j) {
@@ -161,7 +225,7 @@ function openModal(j) {
     : esc(j.fortuneList || "Not ranked");
 
   document.getElementById("modal-body").innerHTML = `
-    <div id="modal-star-slot" data-job-id="${esc(j.id)}">${starButton(j, true)}</div>
+    <div id="modal-star-slot" data-job-id="${esc(j.id)}">${hideButton(j, true)}${starButton(j, true)}</div>
     <div class="m-kicker">#${j.rank} · ${esc(j.family)} · ${fortuneLine}${j.internalTag ? " · " + esc(j.internalTag) : ""}</div>
     <h2 class="m-co" id="modal-title">${esc(j.company)}</h2>
     <div class="m-title">${esc(j.title)}</div>
@@ -205,18 +269,22 @@ document.addEventListener("keydown", e => {
   if (e.key === "Escape" && !document.getElementById("job-modal").hidden) closeModal();
 });
 
-document.getElementById("subtitle").textContent =
-  JOBS.length + " live roles · updated " + DATA.lastUpdated.split(",")[0] + " · refreshes Mondays";
+function renderSubtitle() {
+  document.getElementById("subtitle").textContent =
+    visibleJobs().length + " live roles · updated " + DATA.lastUpdated.split(",")[0] + " · refreshes Mondays";
+}
+renderSubtitle();
 
 const families = ["All", "Retail & Ops", "Merchandising", "Ecommerce & Digital", "Supply Chain & Logistics", "AI", "Policy", "Chief of Staff"];
 function renderFamilies() {
   document.getElementById("family-filter").innerHTML = families.map(f => {
-    const count = f === "All" ? JOBS.length : JOBS.filter(j => j.family === f).length;
+    const visible = visibleJobs();
+    const count = f === "All" ? visible.length : visible.filter(j => j.family === f).length;
     const active = familyFilter === f;
     return '<button type="button" class="' + (active ? "active" : "") + '" data-family="' + esc(f) + '" aria-pressed="' + active + '">' + esc(f) + " (" + count + ")</button>";
   }).join("");
   document.querySelectorAll("#family-filter button").forEach(btn => {
-    btn.addEventListener("click", () => { familyFilter = btn.dataset.family; renderFamilies(); renderAll(); });
+    btn.addEventListener("click", () => { hiddenOnly = false; familyFilter = btn.dataset.family; renderFamilies(); renderAll(); });
   });
 }
 renderFamilies();
@@ -225,25 +293,30 @@ function jobStates(j) {
   if (j.state !== "Multiple") return [j.state];
   return Array.from(new Set((j.location.match(/,\s*([A-Z]{2})(?=;|$)/g) || []).map(x => x.replace(/[,\s]/g, ""))));
 }
-const states = ["All", ...Array.from(new Set(JOBS.flatMap(j => jobStates(j)))).sort()];
-document.getElementById("state-filter").innerHTML = states.map(s =>
-  '<option value="' + esc(s) + '">' + esc(s === "All" ? "All states" : s) + "</option>"
-).join("");
-
-const sources = ["All", ...Array.from(new Set(JOBS.map(j => j.source || "Company careers"))).sort()];
-document.getElementById("source-filter").innerHTML = sources.map(s =>
-  '<option value="' + esc(s) + '">' + esc(s === "All" ? "All sources" : s) + "</option>"
-).join("");
+function renderLocationFilters() {
+  const populate = (id, values, allLabel) => {
+    const el = document.getElementById(id);
+    const current = el.value || "All";
+    const options = ["All", ...Array.from(new Set(values)).sort()];
+    if (!options.includes(current)) options.push(current);
+    el.innerHTML = options.map(v => '<option value="' + esc(v) + '">' + esc(v === "All" ? allLabel : v) + "</option>").join("");
+    el.value = current;
+  };
+  const visible = visibleJobs();
+  populate("state-filter", visible.flatMap(j => jobStates(j)), "All states");
+  populate("source-filter", visible.map(j => j.source || "Company careers"), "All sources");
+}
+renderLocationFilters();
 
 const workTypes = ["All", "Remote", "NWA", "Hybrid", "On-site"];
 function renderSeg() {
   document.getElementById("work-seg").innerHTML = workTypes.map(w => {
-    const cnt = w === "All" ? JOBS.length : JOBS.filter(j => j.workType === w).length;
+    const cnt = w === "All" ? visibleJobs().length : visibleJobs().filter(j => j.workType === w).length;
     const active = workFilter === w;
     return '<button type="button" class="' + (active ? "active" : "") + '" data-work="' + esc(w) + '" aria-pressed="' + active + '">' + esc(w) + " (" + cnt + ")</button>";
   }).join("");
   document.querySelectorAll("#work-seg button").forEach(btn => {
-    btn.addEventListener("click", () => { workFilter = btn.dataset.work; renderSeg(); renderAll(); });
+    btn.addEventListener("click", () => { hiddenOnly = false; workFilter = btn.dataset.work; renderSeg(); renderAll(); });
   });
 }
 
@@ -252,22 +325,28 @@ function updateChipButtons() {
   wmBtn.classList.toggle("active", wmCompOnly);
   wmBtn.setAttribute("aria-pressed", String(wmCompOnly));
   const starBtn = document.getElementById("starred-btn");
-  starBtn.textContent = "★ Starred (" + JOBS.filter(isStarred).length + ")";
+  starBtn.textContent = "★ Starred (" + visibleJobs().filter(isStarred).length + ")";
   starBtn.classList.toggle("active", starredOnly);
   starBtn.setAttribute("aria-pressed", String(starredOnly));
   const newBtn = document.getElementById("new-btn");
-  newBtn.textContent = "New this week (" + JOBS.filter(isNew).length + ")";
+  newBtn.textContent = "New this week (" + visibleJobs().filter(isNew).length + ")";
   newBtn.classList.toggle("active", newOnly);
   newBtn.setAttribute("aria-pressed", String(newOnly));
   const nmBtn = document.getElementById("no-move-btn");
-  nmBtn.textContent = "Works for me (" + JOBS.filter(noMoveNeeded).length + ")";
+  nmBtn.textContent = "Works for me (" + visibleJobs().filter(noMoveNeeded).length + ")";
   nmBtn.classList.toggle("active", noMoveOnly);
   nmBtn.setAttribute("aria-pressed", String(noMoveOnly));
   const tdBtn = document.getElementById("two-days-btn");
-  tdBtn.textContent = "2 days or fewer only (" + JOBS.filter(j => j.twoDaysOrFewer).length + ")";
+  tdBtn.textContent = "2 days or fewer only (" + visibleJobs().filter(j => j.twoDaysOrFewer).length + ")";
   tdBtn.classList.toggle("active", twoDaysOnly);
   tdBtn.setAttribute("aria-pressed", String(twoDaysOnly));
+  const hiddenBtn = document.getElementById("hidden-btn");
+  hiddenBtn.textContent = "Hidden (" + JOBS.filter(isHidden).length + ")";
+  hiddenBtn.classList.toggle("active", hiddenOnly);
+  hiddenBtn.setAttribute("aria-pressed", String(hiddenOnly));
+  wmBtn.textContent = "Walmart competitors (" + visibleJobs().filter(j => j.walmartCompetitor).length + ")";
   const kBtn = document.getElementById("kroger-btn");
+  kBtn.textContent = "Kroger (" + visibleJobs().filter(j => /kroger|84\.51/i.test(j.company)).length + ")";
   kBtn.classList.toggle("active", krogerOnly);
   kBtn.setAttribute("aria-pressed", String(krogerOnly));
 }
@@ -305,6 +384,100 @@ document.getElementById("two-days-btn").addEventListener("click", () => {
   renderAll();
 });
 
+document.getElementById("hidden-btn").addEventListener("click", () => {
+  hiddenOnly = !hiddenOnly;
+  renderAll();
+});
+["wm-comp-btn", "kroger-btn", "starred-btn", "new-btn", "no-move-btn", "two-days-btn"].forEach(id => {
+  document.getElementById(id).addEventListener("click", () => { hiddenOnly = false; }, true);
+});
+["min-match", "min-pay", "state-filter", "source-filter", "status-filter", "fortune-filter", "sort-by"].forEach(id => {
+  document.getElementById(id).addEventListener("change", () => { hiddenOnly = false; }, true);
+});
+document.getElementById("search-input").addEventListener("input", () => { hiddenOnly = false; }, true);
+
+function closeHiddenToast() {
+  clearTimeout(hiddenToastTimer);
+  document.getElementById("hidden-toast").hidden = true;
+  undoHidden = null;
+}
+function showHiddenToast() {
+  const toast = document.getElementById("hidden-toast");
+  clearTimeout(hiddenToastTimer);
+  toast.innerHTML = '<span>' + (hiddenStorageFailed ? "Hidden for this visit only — browser storage unavailable" : "Hidden") +
+    ' · </span><button type="button" id="hidden-undo">Undo</button>';
+  toast.hidden = false;
+  const schedule = () => {
+    clearTimeout(hiddenToastTimer);
+    hiddenToastTimer = setTimeout(() => closeHiddenToast(), hiddenStorageFailed ? 15000 : 7000);
+  };
+  toast.onmouseenter = () => clearTimeout(hiddenToastTimer);
+  toast.onmouseleave = schedule;
+  toast.onfocusin = () => clearTimeout(hiddenToastTimer);
+  toast.onfocusout = schedule;
+  schedule();
+}
+function setJobHidden(j, hidden) {
+  const id = String(j.id);
+  if (hidden) hiddenOverrides[id] = { hidden: true };
+  else if (j.hidden === true) hiddenOverrides[id] = { hidden: false };
+  else delete hiddenOverrides[id];
+  saveHidden();
+}
+function refreshHiddenViews() {
+  renderSubtitle();
+  renderFamilies();
+  renderSeg();
+  renderLocationFilters();
+  renderAll();
+  const modal = document.getElementById("job-modal");
+  const slot = document.getElementById("modal-star-slot");
+  if (!modal.hidden && slot) {
+    const j = JOBS.find(x => String(x.id) === slot.dataset.jobId);
+    if (j && isHidden(j) !== hiddenOnly) closeModal();
+    else syncModalStar();
+  }
+}
+function hideJob(id) {
+  const j = JOBS.find(x => String(x.id) === String(id));
+  if (!j) return;
+  loadHidden();
+  const key = String(j.id);
+  const previous = hiddenOverrides[key] ? { ...hiddenOverrides[key] } : null;
+  const cards = Array.from(document.querySelectorAll(".job-card"));
+  const index = cards.findIndex(c => c.dataset.jobId === key);
+  closeModal();
+  setJobHidden(j, true);
+  refreshHiddenViews();
+  undoHidden = { id: key, previous: previous };
+  const remaining = Array.from(document.querySelectorAll(".job-card"));
+  const next = remaining[Math.min(Math.max(index, 0), remaining.length - 1)];
+  (next || document.getElementById("hidden-btn")).focus({ preventScroll: true });
+  showHiddenToast();
+}
+function restoreJob(id) {
+  const j = JOBS.find(x => String(x.id) === String(id));
+  if (!j) return;
+  loadHidden();
+  setJobHidden(j, false);
+  if (undoHidden && undoHidden.id === String(j.id)) closeHiddenToast();
+  refreshHiddenViews();
+  const restore = document.querySelector("#all-grid [data-restore-id]");
+  if (hiddenOnly) (restore || document.getElementById("hidden-btn")).focus({ preventScroll: true });
+}
+document.getElementById("hidden-toast").addEventListener("click", e => {
+  if (!e.target.closest("#hidden-undo") || !undoHidden) return;
+  const undo = undoHidden;
+  loadHidden();
+  if (undo.previous) hiddenOverrides[undo.id] = undo.previous;
+  else delete hiddenOverrides[undo.id];
+  saveHidden();
+  closeHiddenToast();
+  refreshHiddenViews();
+  const target = Array.from(document.querySelectorAll(".job-card")).find(c => c.dataset.jobId === undo.id);
+  (target || document.getElementById("hidden-btn")).focus({ preventScroll: true });
+});
+
 function getFiltered() {
   const minMatch = Number(document.getElementById("min-match").value);
   const minPay = Number(document.getElementById("min-pay").value);
@@ -316,6 +489,7 @@ function getFiltered() {
   const sortBy = document.getElementById("sort-by").value;
 
   let list = JOBS.filter(j => {
+    if (isHidden(j)) return false;
     if (noMoveOnly && !noMoveNeeded(j)) return false;
     if (twoDaysOnly && !j.twoDaysOrFewer) return false;
     if (starredOnly && !isStarred(j)) return false;
@@ -348,9 +522,11 @@ function getFiltered() {
 
 function renderAll() {
   updateChipButtons();
-  const list = getFiltered();
+  const list = hiddenOnly
+    ? JOBS.filter(isHidden).sort((a, b) => b.matchScore - a.matchScore || a.rank - b.rank)
+    : getFiltered();
   const sortBy = document.getElementById("sort-by").value;
-  const isDefault = !twoDaysOnly && !noMoveOnly && !starredOnly && !newOnly && !wmCompOnly && !krogerOnly && workFilter === "All" && familyFilter === "All" &&
+  const isDefault = !hiddenOnly && !twoDaysOnly && !noMoveOnly && !starredOnly && !newOnly && !wmCompOnly && !krogerOnly && workFilter === "All" && familyFilter === "All" &&
     document.getElementById("min-match").value === "0" &&
     document.getElementById("min-pay").value === "0" &&
     document.getElementById("state-filter").value === "All" &&
@@ -360,10 +536,11 @@ function renderAll() {
     !document.getElementById("search-input").value.trim() &&
     sortBy === "rank";
 
-  document.getElementById("count-cap").textContent = "Showing " + list.length + " of " + JOBS.length + " roles";
+  document.getElementById("count-cap").textContent = (hiddenOnly ? "Showing " + list.length + " hidden roles" : "Showing " + list.length + " of " + visibleJobs().length + " roles");
 
   const top8Wrap = document.getElementById("top8-wrap");
   const top8Grid = document.getElementById("top8-grid");
+  top8Grid.innerHTML = "";
   const allGrid = document.getElementById("all-grid");
   const allHeading = document.getElementById("all-heading");
   const allCount = document.getElementById("all-count");
@@ -374,19 +551,33 @@ function renderAll() {
     top8Wrap.hidden = false;
     top8Grid.innerHTML = top8.map(j => renderCard(j, true)).join("");
     allHeading.textContent = "All Other Ranked Roles";
-    allCount.textContent = rest.length + " roles (#9–#" + list.length + ")";
+    allCount.textContent = rest.length + " roles" + (list.length === JOBS.length ? " (#9–#" + list.length + ")" : "");
     allGrid.innerHTML = rest.map(j => renderCard(j, false)).join("");
+  } else if (hiddenOnly) {
+    top8Wrap.hidden = true;
+    allHeading.textContent = "Hidden Roles";
+    allCount.textContent = list.length + " role" + (list.length === 1 ? "" : "s");
+    allGrid.innerHTML = list.length ? list.map(j => renderCard(j, false)).join("") : '<div class="empty-state">No hidden roles.</div>';
   } else {
     top8Wrap.hidden = true;
     allHeading.textContent = noMoveOnly ? (twoDaysOnly ? "Works for Me: 2 Days or Fewer" : "Works for Me") : starredOnly ? "Starred Roles" : newOnly ? "New This Week" : krogerOnly ? "Kroger Roles" : (wmCompOnly ? "Walmart Competitors" : (familyFilter === "All" ? "Matching Roles" : familyFilter));
     allCount.textContent = list.length + " role" + (list.length === 1 ? "" : "s");
     allGrid.innerHTML = list.length
-      ? list.map(j => renderCard(j, j.rank <= 8)).join("")
+      ? (() => { const topIds = new Set(visibleJobs().slice().sort((a, b) => b.matchScore - a.matchScore || a.rank - b.rank).slice(0, 8).map(j => j.id)); return list.map(j => renderCard(j, topIds.has(j.id))).join(""); })()
       : '<div class="empty-state">No roles match those filters. Try clearing one or tapping Reset.</div>';
   }
 }
 
 document.addEventListener("click", e => {
+  const hide = e.target.closest("[data-hide-id]");
+  const restore = e.target.closest("[data-restore-id]");
+  if (hide || restore) {
+    e.preventDefault();
+    e.stopPropagation();
+    if (hide) hideJob(hide.dataset.hideId);
+    else restoreJob(restore.dataset.restoreId);
+    return;
+  }
   const star = e.target.closest(".star-toggle");
   if (star) {
     e.preventDefault();
@@ -396,8 +587,7 @@ document.addEventListener("click", e => {
   }
   const card = e.target.closest(".job-card");
   if (!card) return;
-  const rank = Number(card.dataset.rank);
-  const job = JOBS.find(j => j.rank === rank);
+  const job = JOBS.find(j => String(j.id) === card.dataset.jobId);
   if (job) openModal(job);
 });
 
@@ -420,6 +610,7 @@ document.getElementById("reset-btn").addEventListener("click", () => {
   newOnly = false;
   noMoveOnly = false;
   twoDaysOnly = false;
+  hiddenOnly = false;
   updateChipButtons();
   document.getElementById("min-match").value = "0";
   document.getElementById("min-pay").value = "0";
@@ -436,6 +627,10 @@ document.getElementById("reset-btn").addEventListener("click", () => {
 
 document.getElementById("sort-by").value = "rank";
 window.addEventListener("storage", e => {
+  if (e.key === HIDDEN_STORAGE_KEY || e.key === null) {
+    loadHidden();
+    refreshHiddenViews();
+  }
   if (e.key === STAR_STORAGE_KEY || e.key === null) {
     loadStars();
     syncModalStar();
@@ -444,6 +639,8 @@ window.addEventListener("storage", e => {
 });
 window.addEventListener("pageshow", () => {
   loadStars();
+  loadHidden();
+  refreshHiddenViews();
   document.getElementById("sort-by").value = "rank";
   renderAll();
 });
